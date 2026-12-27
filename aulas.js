@@ -13,6 +13,7 @@ const TEMAS={
  mundo:{t:'Economia e poder',c:'#c4161c',k:'#c4161c'}
 };
 const AULAS=[
+ {id:'cuba-embargo',fala:'L|É tipo ter uma tomada só em casa!',t:'Cuba no escuro: o embargo explicado',tema:'mundo',lugar:'Cuba',ponto:[-79.5,22],mapa:[[-81.4,28],[-66.9,10.5]],liga:'sai',d:'Embargo, bloqueio, Guerra Fria e por que a ilha está quase sem petróleo.'},
  {id:'terras-raras-minacu',fala:'L|No barro? Meu quintal é cheio de barro! Eu tô rico!',t:'Terras raras: o barro que vale bilhões',tema:'mundo',lugar:'Minaçu, Goiás',ponto:[-48.2,-13.5],mapa:[[110,33],[-98,39]],liga:'sai',video:'jnKjIca6Gu8',d:'Por que Estados Unidos e China disputam o barro de uma cidade goiana.'},
  {id:'concentracao-populacional-de-goias',fala:'R|O resto do estado tem espaço de sobra, menino.',t:'Metade de Goiás mora em só 9 cidades',tema:'povo',lugar:'Goiânia, Goiás',ponto:[-49.25,-16.7],mapa:[[-47.9,-15.8],[-50.9,-17.8],[-48.95,-16.33]],video:'dD2jDTogP1A',d:'Os 246 municípios no mapa, a metrópole de Goiânia e o rio Meia Ponte.'},
  {id:'estreito-de-ormuz',fala:'L|Tão longe e mexe até no preço do pão?',t:'Estreito de Ormuz',tema:'mundo',lugar:'Golfo Pérsico',ponto:[56,26.5],mapa:[[104,1],[121,31]],liga:'rota',video:'NV_I4IWS_vE',d:'Como uma passagem de 39 km mexe com o petróleo, o adubo e o preço da comida.'},
