@@ -69,6 +69,21 @@ li:hover .ac a{background:var(--vm)}
 .vd li{break-inside:avoid;border-top:2px solid #1d2a3040}
 .vd button{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:8px 0;border:0;background:none;text-align:left;font-weight:800;font-size:20px;line-height:1.15}
 .vd i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--am);flex:none}.vd button:hover i{background:var(--vm);color:#fff}
+/* playlists */
+.pls{padding-top:clamp(40px,5vw,68px)}.lead{font-size:19px;color:var(--mut);margin-top:8px}
+#idx h3{font-size:22px;margin:22px 0 10px}#idx div{display:flex;flex-wrap:wrap;gap:8px}
+#idx a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 16px;border-radius:8px;background:var(--c);color:var(--t,#fff);font-weight:800;text-decoration:none}#idx a:hover{filter:brightness(1.1)}#idx a span{font-weight:700}
+.gp{padding-block:12px clamp(32px,4vw,52px)}.gp+.gp{background:#e9f1f4}.gp>.w>h2{padding-top:clamp(28px,4vw,48px)}.gp:first-child>.w>h2{display:none}
+.pl{padding-top:34px;scroll-margin-top:0}.ph{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;margin-bottom:12px}
+.ph h3{font-size:28px;border-left:8px solid var(--c);padding-left:12px}.ph span{color:var(--mut);font-weight:700}.ph a{font-weight:800;padding:10px 0;margin-left:auto}
+.ph .st{border:0;border-radius:8px;min-height:44px;min-width:44px;padding:0;display:grid;place-items:center}.gp+.gp .st{background:#fff}
+.fx{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;list-style:none;margin:0;padding:4px 4px 14px;scrollbar-width:thin;scrollbar-color:#9fb0b8 transparent}
+.fx li{flex:0 0 clamp(210px,22vw,264px);scroll-snap-align:start}
+.fx button{display:block;width:100%;border:0;background:none;padding:0;text-align:left;font-weight:700;line-height:1.2}
+.th{position:relative;display:grid;place-items:center;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:var(--c);color:var(--t,#fff);margin-bottom:8px}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.th svg{width:40px;height:40px;fill:currentColor}
+.th b{position:absolute;right:6px;bottom:6px;background:#1d2a30;color:#fff;font-size:15px;line-height:1;padding:4px 6px;border-radius:4px}
+.fx button:hover .tx{text-decoration:underline}.fx button:hover .th{outline:3px solid var(--c)}
 /* como usar */
 .cu{padding-block:clamp(40px,5vw,68px)}.cu .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:28px 56px}
 .cu dl{margin:0;display:grid;gap:22px}.cu dt{font-weight:800;font-size:22px}.cu dd{margin:2px 0 0;color:var(--mut);font-size:19px}
@@ -86,11 +101,11 @@ dialog.largo{width:min(94vw,1000px)}dialog::backdrop{background:#000b}
 #yt{display:inline-block;padding:12px 0 2px;font-weight:700}dialog :focus-visible{outline-color:#fff}.ab .x>a:focus-visible,.qf :focus-visible{outline-color:#fff}
 @media(max-width:900px){#lista{grid-template-columns:repeat(2,minmax(0,1fr))}.tm{grid-template-columns:repeat(2,minmax(0,1fr))}.tm button{min-height:100px}}
 @media(max-width:760px){.he{grid-template-columns:minmax(0,1fr);padding-block:22px 0}.he .x{display:contents}.he h1{order:0}.he .x>p{order:1;margin:0;font-size:19px}.gb{order:2}.ps{order:3;margin:0 0 28px;max-width:none}.dp{margin-top:-84px}#fala{font-size:16px;padding:8px 10px}#globo{max-width:400px}.ps h2{min-height:0;font-size:28px}
-.cu .w,.qf .w{grid-template-columns:minmax(0,1fr)}.qf .x{padding-bottom:0}.av{padding-top:0;max-width:460px}.vd{columns:1}.tp img{height:36px}.tp nav a{padding:10px 8px}}
+.cu .w,.qf .w{grid-template-columns:minmax(0,1fr)}.qf .x{padding-bottom:0}.av{padding-top:0;max-width:460px}.vd{columns:1}.ph .st{display:none}.ph a{margin-left:0;flex-basis:100%;padding:4px 0 8px}.tp img{height:36px}.tp nav a{padding:10px 8px}}
 @media(max-width:560px){#lista{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dp img.oi{animation:none}}
 </style></head><body>
-<header class="ab"><div class="tp"><div class="w"><a href="#"><img src="img/logo.webp" alt="Mais Geo"></a><nav aria-label="Seções"><a href="#aulas">Aulas</a><a href="#videos">Vídeos</a><a href="#quem">Quem faz</a></nav></div></div>
+<header class="ab"><div class="tp"><div class="w"><a href="#"><img src="img/logo.webp" alt="Mais Geo"></a><nav aria-label="Seções"><a href="#aulas">Aulas</a><a href="#playlists">Playlists</a><a href="#quem">Quem faz</a></nav></div></div>
 <div class="w he"><div class="x"><h1>Gire o globo e escolha sua aula de Geografia</h1><p>Aulas prontas para abrir no celular ou projetar na sala, com vídeo do canal e 10 questões no fim.</p>
 <div class="ps" aria-live="polite"><small><i class="pt" id="cor"></i><span id="lugar"></span></small><h2 id="nome"></h2><p id="desc"></p><div class="r"><a class="bt" id="abrir">Abrir a aula</a><button class="bt st" id="ant" aria-label="Aula anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="bt st" id="pro" aria-label="Próxima aula"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div>
 <div class="gb"><canvas id="globo" role="img" aria-label="Globo com um ponto para cada aula. Use os botões de aula anterior e próxima para viajar."></canvas><div class="dp" id="dupla"><img id="lob" src="img/lobinho0.webp" alt="Lobinho"><p id="fala"></p><img id="roc" src="img/rocha0.webp" alt="Velho Rocha"></div></div></div></header>
@@ -98,12 +113,14 @@ dialog.largo{width:min(94vw,1000px)}dialog::backdrop{background:#000b}
 <div class="tm" id="temas" role="group" aria-label="Filtrar aulas por tema"></div>
 <section class="au" id="aulas"><div class="w"><div class="cb"><h2 id="tit">Todas as aulas</h2><label for="busca">Procurar<input id="busca" type="search" placeholder="Cerrado, petróleo, clima" autocomplete="off"></label></div><ul id="lista"></ul><p id="nada" hidden>Nenhuma aula com essa busca. <button type="button" id="limpar">Ver todas</button></p></div></section>
 <section class="vs" id="videos"><div class="w"><div class="hd"><h2>Um assunto em poucos minutos</h2><p>Vídeos curtos do canal, bons para começar a aula ou revisar.</p></div><ul class="vd" id="vids"></ul></div></section>
+<section class="pls" id="playlists"><div class="w"><h2>Playlists do canal</h2><p class="lead">Toque em um tema para ir direto a ele, ou role a página e escolha um vídeo.</p><nav id="idx" aria-label="Playlists"></nav></div><div id="est"></div></section>
 <section class="cu"><div class="w"><h2>Como usar na sala</h2><dl><div><dt>Projete e avance</dt><dd>Use as setas do teclado, deslize o dedo ou toque no canto da tela. O slide se ajusta ao projetor e ao celular.</dd></div><div><dt>Chame a turma para tocar</dt><dd>Tem votação, cartões para virar, globo para girar e etapas para pôr em ordem.</dd></div><div><dt>Feche com o superquiz</dt><dd>São 10 questões no estilo do Enem. Cada alternativa explica por que está certa ou errada.</dd></div><div><dt>Confira as fontes</dt><dd>Cada aula traz a lista de onde os dados saíram.</dd></div></dl></div></section>
 <section class="qf" id="quem"><div class="w"><div class="x"><h2>Geografia com os professores Rocha e Lobão</h2><p>O canal Mais Geo explica notícias, lugares e temas de prova em linguagem simples. Nos desenhos, eles viram o Velho Rocha e o Lobinho.</p><a class="bt" href="https://www.youtube.com/@MaisGeo" target="_blank" rel="noopener">Abrir o canal no YouTube</a></div><div class="av"><img src="img/professor-rocha.webp" alt="Ilustração do Professor Rocha, de barba e camiseta azul"><img src="img/professor-lobao.webp" alt="Ilustração do Professor Lobão, de barba, óculos e camiseta azul"></div></div></section>
 </main>
-<footer><div class="w"><img src="img/logo.webp" alt="Mais Geo"><p>Aulas do Professor Lobão. Mapas: Natural Earth.</p><a href="https://lobaounifan-a11y.github.io/">Site do Professor Lobão</a></div></footer>
+<footer><div class="w"><img src="img/logo.webp" alt="Mais Geo"><p>Aulas dos professores Rocha e Lobão. Mapas: Natural Earth.</p><a href="https://lobaounifan-a11y.github.io/">Site do Professor Lobão</a></div></footer>
 <dialog id="video" aria-labelledby="vt"><div class="vh"><h2 id="vt"></h2><button class="bt" id="fechar" type="button">Fechar</button></div><div id="quadro"></div><a id="yt" target="_blank" rel="noopener">Assistir no YouTube</a></dialog>
 <script src="mapa.js"></script>
 <script src="aulas.js"></script>
+<script src="playlists.js"></script>
 <script src="site.js"></script>
 </body></html>

@@ -44,6 +44,13 @@ $('temas').onclick=e=>{const b=e.target.closest('button');if(!b)return;tema=tema
 $('busca').oninput=filtra;$('limpar').onclick=()=>{tema='';$('busca').value='';filtra()};
 /* vídeos */
 $('vids').innerHTML=VIDEOS.map(v=>`<li><button type="button" data-v="${v[0]}" data-t="${v[1]}"><i>${PLAY}</i>${v[1]}</button></li>`).join('');
+/* playlists: a lista vem de playlists.js */
+{const C=Object.values(TEMAS),est=[...'<>'].map(s=>`<button class="st" type="button" data-d="${s=='<'?-1:1}" aria-label="${s=='<'?'Voltar':'Avançar'} na lista"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="${s=='<'?'M15 5l-7 7 7 7':'M9 5l7 7-7 7'}"/></svg></button>`).join('');let n=0;
+const cor=k=>{const c=C[k%4];return`--c:${c.c}${c.e?';--t:#1d2a30':''}`},q=v=>v+(v==1?' vídeo':' vídeos'),A=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+$('idx').innerHTML=PLAYLISTS.map(g=>`<h3>${g.g}</h3><div>${g.p.map(p=>`<a href="#${p.id}" style="${cor(n++)}">${p.t} <span>${p.v.length}</span></a>`).join('')}</div>`).join('');n=0;
+$('est').innerHTML=PLAYLISTS.map(g=>`<div class="gp"><div class="w"><h2>${g.g}</h2>${g.p.map(p=>`<section class="pl" id="${p.id}" style="${cor(n++)}" aria-label="${p.t}"><div class="ph"><h3>${p.t}</h3><span>${q(p.v.length)}</span><a href="https://www.youtube.com/playlist?list=${p.id}" target="_blank" rel="noopener">Abrir no YouTube</a>${p.v.length>4?est:''}</div><ul class="fx">${p.v.map(v=>`<li><button type="button" data-v="${v[0]}" data-l="${v[3]?'':1}" data-t="${A(v[1])}"><span class="th">${PLAY}<img src="https://i.ytimg.com/vi/${v[0]}/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><b>${v[2]}</b></span><span class="tx">${A(v[1])}</span></button></li>`).join('')}</ul></section>`).join('')}</div></div>`).join('');
+$('est').addEventListener('error',e=>e.target.tagName=='IMG'&&e.target.remove(),true);
+$('est').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){const u=b.closest('.pl').querySelector('ul');u.scrollBy({left:b.dataset.d*u.clientWidth*.85,behavior:calmo?'auto':'smooth'})}})}
 const V=$('video'),qd=$('quadro');
 document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const d=b.dataset;V.className=d.l?'largo':'';$('vt').textContent=d.t;$('yt').href='https://www.youtube.com/watch?v='+d.v;
  qd.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${d.v}?autoplay=1&rel=0&playsinline=1" title="Vídeo do canal Mais Geo" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;V.showModal()});
