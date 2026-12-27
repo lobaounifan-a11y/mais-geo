@@ -1,0 +1,41 @@
+/* LISTA DE AULAS. Para incluir uma nova, copie um bloco e ponha no começo (a primeira aparece primeiro).
+   id    = nome da pasta da aula em lobaounifan-a11y.github.io/aulas/
+   tema  = clima, terra, povo ou mundo
+   lugar = nome do lugar; ponto = [longitude, latitude] do pino no globo
+   mapa  = outros pontos do mapinha; liga: 'sai' (do pino para cada ponto) ou 'rota' (um ponto depois do outro)
+   fala  = frase do balão: L| para o Lobinho, R| para o Velho Rocha
+   video = código do vídeo no YouTube (opcional); largo:1 se for deitado */
+const BASE='https://lobaounifan-a11y.github.io/aulas/';
+const TEMAS={
+ clima:{t:'Clima e estações',c:'#007a99',k:'#007090'},
+ povo:{t:'População e cultura',c:'#f0b400',k:'#7a5a00',e:1},
+ terra:{t:'Relevo e águas',c:'#0b7a34',k:'#0b7a34'},
+ mundo:{t:'Economia e poder',c:'#c4161c',k:'#c4161c'}
+};
+const AULAS=[
+ {id:'terras-raras-minacu',fala:'L|No barro? Meu quintal é cheio de barro! Eu tô rico!',t:'Terras raras: o barro que vale bilhões',tema:'mundo',lugar:'Minaçu, Goiás',ponto:[-48.2,-13.5],mapa:[[110,33],[-98,39]],liga:'sai',video:'jnKjIca6Gu8',d:'Por que Estados Unidos e China disputam o barro de uma cidade goiana.'},
+ {id:'concentracao-populacional-de-goias',fala:'R|O resto do estado tem espaço de sobra, menino.',t:'Metade de Goiás mora em só 9 cidades',tema:'povo',lugar:'Goiânia, Goiás',ponto:[-49.25,-16.7],mapa:[[-47.9,-15.8],[-50.9,-17.8],[-48.95,-16.33]],video:'dD2jDTogP1A',d:'Os 246 municípios no mapa, a metrópole de Goiânia e o rio Meia Ponte.'},
+ {id:'estreito-de-ormuz',fala:'L|Tão longe e mexe até no preço do pão?',t:'Estreito de Ormuz',tema:'mundo',lugar:'Golfo Pérsico',ponto:[56,26.5],mapa:[[104,1],[121,31]],liga:'rota',video:'NV_I4IWS_vE',d:'Como uma passagem de 39 km mexe com o petróleo, o adubo e o preço da comida.'},
+ {id:'rios-voadores',fala:'L|Um rio em cima da minha cabeça? Cadê?',t:'Rios Voadores',tema:'clima',lugar:'Amazônia',ponto:[-60,-3],mapa:[[-72,-10],[-58,-20],[-49,-16],[-47,-23]],liga:'rota',video:'cfGkMk3NplI',d:'Como a Amazônia ajuda a levar chuva para o Centro-Oeste, o Sudeste e o Sul.'},
+ {id:'onu',fala:'R|Um só país do Conselho pode dizer não.',t:'ONU: quem vai liderar o mundo?',tema:'mundo',lugar:'Nova York, Estados Unidos',ponto:[-74,40.7],mapa:[[37,55],[2,48],[-49,-16]],liga:'sai',video:'gkj0F_Cz5Mc',d:'Conselho de Segurança, veto e a escolha do Secretário-Geral.'},
+ {id:'goias-caixa-dagua',fala:'R|Dois pingos vizinhos, dois mares diferentes.',t:'Goiás, a caixa-d’água do Brasil',tema:'terra',lugar:'Planalto Central',ponto:[-49,-16],mapa:[[-48,-1],[-58,-34],[-36,-10]],liga:'sai',video:'kXerwbk4olo',d:'A gota que cai em Goiás pode ir para o Pará, a Argentina ou o São Francisco.'},
+ {id:'el-nino',fala:'L|O mar esquenta lá e chove aqui?',t:'El Niño',tema:'clima',lugar:'Oceano Pacífico',ponto:[-120,0],mapa:[[-85,-2],[-160,0]],video:'i-4YA5J07Ms',d:'Por que o mesmo mar que alaga o Sul seca o Norte do Brasil.'},
+ {id:'solsticio',fala:'L|Coitado do Papai Noel, de casaco no calor!',t:'Solstício e Papai Noel',tema:'clima',lugar:'Lapônia, Finlândia',ponto:[25.7,66.5],mapa:[[-49,-16.7]],liga:'sai',video:'lvJpdYEQFPU',d:'Por que o Natal é no calor aqui e na neve lá: a inclinação da Terra explica.'},
+ {id:'deserto-de-lava',fala:'R|Eu lembro desse tempo. Era quente!',t:'Deserto de Lava',tema:'terra',lugar:'Sul do Brasil',ponto:[-52,-27],mapa:[[-49,-22],[-56,-23],[-57,-29]],d:'Dunas, derrames de lava, terra roxa e o Aquífero Guarani.'},
+ {id:'tupi-que-a-gente-fala',fala:'L|Pipoca é tupi? Então eu falo tupi!',t:'O tupi que a gente fala',tema:'povo',lugar:'Litoral do Brasil',ponto:[-46,-24],mapa:[[-43,-23],[-67,0],[-49,-25]],video:'E6S_aupETl8',d:'Da pipoca ao Ipanema: a herança indígena na mesa, no mapa e na conversa.'},
+ {id:'onda-e-ilha-de-calor',fala:'L|Meu pelo não aguenta essa cidade!',t:'Onda de calor ou ilha de calor?',tema:'clima',lugar:'Goiânia, Goiás',ponto:[-49.4,-17],mapa:[],video:'5DrlT8FYBlI',d:'Dois fenômenos que fazem a cidade ferver, quem mais sofre e o que dá para fazer.'},
+ {id:'escala-6x1',fala:'R|Descanso também tem história.',t:'O fim da escala 6x1',tema:'mundo',lugar:'Brasil',ponto:[-47.9,-15.8],mapa:[[-19,65],[-2,54]],video:'7b7DJ8Jiw0Q',largo:1,d:'A nova regra, a história da jornada de trabalho e os dois lados do debate.'}
+];
+/* VÍDEOS CURTOS do canal, sem aula ainda: [código, título] */
+const VIDEOS=[
+ ['OS8h7jEpynk','Limite, divisa ou fronteira?'],
+ ['c3F1UOSQHQQ','Estações do ano'],
+ ['sXk5zt8mxVU','O tamanho real dos continentes'],
+ ['xLhcQSMninI','De onde vem o sal do mar?'],
+ ['QjenxOURCAY','Mata ciliar ou mata de galeria?'],
+ ['ywVIOHjEBMg','Teorias demográficas'],
+ ['r_YxXA6Z7jM','Conceitos da Geografia'],
+ ['NZC-12I84CU','100 anos de Milton Santos'],
+ ['eyZ5Il6NIbU','Onde ficam as Américas?'],
+ ['T0J7snFsAxI','Pontos cardeais na prática']
+];

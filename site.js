@@ -1,0 +1,53 @@
+{
+const $=i=>document.getElementById(i),calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>';
+const nitido=c=>{const d=Math.min(devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight;c.width=w*d;c.height=h*d;const x=c.getContext('2d');x.scale(d,d);return[x,w,h]};
+const forma=(x,p,o,cor)=>{x.beginPath();p(o);x.fillStyle=cor;x.fill()};
+/* globo da abertura */
+const cv=$('globo');let sel=0,rot=[60,8],alvo=null,arr=null,visivel=true,x,w=0;
+const pj=G.orto().clipAngle(90),T=a=>TEMAS[a.tema],gira=a=>[-a.ponto[0],-a.ponto[1]*.75];
+const medir=()=>{let h;[x,w,h]=nitido(cv);pj.scale(w*.475).translate([w/2,w/2]);pintar(0)};
+const pintar=t=>{if(!w)return;pj.rotate(rot);const p=G.caminho(pj,x),r=w*.475;x.clearRect(0,0,w,w);
+ forma(x,p,{type:'Sphere'},'#12a0c6');x.beginPath();p(G.grade());x.strokeStyle='#ffffff2e';x.lineWidth=1;x.stroke();
+ forma(x,p,G.terra,'#f4efe0');forma(x,p,G.brasil,'#ffd34d');
+ x.save();x.beginPath();x.arc(w/2,w/2,r,0,7);x.clip();const s=x.createRadialGradient(w*.38,w*.34,r*.5,w*.44,w*.42,r*1.25);s.addColorStop(0,'#00334400');s.addColorStop(1,'#003344a0');x.fillStyle=s;x.fillRect(0,0,w,w);x.restore();
+ const c=pj.invert([w/2,w/2]),ord=AULAS.map((a,i)=>i).sort((a,b)=>(a==sel)-(b==sel));
+ for(const i of ord){const a=AULAS[i];if(G.dist(a.ponto,c)>1.5)continue;const[X,Y]=pj(a.ponto);
+  if(i!=sel){x.beginPath();x.arc(X,Y,w*.013,0,7);x.fillStyle=T(a).c;x.fill();x.strokeStyle='#fff';x.lineWidth=2;x.stroke();continue}
+  const e=w*.034,q=calmo?0:(t/1400)%1;x.beginPath();x.arc(X,Y,e*(.5+q*1.3),0,7);x.strokeStyle='rgba(29,42,48,'+(.8-q*.8)+')';x.lineWidth=3;x.stroke();
+  x.beginPath();x.moveTo(X,Y);x.bezierCurveTo(X-e*.4,Y-e*.9,X-e,Y-e*1.3,X-e,Y-e*2);x.arc(X,Y-e*2,e,Math.PI,0);x.bezierCurveTo(X+e,Y-e*1.3,X+e*.4,Y-e*.9,X,Y);x.fillStyle=T(a).c;x.fill();x.strokeStyle='#fff';x.lineWidth=2.5;x.stroke();x.beginPath();x.arc(X,Y-e*2,e*.4,0,7);x.fillStyle='#fff';x.fill()}};
+const ir=(i,voa=true)=>{sel=(i+AULAS.length)%AULAS.length;const a=AULAS[sel];$('cor').style.setProperty('--c',T(a).c);$('lugar').textContent=a.lugar;$('nome').textContent=a.t;$('desc').textContent=a.d;$('abrir').href=BASE+a.id+'/';$('abrir').setAttribute('aria-label','Abrir a aula: '+a.t);const[q,f]=a.fala.split('|'),d=$('dupla');d.className='dp '+q;$('fala').textContent=f;$('lob').src=`img/lobinho${q=='L'?1:0}.webp`;$('roc').src=`img/rocha${q=='R'?1:0}.webp`;if(voa){const p=$(q=='L'?'lob':'roc');p.classList.remove('oi');void p.offsetWidth;p.classList.add('oi')}if(voa&&!calmo)alvo=gira(a);else{rot=gira(a);pintar(0)}};
+$('ant').onclick=()=>ir(sel-1);$('pro').onclick=()=>ir(sel+1);
+cv.onpointerdown=e=>{arr={x:e.clientX,y:e.clientY,r:[...rot],m:0};alvo=null;cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!arr)return;const dx=e.clientX-arr.x,dy=e.clientY-arr.y;arr.m=Math.max(arr.m,Math.hypot(dx,dy));const k=120/w;rot=[arr.r[0]+dx*k,Math.max(-70,Math.min(70,arr.r[1]-dy*k))];if(calmo)pintar(0)};
+cv.onpointercancel=()=>arr=null;
+cv.onpointerup=e=>{const a=arr;arr=null;if(!a||a.m>8)return;const b=cv.getBoundingClientRect(),m=[e.clientX-b.left,e.clientY-b.top],c=pj.invert([w/2,w/2]);
+ const l=AULAS.map((u,i)=>{const p=pj(u.ponto);return[G.dist(u.ponto,c)<1.5?Math.hypot(p[0]-m[0],p[1]-m[1]):1e9,i]}).filter(u=>u[0]<28).map(u=>u[1]);
+ /* pontos juntos: cada toque passa para o próximo */
+ if(l.length)ir(l.includes(sel)?l[(l.indexOf(sel)+1)%l.length]:l[0])};
+const olho=new IntersectionObserver(e=>visivel=e[0].isIntersecting);olho.observe(cv);
+const passo=t=>{if(visivel){if(alvo){const d=((alvo[0]-rot[0]+540)%360+360)%360-180;rot=[rot[0]+d*.07,rot[1]+(alvo[1]-rot[1])*.07];if(Math.abs(d)<.05)alvo=null}pintar(t)}requestAnimationFrame(passo)};
+/* mapinha de cada aula */
+const mini=(c,a)=>{const[x,w,h]=nitido(c),m=T(a),P=[a.ponto,...a.mapa],o=P.length>1?G.centro({type:'MultiPoint',coordinates:P}):a.ponto,far=Math.max(.13,...P.map(p=>G.dist(p,o)));
+ const pr=G.orto().clipAngle(90).rotate([-o[0],-o[1]]).scale(Math.min(h*.36/Math.sin(Math.min(far,1.45)),h*1.25)).translate([w/2,h*.54]),p=G.caminho(pr,x);
+ x.save();x.beginPath();x.roundRect(0,0,w,h,10);x.clip();x.fillStyle=m.c;x.fillRect(0,0,w,h);forma(x,p,{type:'Sphere'},m.e?'#ffd34d':'#ffffff26');
+ x.beginPath();p(G.grade());x.strokeStyle=m.e?'#1d2a3026':'#ffffff30';x.lineWidth=1;x.stroke();forma(x,p,G.terra,m.e?'#fff3cc':'#ffffffd9');x.beginPath();p(G.brasil);x.fillStyle='#fff';x.fill();x.strokeStyle=m.k;x.lineWidth=1.5;x.stroke();
+ if(a.liga){x.strokeStyle='#1d2a30';x.lineWidth=3;x.setLineDash([7,6]);x.beginPath();for(let i=1;i<P.length;i++)p({type:'LineString',coordinates:[a.liga=='sai'?P[0]:P[i-1],P[i]]});x.stroke();x.setLineDash([])}
+ P.forEach((q,i)=>{const[X,Y]=pr(q),r=i?6:11;x.beginPath();x.arc(X,Y,r,0,7);x.fillStyle=i?'#1d2a30':m.e?'#1d2a30':m.c;x.fill();x.strokeStyle='#fff';x.lineWidth=i?2:4;x.stroke()});x.restore()};
+/* lista, temas e busca */
+let tema='';const limpa=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+$('temas').innerHTML=Object.entries(TEMAS).map(([k,v])=>{const n=AULAS.filter(a=>a.tema==k).length;return`<button type="button" data-k="${k}" aria-pressed="false" style="--c:${v.c}${v.e?';--t:#1d2a30':''}"><b>${v.t}</b><span>${n} ${n==1?'aula':'aulas'}</span></button>`}).join('');
+$('lista').innerHTML=AULAS.map((a,i)=>`<li style="--k:${T(a).k}"><canvas class="mp" aria-hidden="true"></canvas><small>${a.lugar}</small><h3>${a.t}</h3><p>${a.d}</p><div class="ac"><a class="bt" href="${BASE+a.id}/" aria-label="Abrir a aula: ${a.t}">Abrir a aula</a>${a.video?`<button class="bt" type="button" data-v="${a.video}" data-l="${a.largo||''}" data-t="${a.t}" aria-label="Ver o vídeo: ${a.t}">${PLAY}Vídeo</button>`:''}</div></li>`).join('');
+const itens=[...$('lista').children],mapas=itens.map(l=>l.querySelector('canvas'));
+const filtra=()=>{const q=limpa($('busca').value.trim());let n=0;itens.forEach((l,i)=>{const a=AULAS[i],ok=(!tema||a.tema==tema)&&limpa([a.t,a.d,a.lugar,T(a).t].join(' ')).includes(q);l.hidden=!ok;l.style.display=ok?'':'none';n+=ok});$('nada').hidden=n>0;$('tit').textContent=tema?TEMAS[tema].t:'Todas as aulas';for(const b of $('temas').children)b.setAttribute('aria-pressed',b.dataset.k==tema);desenha()};
+const desenha=()=>mapas.forEach((c,i)=>{if(c.clientWidth)mini(c,AULAS[i])});
+$('temas').onclick=e=>{const b=e.target.closest('button');if(!b)return;tema=tema==b.dataset.k?'':b.dataset.k;filtra();$('aulas').scrollIntoView()};
+$('busca').oninput=filtra;$('limpar').onclick=()=>{tema='';$('busca').value='';filtra()};
+/* vídeos */
+$('vids').innerHTML=VIDEOS.map(v=>`<li><button type="button" data-v="${v[0]}" data-t="${v[1]}"><i>${PLAY}</i>${v[1]}</button></li>`).join('');
+const V=$('video'),qd=$('quadro');
+document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const d=b.dataset;V.className=d.l?'largo':'';$('vt').textContent=d.t;$('yt').href='https://www.youtube.com/watch?v='+d.v;
+ qd.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${d.v}?autoplay=1&rel=0&playsinline=1" title="Vídeo do canal Mais Geo" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;V.showModal()});
+V.onclose=()=>qd.innerHTML='';V.onclick=e=>{if(e.target===V)V.close()};$('fechar').onclick=()=>V.close();
+ir(0,false);const ro=new ResizeObserver(()=>{medir();desenha()});ro.observe(cv);desenha();
+if(!calmo)requestAnimationFrame(passo);
+}
