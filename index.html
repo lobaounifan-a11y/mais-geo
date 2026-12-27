@@ -77,7 +77,7 @@ li:hover .ac a{background:var(--vm)}
 .qf .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px 48px;align-items:end}
 .qf .x{padding-block:clamp(40px,5vw,72px);align-self:center}.qf p{font-size:20px;margin-top:14px;max-width:32em}
 .qf .bt{background:#fff;color:var(--ink);margin-top:24px}.qf .bt:hover{background:#e4f3e9}
-.qf img{width:100%;max-width:560px;margin:32px auto 0}
+.av{display:grid;grid-template-columns:1fr 1fr;align-items:end;padding-top:36px}.av img{width:112%;max-width:none}.av img:first-child{margin-left:-6%;position:relative;z-index:1}.av img:last-child{margin-left:-6%}
 footer{padding-block:28px;font-size:17px}footer .w{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}footer img{height:36px;width:auto}footer p{flex:1 1 260px;color:var(--mut)}footer a{font-weight:800;padding-block:10px}
 dialog{margin:auto;border:0;border-radius:12px;padding:14px;background:var(--ink);color:#fff;width:min(94vw,calc((92dvh - 140px)*9/16 + 28px));max-width:none;max-height:none}
 dialog.largo{width:min(94vw,1000px)}dialog::backdrop{background:#000b}
@@ -86,7 +86,7 @@ dialog.largo{width:min(94vw,1000px)}dialog::backdrop{background:#000b}
 #yt{display:inline-block;padding:12px 0 2px;font-weight:700}dialog :focus-visible{outline-color:#fff}.ab .x>a:focus-visible,.qf :focus-visible{outline-color:#fff}
 @media(max-width:900px){#lista{grid-template-columns:repeat(2,minmax(0,1fr))}.tm{grid-template-columns:repeat(2,minmax(0,1fr))}.tm button{min-height:100px}}
 @media(max-width:760px){.he{grid-template-columns:minmax(0,1fr);padding-block:22px 0}.he .x{display:contents}.he h1{order:0}.he .x>p{order:1;margin:0;font-size:19px}.gb{order:2}.ps{order:3;margin:0 0 28px;max-width:none}.dp{margin-top:-84px}#fala{font-size:16px;padding:8px 10px}#globo{max-width:400px}.ps h2{min-height:0;font-size:28px}
-.cu .w,.qf .w{grid-template-columns:minmax(0,1fr)}.qf .x{padding-bottom:0}.qf img{margin-top:0;max-width:440px}.vd{columns:1}.tp img{height:36px}.tp nav a{padding:10px 8px}}
+.cu .w,.qf .w{grid-template-columns:minmax(0,1fr)}.qf .x{padding-bottom:0}.av{padding-top:0;max-width:460px}.vd{columns:1}.tp img{height:36px}.tp nav a{padding:10px 8px}}
 @media(max-width:560px){#lista{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dp img.oi{animation:none}}
 </style></head><body>
@@ -99,7 +99,7 @@ dialog.largo{width:min(94vw,1000px)}dialog::backdrop{background:#000b}
 <section class="au" id="aulas"><div class="w"><div class="cb"><h2 id="tit">Todas as aulas</h2><label for="busca">Procurar<input id="busca" type="search" placeholder="Cerrado, petróleo, clima" autocomplete="off"></label></div><ul id="lista"></ul><p id="nada" hidden>Nenhuma aula com essa busca. <button type="button" id="limpar">Ver todas</button></p></div></section>
 <section class="vs" id="videos"><div class="w"><div class="hd"><h2>Um assunto em poucos minutos</h2><p>Vídeos curtos do canal, bons para começar a aula ou revisar.</p></div><ul class="vd" id="vids"></ul></div></section>
 <section class="cu"><div class="w"><h2>Como usar na sala</h2><dl><div><dt>Projete e avance</dt><dd>Use as setas do teclado, deslize o dedo ou toque no canto da tela. O slide se ajusta ao projetor e ao celular.</dd></div><div><dt>Chame a turma para tocar</dt><dd>Tem votação, cartões para virar, globo para girar e etapas para pôr em ordem.</dd></div><div><dt>Feche com o superquiz</dt><dd>São 10 questões no estilo do Enem. Cada alternativa explica por que está certa ou errada.</dd></div><div><dt>Confira as fontes</dt><dd>Cada aula traz a lista de onde os dados saíram.</dd></div></dl></div></section>
-<section class="qf" id="quem"><div class="w"><div class="x"><h2>Geografia com os professores Rocha e Lobão</h2><p>O canal Mais Geo explica notícias, lugares e temas de prova em linguagem simples. Nos desenhos, quem ajuda é a dupla Lobinho e Velho Rocha.</p><a class="bt" href="https://www.youtube.com/@MaisGeo" target="_blank" rel="noopener">Abrir o canal no YouTube</a></div><img src="img/dupla.webp" alt="Desenho do Lobinho, um lobo de óculos, e do Velho Rocha, uma pedra de barba e bengala" loading="lazy"></div></section>
+<section class="qf" id="quem"><div class="w"><div class="x"><h2>Geografia com os professores Rocha e Lobão</h2><p>O canal Mais Geo explica notícias, lugares e temas de prova em linguagem simples. Nos desenhos, eles viram o Velho Rocha e o Lobinho.</p><a class="bt" href="https://www.youtube.com/@MaisGeo" target="_blank" rel="noopener">Abrir o canal no YouTube</a></div><div class="av"><img src="img/professor-rocha.webp" alt="Ilustração do Professor Rocha, de barba e camiseta azul"><img src="img/professor-lobao.webp" alt="Ilustração do Professor Lobão, de barba, óculos e camiseta azul"></div></div></section>
 </main>
 <footer><div class="w"><img src="img/logo.webp" alt="Mais Geo"><p>Aulas do Professor Lobão. Mapas: Natural Earth.</p><a href="https://lobaounifan-a11y.github.io/">Site do Professor Lobão</a></div></footer>
 <dialog id="video" aria-labelledby="vt"><div class="vh"><h2 id="vt"></h2><button class="bt" id="fechar" type="button">Fechar</button></div><div id="quadro"></div><a id="yt" target="_blank" rel="noopener">Assistir no YouTube</a></dialog>
