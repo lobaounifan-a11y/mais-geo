@@ -44,6 +44,8 @@ p{margin:0}img{display:block;max-width:100%}a{color:inherit}button{font:inherit;
 .ct{background:#005a74}.ct dl{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px 24px;margin-block:0;padding-block:12px}
 .ct dl>div{display:flex;flex-direction:column-reverse}.ct dt{font-size:17px;font-weight:700;line-height:1.2}.ct dd{margin:0;font:italic 900 clamp(26px,3vw,36px)/1.05 "Alegreya Sans",sans-serif;font-variant-numeric:lining-nums}
 .ct [hidden]{display:none}
+/* jogo */
+.jg .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:center;padding-block:clamp(32px,4vw,52px)}.jg img{width:100%;height:auto;border-radius:12px}.jg p{font-size:20px;margin-top:12px;max-width:30em}.jg .r{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.jg .bt{background:var(--vm);color:#fff}.jg .bt:hover{background:#a01016}.jg .b2{background:#e9f1f4;color:var(--ink)}.jg .b2:hover{background:#d5e4ea}
 /* temas: os quatro quadrantes do logo */
 .tm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .tm button{border:0;background:var(--c);color:var(--t,#fff);text-align:left;padding:22px max(16px,2vw) 24px;display:grid;gap:2px;align-content:end;min-height:128px;position:relative}
@@ -105,16 +107,17 @@ dialog.largo{width:min(94vw,1000px)}dialog::backdrop{background:#000b}
 #yt{display:inline-block;padding:12px 0 2px;font-weight:700}dialog :focus-visible{outline-color:#fff}.ab .x>a:focus-visible,.qf :focus-visible{outline-color:#fff}
 @media(max-width:900px){#lista{grid-template-columns:repeat(2,minmax(0,1fr))}.tm{grid-template-columns:repeat(2,minmax(0,1fr))}.tm button{min-height:100px}}
 @media(max-width:760px){.he{grid-template-columns:minmax(0,1fr);padding-block:22px 0}.he .x{display:contents}.he h1{order:0}.he .x>p{order:1;margin:0;font-size:19px}.gb{order:2}.ps{order:3;margin:0 0 28px;max-width:none}.dp{margin-top:-84px}#fala{font-size:16px;padding:8px 10px}#globo{max-width:400px}.ps h2{min-height:0;font-size:28px}
-.cu .w,.qf .w{grid-template-columns:minmax(0,1fr)}.qf .x{padding-bottom:0}.av{padding-top:0;max-width:460px}.vd{columns:1}.ph .st{display:none}.ph a{margin-left:0;flex-basis:100%;padding:4px 0 8px}.tp img{height:36px}.tp nav a{padding:10px 8px}}
+.cu .w,.qf .w,.jg .w{grid-template-columns:minmax(0,1fr)}.qf .x{padding-bottom:0}.av{padding-top:0;max-width:460px}.vd{columns:1}.ph .st{display:none}.ph a{margin-left:0;flex-basis:100%;padding:4px 0 8px}.tp img{height:36px}.tp nav a{padding:12px 5px;font-size:16.5px;white-space:nowrap}.tp .w{gap:6px}.tp img{height:32px}}
 @media(max-width:560px){.ct dl{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}#lista{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dp img.oi{animation:none}}
 </style></head><body>
-<header class="ab"><div class="tp"><div class="w"><a href="#"><img src="img/logo.webp" alt="Mais Geo"></a><nav aria-label="Seções"><a href="#aulas">Aulas</a><a href="#playlists">Playlists</a><a href="#quem">Quem faz</a></nav></div></div>
+<header class="ab"><div class="tp"><div class="w"><a href="#"><img src="img/logo.webp" alt="Mais Geo"></a><nav aria-label="Seções"><a href="#aulas">Aulas</a><a href="snake/">Jogo</a><a href="#playlists">Playlists</a><a href="#quem">Quem faz</a></nav></div></div>
 <div class="ct"><dl class="w" id="contador" aria-label="Números do Mais Geo"></dl></div>
 <div class="w he"><div class="x"><h1>Gire o globo e escolha sua aula de Geografia</h1><p>Aulas prontas para abrir no celular ou projetar na sala, com vídeo do canal e 10 questões no fim.</p>
 <div class="ps" aria-live="polite"><small><i class="pt" id="cor"></i><span id="lugar"></span></small><h2 id="nome"></h2><p id="desc"></p><div class="r"><a class="bt" id="abrir">Abrir a aula</a><button class="bt st" id="ant" aria-label="Aula anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="bt st" id="pro" aria-label="Próxima aula"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div>
 <div class="gb"><canvas id="globo" role="img" aria-label="Globo com um ponto para cada aula. Use os botões de aula anterior e próxima para viajar."></canvas><div class="dp" id="dupla"><img id="lob" src="img/lobinho0.webp" alt="Lobinho"><p id="fala"></p><img id="roc" src="img/rocha0.webp" alt="Velho Rocha"></div></div></div></header>
 <main>
+<section class="jg"><div class="w"><a href="snake/" tabindex="-1" aria-hidden="true"><img src="img/snake-mapa.webp" alt="" width="1200" height="750" loading="lazy"></a><div><h2>Snake Mais Geo</h2><p>Leve a cobra até a resposta certa em 25 mundos de Geografia. Ou monte o seu jogo com uma lista ou planilha.</p><div class="r"><a class="bt" href="snake/">Jogar agora</a><a class="bt b2" href="snake/#criar">Criar o meu jogo</a></div></div></div></section>
 <div class="tm" id="temas" role="group" aria-label="Filtrar aulas por tema"></div>
 <section class="au" id="aulas"><div class="w"><div class="cb"><h2 id="tit">Todas as aulas</h2><label for="busca">Procurar<input id="busca" type="search" placeholder="Cerrado, petróleo, clima" autocomplete="off"></label></div><ul id="lista"></ul><p id="nada" hidden>Nenhuma aula com essa busca. <button type="button" id="limpar">Ver todas</button></p></div></section>
 <section class="vs" id="videos"><div class="w"><div class="hd"><h2>Um assunto em poucos minutos</h2><p>Vídeos curtos do canal, bons para começar a aula ou revisar.</p></div><ul class="vd" id="vids"></ul></div></section>

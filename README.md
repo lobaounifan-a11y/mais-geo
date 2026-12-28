@@ -9,3 +9,10 @@ Aulas interativas de Geografia do canal Mais Geo.
 - `mapa.js` junta d3-geo (licença ISC), topojson-client (ISC) e o mapa world-atlas (Natural Earth, domínio público).
 - Números do canal (topo): `canal.js`, atualizado toda segunda-feira pelo GitHub. Para atualizar na hora, rode `python3 canal.py`.
 - Visitas ao site (topo): `contador.js`. O total fica no serviço gratuito Abacus; se ele sair do ar, só esse número some da página.
+
+## Snake Mais Geo (`snake/`)
+
+- `temas.js`: os 25 mundos e o mundo extra de capitais. Cada linha é uma pergunta: `Pergunta | certa | errada | errada | explicação`. São 20 por mundo, 4 de cada nível, na ordem.
+- `jogo.js`: tabuleiro, partida, ranking e criador de jogos. Tudo fica no aparelho; o link da turma leva o jogo dentro dele.
+- `planilha.js`: lê .xlsx, .csv e listas coladas. `modelo-snake-mais-geo.xlsx` é o modelo para baixar.
+- `estados.js`: contornos do IBGE. `icones.js`: Material Design Icons.
