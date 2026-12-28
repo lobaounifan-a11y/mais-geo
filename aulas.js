@@ -13,7 +13,7 @@ const TEMAS={
  mundo:{t:'Economia e poder',c:'#c4161c',k:'#c4161c'}
 };
 const AULAS=[
- {id:'cuba-ataque-fidel',fala:'R|1959? Menino, eu já tinha até rachadura!',t:'Cuba sob ataque: de Fidel até hoje',tema:'mundo',lugar:'Havana, Cuba',ponto:[-82.4,23.1],mapa:[[-77,38.9],[37.6,55.7]],liga:'sai',d:'O ataque ao porto de Havana, a revolução de 1959, o governo Fidel e como a ilha está hoje.'},
+ {id:'cuba-ataque-fidel',fala:'R|1959? Menino, eu já tinha até rachadura!',t:'Cuba sob ataque: de Fidel até hoje',tema:'mundo',lugar:'Havana, Cuba',ponto:[-82.4,23.1],mapa:[[-77,38.9],[37.6,55.7]],liga:'sai',video:'b9-ucCvhyWg',d:'O ataque ao porto de Havana, a revolução de 1959, o governo Fidel e como a ilha está hoje.'},
  {id:'venezuela-democracia',fala:'R|Foi lâmpada por lâmpada, menino.',t:'Venezuela: como uma democracia se apaga',tema:'mundo',lugar:'Caracas, Venezuela',ponto:[-66.9,10.5],mapa:[[-60.7,2.8],[-74,40.7]],liga:'sai',video:'xuYSqKWtRe0',largo:1,d:'Petróleo, Punto Fijo, Caracazo, Chávez e os freios que foram soltos um a um.'},
  {id:'cuba-embargo',fala:'L|É tipo ter uma tomada só em casa!',t:'Cuba no escuro: o embargo explicado',tema:'mundo',lugar:'Cuba',ponto:[-79.5,22],mapa:[[-81.4,28],[-66.9,10.5]],liga:'sai',video:'kvFZm_3o4xA',d:'Embargo, bloqueio, Guerra Fria e por que a ilha está quase sem petróleo.'},
  {id:'terras-raras-minacu',fala:'L|No barro? Meu quintal é cheio de barro! Eu tô rico!',t:'Terras raras: o barro que vale bilhões',tema:'mundo',lugar:'Minaçu, Goiás',ponto:[-48.2,-13.5],mapa:[[110,33],[-98,39]],liga:'sai',video:'jnKjIca6Gu8',d:'Por que Estados Unidos e China disputam o barro de uma cidade goiana.'},
