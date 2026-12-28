@@ -40,6 +40,10 @@ p{margin:0}img{display:block;max-width:100%}a{color:inherit}button{font:inherit;
 #fala::after{content:"";position:absolute;bottom:14px;border:9px solid transparent}
 .L #fala::after{right:100%;border-right-color:#fff}.R #fala::after{left:100%;border-left-color:#fff}
 .dp img.oi{animation:oi .5s}@keyframes oi{40%{transform:translateY(-12px)}}
+/* contador */
+.ct{background:#005a74}.ct dl{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px 24px;margin-block:0;padding-block:12px}
+.ct dl>div{display:flex;flex-direction:column-reverse}.ct dt{font-size:17px;font-weight:700;line-height:1.2}.ct dd{margin:0;font:italic 900 clamp(26px,3vw,36px)/1.05 "Alegreya Sans",sans-serif;font-variant-numeric:lining-nums}
+.ct [hidden]{display:none}
 /* temas: os quatro quadrantes do logo */
 .tm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .tm button{border:0;background:var(--c);color:var(--t,#fff);text-align:left;padding:22px max(16px,2vw) 24px;display:grid;gap:2px;align-content:end;min-height:128px;position:relative}
@@ -102,10 +106,11 @@ dialog.largo{width:min(94vw,1000px)}dialog::backdrop{background:#000b}
 @media(max-width:900px){#lista{grid-template-columns:repeat(2,minmax(0,1fr))}.tm{grid-template-columns:repeat(2,minmax(0,1fr))}.tm button{min-height:100px}}
 @media(max-width:760px){.he{grid-template-columns:minmax(0,1fr);padding-block:22px 0}.he .x{display:contents}.he h1{order:0}.he .x>p{order:1;margin:0;font-size:19px}.gb{order:2}.ps{order:3;margin:0 0 28px;max-width:none}.dp{margin-top:-84px}#fala{font-size:16px;padding:8px 10px}#globo{max-width:400px}.ps h2{min-height:0;font-size:28px}
 .cu .w,.qf .w{grid-template-columns:minmax(0,1fr)}.qf .x{padding-bottom:0}.av{padding-top:0;max-width:460px}.vd{columns:1}.ph .st{display:none}.ph a{margin-left:0;flex-basis:100%;padding:4px 0 8px}.tp img{height:36px}.tp nav a{padding:10px 8px}}
-@media(max-width:560px){#lista{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.ct dl{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}#lista{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dp img.oi{animation:none}}
 </style></head><body>
 <header class="ab"><div class="tp"><div class="w"><a href="#"><img src="img/logo.webp" alt="Mais Geo"></a><nav aria-label="Seções"><a href="#aulas">Aulas</a><a href="#playlists">Playlists</a><a href="#quem">Quem faz</a></nav></div></div>
+<div class="ct"><dl class="w" id="contador" aria-label="Números do Mais Geo"></dl></div>
 <div class="w he"><div class="x"><h1>Gire o globo e escolha sua aula de Geografia</h1><p>Aulas prontas para abrir no celular ou projetar na sala, com vídeo do canal e 10 questões no fim.</p>
 <div class="ps" aria-live="polite"><small><i class="pt" id="cor"></i><span id="lugar"></span></small><h2 id="nome"></h2><p id="desc"></p><div class="r"><a class="bt" id="abrir">Abrir a aula</a><button class="bt st" id="ant" aria-label="Aula anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="bt st" id="pro" aria-label="Próxima aula"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div>
 <div class="gb"><canvas id="globo" role="img" aria-label="Globo com um ponto para cada aula. Use os botões de aula anterior e próxima para viajar."></canvas><div class="dp" id="dupla"><img id="lob" src="img/lobinho0.webp" alt="Lobinho"><p id="fala"></p><img id="roc" src="img/rocha0.webp" alt="Velho Rocha"></div></div></div></header>
@@ -122,5 +127,7 @@ dialog.largo{width:min(94vw,1000px)}dialog::backdrop{background:#000b}
 <script src="mapa.js"></script>
 <script src="aulas.js"></script>
 <script src="playlists.js"></script>
+<script src="canal.js"></script>
+<script src="contador.js"></script>
 <script src="site.js"></script>
 </body></html>
