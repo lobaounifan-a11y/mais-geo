@@ -13,6 +13,8 @@ const TEMAS={
  mundo:{t:'Economia e poder',c:'#c4161c',k:'#c4161c'}
 };
 const AULAS=[
+ {id:'rio-paraguai-cheia',fala:'L|Nasce no Brasil? Então foi a gente que mandou a água?',t:'O rio Paraguai bateu o recorde',tema:'terra',lugar:'Assunção, Paraguai',ponto:[-57.64,-25.28],mapa:[[-56.5,-14.6],[-57.6,-18.5],[-57.64,-25.28],[-58.6,-27.3],[-58.4,-34.2]],liga:'rota',d:'A cheia de 2026, a planície de inundação, o Pantanal, a bacia Platina e o El Niño.'},
+ {id:'cerrado-encolhe',fala:'R|Cair não é parar, menino. E respeita a raiz!',t:'O Cerrado está sumindo?',tema:'terra',lugar:'Goiás, Brasil',ponto:[-49.2,-16],mapa:[[-45.3,-6],[-48.3,-10.2],[-44.5,-8.5],[-45,-12.1]],liga:'sai',d:'O desmatamento caiu, mas o bioma ainda encolhe: solos, águas, Matopiba e Código Florestal.'},
  {id:'cuba-ataque-fidel',fala:'R|1959? Menino, eu já tinha até rachadura!',t:'Cuba sob ataque: de Fidel até hoje',tema:'mundo',lugar:'Havana, Cuba',ponto:[-82.4,23.1],mapa:[[-77,38.9],[37.6,55.7]],liga:'sai',video:'b9-ucCvhyWg',d:'O ataque ao porto de Havana, a revolução de 1959, o governo Fidel e como a ilha está hoje.'},
  {id:'venezuela-democracia',fala:'R|Foi lâmpada por lâmpada, menino.',t:'Venezuela: como uma democracia se apaga',tema:'mundo',lugar:'Caracas, Venezuela',ponto:[-66.9,10.5],mapa:[[-60.7,2.8],[-74,40.7]],liga:'sai',video:'xuYSqKWtRe0',largo:1,d:'Petróleo, Punto Fijo, Caracazo, Chávez e os freios que foram soltos um a um.'},
  {id:'cuba-embargo',fala:'L|É tipo ter uma tomada só em casa!',t:'Cuba no escuro: o embargo explicado',tema:'mundo',lugar:'Cuba',ponto:[-79.5,22],mapa:[[-81.4,28],[-66.9,10.5]],liga:'sai',video:'kvFZm_3o4xA',d:'Embargo, bloqueio, Guerra Fria e por que a ilha está quase sem petróleo.'},
