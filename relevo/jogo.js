@@ -145,7 +145,7 @@ const heroi=(x,y)=>{const p=J.p,lob=J.q==='lobinho';if(p.inv>0&&(p.inv*12|0)%2)r
  g.restore();
  if(p.pod>0&&!lob){g.strokeStyle='#fff';g.lineWidth=9;g.lineCap='round';g.globalAlpha=.85;g.beginPath();const k=1-p.pod/.28;if(dir>0)g.arc(x+20,y-44,74,-1.4+k*.6,-.6+k*1.8);else g.arc(x-20,y-44,74,3.74-k*1.8,4.54-k*.6);g.stroke();g.globalAlpha=1}};
 const serraF=(x,s,o)=>(Math.sin(x*.0031+s)+Math.sin(x*.0073+s*2.1)*.5+Math.sin(x*.017+s*3)*.18)*o;
-const pinta=()=>{const p=J.p,ax=J.t;let tx=p.x-W*(toque()&&W<700?.42:.38)+p.vx*.16;J.cx=lim(mix(J.cx,tx,.12),0,FASE.fim+300-W*.72);const pe=H>W*1.1,ty=Math.max(p.y,chaoB(p.x)-60)+H*(pe?.5:.6);J.cy=mix(J.cy,ty,.1);
+const pinta=()=>{const p=J.p,ax=J.t;let tx=p.x-W*(W<700?.3:.38)+p.vx*.16;J.cx=lim(mix(J.cx,tx,.12),0,FASE.fim+300-W*.72);const pe=H>W*1.1,ty=Math.max(p.y,chaoB(p.x)-60)+H*(pe?.57:.6);J.cy=mix(J.cy,ty,.1);
  const cx=J.cx,cy=J.cy,X=x=>x-cx,Y=y=>cy-y;g.setTransform(K,0,0,K,0,0);if(J.treme>0)g.translate((Math.random()-.5)*9,(Math.random()-.5)*9);
  const mei=cx+W*.45,ci=cenaEm(mei),z=CENA[ci],z0=CENA[Math.max(0,ci-1)],m=lim((mei-z.x)/600,0,1),C=(k,i)=>i==null?corM(z0[k],z[k],m):corM(z0[k][i],z[k][i],m),onda=mix(z0.onda,z.onda,m);
  let gr=g.createLinearGradient(0,0,0,H*.75);gr.addColorStop(0,C('ceu',0));gr.addColorStop(1,C('ceu',1));g.fillStyle=gr;g.fillRect(-9,-9,W+18,H+18);
@@ -216,8 +216,14 @@ const acabou=()=>{J.pausa=true;solta();const ok=J.resp.filter(r=>r.ok).length,se
  $('minl').innerHTML=Object.entries(MINERAIS).filter(([k])=>J.min[k]).map(([k,m])=>{const[w,h,s]=ARTE[k];return`<li><svg viewBox="0 0 ${w} ${h}" width="34" height="38" aria-hidden="true">${s}</svg><div><strong>${J.min[k]} de ${m.nome}</strong><span>${m.onde}</span></div></li>`}).join('');
  $('fim').hidden=false;$('fim').scrollTop=0;$('ft').focus({preventScroll:true});mostraRec()};
 const comeca=async()=>{$('jogar').textContent='Preparando…';await pronto;$('jogar').textContent='Jogar a fase 1';if(som)try{ac??=new AudioContext;ac.resume()}catch{}$('jogo').hidden=false;B.classList.add('jogando');$('fim').hidden=$('caixa').hidden=$('faixa').hidden=$('desvio').hidden=true;novaFase();$('bpod').textContent=J.q==='lobinho'?'Disparar':'Quebrar';ult=performance.now();$('jogo').focus({preventScroll:true});hud()};
-const sai=()=>{J=null;solta();$('jogo').hidden=true;B.classList.remove('jogando');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});$('jogar').focus()};
-$('jogar').onclick=()=>{if(toque()){try{document.documentElement.requestFullscreen?.()?.then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{})}catch{}}comeca()};
+const sai=()=>{J=null;solta();$('jogo').hidden=true;B.classList.remove('jogando');if(emTC())cheia(false);$('jogar').focus()};
+/* tela cheia: nas duas posições; o jogo se ajusta quando o aparelho gira */
+const DE=document.documentElement,pedeTC=DE.requestFullscreen||DE.webkitRequestFullscreen,emTC=()=>document.fullscreenElement||document.webkitFullscreenElement;
+const cheia=v=>{try{const r=v?pedeTC?.call(DE):(document.exitFullscreen||document.webkitExitFullscreen)?.call(document);r?.catch?.(()=>{})}catch{}};
+const botTC=()=>{const t=!!emTC();$('cheia').setAttribute('aria-label',t?'Sair da tela cheia':'Tela cheia');$('cheia').setAttribute('aria-pressed',t);$('cheiap').setAttribute('d',t?'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5':'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5')};
+$('cheia').hidden=!pedeTC;botTC();for(const n of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(n,()=>{botTC();solta()});
+$('cheia').onclick=()=>{cheia(!emTC());$('jogo').focus({preventScroll:true})};
+$('jogar').onclick=()=>{if(toque()&&!emTC())cheia(true);comeca()};
 $('denovo').onclick=comeca;$('volta').onclick=sai;$('csai').onclick=sai;$('pausar').onclick=()=>{if(J&&!J.pausa)abre('pausa')};
 const botSom=()=>{$('som').textContent=som?'Som':'Mudo';$('som').setAttribute('aria-pressed',som)};botSom();$('som').onclick=()=>{som=!som;guarda.poe('som',som);botSom();S.min();$('jogo').focus({preventScroll:true})};
 addEventListener('blur',()=>{if(J&&!J.pausa&&!J.fim&&!$('jogo').hidden)abre('pausa')});
