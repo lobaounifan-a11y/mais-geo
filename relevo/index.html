@@ -23,7 +23,7 @@ h1,h2,h3{margin:0;font-style:italic;font-weight:900;line-height:1.04;letter-spac
 .nu{font:800 21px "Alegreya Sans",sans-serif;text-anchor:middle;fill:#fff}.no{font:italic 900 30px "Alegreya Sans",sans-serif;text-anchor:middle;fill:#fff;stroke:#1d1a26;stroke-width:6;paint-order:stroke;stroke-linejoin:round}.on .no{fill:#ffd23c}
 .fs{display:flex;flex-wrap:wrap;gap:8px}.fs label{position:relative;background:#005a74;border-radius:8px;min-height:46px;display:grid;place-items:center;padding:4px 16px;font-weight:800;cursor:pointer}.fs input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.fs label:has(:checked){background:#ffd23c;color:var(--ink)}.fs label:has(:focus-visible){outline:3px solid #ffd34d;outline-offset:4px}.fs b{font:italic 900 22px/1 "Alegreya Sans",sans-serif;margin-right:3px}#le{margin-top:10px;min-height:2.9em;max-width:32em}
 .ini h1{font-size:clamp(42px,5.6vw,72px)}.ini .le{font-size:21px;margin-top:10px;max-width:27em}
-fieldset{border:0;margin:20px 0 0;padding:0}legend{padding:0;font-weight:800;margin-bottom:8px}
+fieldset{border:0;margin:20px 0 0;padding:0}.dois{display:flex;flex-wrap:wrap;column-gap:28px}legend{padding:0;font-weight:800;margin-bottom:8px}
 .qm{display:grid;grid-template-columns:1fr 1fr;gap:12px}.qm label{position:relative;display:grid;grid-template-columns:78px minmax(0,1fr);gap:0 12px;align-items:center;background:#005a74;border-radius:12px;padding:10px 12px;cursor:pointer}.qm img{width:78px;height:92px;object-fit:contain;grid-row:span 2}.qm b{font:italic 900 24px/1 "Alegreya Sans",sans-serif;align-self:end}.qm span{font-size:16.5px;line-height:1.22;align-self:start}
 .qm input,.sg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.qm label:has(:checked){background:#fff;color:var(--ink);box-shadow:0 0 0 4px #ffd23c}.qm label:has(:focus-visible),.sg label:has(:focus-visible){outline:3px solid #ffd34d;outline-offset:6px}
 .sg{display:flex;width:fit-content;background:#005a74;border-radius:8px}.sg label{position:relative;min-height:46px;display:grid;place-items:center;padding:4px 18px;font-weight:800;border-radius:8px}.sg label:has(:checked){background:#fff;color:var(--ink)}
@@ -31,7 +31,7 @@ fieldset{border:0;margin:20px 0 0;padding:0}legend{padding:0;font-weight:800;mar
 .cr{background:#005a74;font-size:16px;padding-block:16px}.cr a{font-weight:800}
 /* jogo */
 #jogo{position:fixed;inset:0;z-index:9;height:100dvh;overflow:hidden;outline:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:#3fb1dc}
-#tela{position:absolute;inset:0;width:100%;height:100%}
+#tela,#luz{position:absolute;inset:0;width:100%;height:100%}
 .hd{position:absolute;inset:0 0 auto;padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));display:flex;gap:8px;align-items:start}
 .hd>*{background:#1d2a30;border-radius:8px;min-height:44px}.hd button{border:0;font-weight:800;min-width:44px;padding:0 12px}.hd button:hover{background:#33464f}
 #cora{color:#ff7a74;font-size:23px;line-height:44px;padding:0 10px;letter-spacing:1px;white-space:nowrap}.md{display:flex;gap:16px;padding:4px 12px}.md div{display:flex;flex-direction:column-reverse}.md dt{font-size:13px;line-height:1;font-weight:700;color:#c9d6db}.md dd{font-weight:800;font-size:20px;line-height:1.1;min-width:3em}
@@ -62,12 +62,12 @@ fieldset{border:0;margin:20px 0 0;padding:0}legend{padding:0;font-weight:800;mar
 <div class="x"><h1>Corrida do Relevo</h1><p class="le">Cinco corridas pelo Brasil. O chão de cada fase é o relevo de verdade, medido por radar a partir do espaço.</p>
 <fieldset><legend>Escolha a fase</legend><div class="fs" id="fases"></div><p id="le"></p></fieldset>
 <fieldset><legend>Quem vai correr?</legend><div class="qm"><label><input type="radio" name="quem" value="lobinho" checked><img src="../img/lobinho0.webp" alt=""><b>Lobinho</b><span>Rápido, com pulo duplo</span></label><label><input type="radio" name="quem" value="rocha"><img src="../img/rocha0.webp" alt=""><b>Velho Rocha</b><span>Mais lento, quebra rochas</span></label></div></fieldset>
-<fieldset><legend>Perguntas</legend><div class="sg"><label><input type="radio" name="nivel" value="f" checked>Fundamental</label><label><input type="radio" name="nivel" value="v">Vestibular</label></div></fieldset>
+<div class="dois"><fieldset><legend>Perguntas</legend><div class="sg"><label><input type="radio" name="nivel" value="f" checked>Fundamental</label><label><input type="radio" name="nivel" value="v">Vestibular</label></div></fieldset><fieldset><legend>Gráficos</legend><div class="sg"><label><input type="radio" name="graf" value="luz" checked>Com luz</label><label><input type="radio" name="graf" value="leve">Leves</label></div></fieldset></div>
 <div class="ir"><button class="bt" id="jogar" type="button">Jogar a fase 1</button><p>Celular em pé ou deitado: o jogo se ajusta.</p></div><p class="au"><a id="aula" href="https://proflobao.com.br/aulas/relevo-centro-sudeste/">Ver a aula da fase 1</a></p><p id="rec" hidden style="margin-top:14px"></p></div>
 </main>
 <footer class="cr"><div class="w">Jogo dos professores Rocha e Lobão. Contornos: IBGE. Relevo: Terrain Tiles (AWS), com dados SRTM. Altitude do Pico da Neblina: IBGE. Altitude do Pouso Alto: Governo de Goiás. Unidades de relevo: Jurandyr Ross.</div></footer>
 <div id="jogo" role="dialog" aria-modal="true" aria-label="Corrida do Relevo" tabindex="-1" hidden>
-<canvas id="tela" role="img" aria-label="Fase do jogo. Setas andam, espaço pula, X usa o poder."></canvas>
+<canvas id="tela" role="img" aria-label="Fase do jogo. Setas andam, espaço pula, X usa o poder."></canvas><canvas id="luz" aria-hidden="true" hidden></canvas>
 <div class="hd"><span id="cora" role="img"></span><dl class="md"><div><dt>Pontos</dt><dd id="pts">0</dd></div><div><dt>Altitude</dt><dd id="alt"></dd></div></dl><div class="mn"><canvas id="mini" width="800" height="72" role="img" aria-label="Sua posição no perfil"></canvas></div><button id="som" type="button" aria-label="Som do jogo"></button><button id="cheia" type="button"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="cheiap" d="M4 9V4h5"/></svg></button><button id="pausar" type="button" aria-label="Pausar">II</button></div>
 <div id="faixa" role="status" hidden><b id="fxt"></b><span id="fxs"></span></div>
 <div id="desvio" role="status" hidden><p id="dq"></p><ul><li><small>Por cima</small><span id="dc"></span></li><li><small>Por baixo</small><span id="db"></span></li></ul></div>
@@ -77,5 +77,5 @@ fieldset{border:0;margin:20px 0 0;padding:0}legend{padding:0;font-weight:800;mar
 <h3>O relevo que você atravessou</h3><div id="perf"></div><small id="esc"></small><ol id="unis"></ol>
 <div id="rev"><h3>Para revisar</h3><ol id="revl"></ol></div><h3>Cartões-postais</h3><ul id="posl"></ul><h3>Minerais e recursos coletados</h3><ul id="minl"></ul></div></div>
 </div>
-<script src="../snake/estados.js"></script><script src="perfil.js?v=2"></script><script src="arte.js?v=2"></script><script src="arte2.js?v=2"></script><script src="fase1.js?v=2"></script><script src="fase2.js?v=2"></script><script src="fase3.js?v=2"></script><script src="fase4.js?v=2"></script><script src="fase5.js?v=2"></script><script src="jogo.js?v=2"></script><script src="../tela.js"></script>
+<script src="../snake/estados.js"></script><script src="perfil.js?v=2"></script><script src="luz.js?v=3"></script><script src="arte.js?v=2"></script><script src="arte2.js?v=2"></script><script src="fase1.js?v=2"></script><script src="fase2.js?v=2"></script><script src="fase3.js?v=2"></script><script src="fase4.js?v=2"></script><script src="fase5.js?v=2"></script><script src="jogo.js?v=3"></script><script src="../tela.js"></script>
 </body></html>
