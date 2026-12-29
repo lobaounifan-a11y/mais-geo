@@ -18,11 +18,11 @@ let G=null;
 const mesa=h=>{$('#mesa').innerHTML=h;scrollTo(0,0);$('#mesa').focus({preventScroll:true})};
 const ligar=(s,f)=>$('#mesa').querySelectorAll(s).forEach(e=>e.onclick=()=>f(e));
 const topo=()=>{$('#jt').textContent=G.b.nome+(G.max?` · rodada ${Math.min(G.rod,G.max)} de ${G.max}`:` · rodada ${G.rod}`);$('#placar').innerHTML=G.J.map(j=>`<li style="--c:${j.cor}"><b>${j.mao.length} ${j.mao.length==1?'carta':'cartas'}</b>${esc(j.nome)}</li>`).join('')};
-const comecar=(b,modo,nomes,max)=>{
+const comecar=(b,modo,nomes,max)=>{$('#jogo').style.setProperty('--b',b.cor);
  const n=nomes.length,sp=b.cartas.find(c=>c.id==b.trunfo);let m=misturar(b.cartas.filter(c=>c!=sp));const usar=Math.floor((m.length+1)/n)*n;m=misturar([...m.slice(0,usar-1),sp]);
  G={b,modo,max,rod:0,vez:Math.random()*n|0,pote:[],hist:[],palpites:[0,0],J:nomes.map((nome,i)=>({nome,cor:CORES[i],cpu:modo=='lobinho'||modo=='rocha'?i==1:false,mao:m.filter((_,k)=>k%n==i)}))};
  $('#inicio').hidden=true;$('#jogo').hidden=false;rodada()};
-const rodada=()=>{
+const rodada=()=>{window.BRILHO?.limpa();
  const vivos=G.J.map((_,i)=>i).filter(i=>G.J[i].mao.length);
  if(vivos.length<2||G.max&&G.rod>=G.max)return fim();
  G.rod++;while(!G.J[G.vez].mao.length)G.vez=(G.vez+1)%G.J.length;
@@ -65,9 +65,9 @@ const revelar=(k,g,palpite,s,selo)=>{
  G.hist.push({tit,g,x:s?s.q[0]+' '+s.q[1]+'.':explica(k,...(o=>[o[0].c,o.at(-1).c])([...G.mesa].sort((a,b)=>(val(b.c,k)-val(a.c,k))*(ATR[k].menor?-1:1))))});
  topo();
  mesa(`<p class="fala">${esc(tit)}</p><p class="sub">${g==null?'Quem vencer a próxima rodada leva tudo.':`${esc(G.J[g].nome)} leva ${levadas.length} cartas.`} ${fala}</p><div class="pn rv"><div>${corpo}</div><div>${mundo(cs)}<h3>Você sabia?</h3>${cs.map(c=>`<p><b>${esc(c.nome)}:</b> ${esc(c.cu)}</p>`).join('')}</div></div><div class="seg"><button class="bt am" id="px">Próxima rodada</button></div><div class="cc">${G.mesa.map(m=>carta(m.c,G.b,{on:k,cls:'vira'})).join('')}</div>`);
- ligar('#px',rodada);$('#px').focus({preventScroll:true})};
+ if(g!=null&&(!G.J[1].cpu||g==0))window.BRILHO?.festa(s?60:34,G.J[g].cor);ligar('#px',rodada);$('#px').focus({preventScroll:true})};
 const fim=()=>{
- const mx=Math.max(...G.J.map(j=>j.mao.length)),v=G.J.filter(j=>j.mao.length==mx);
+ window.BRILHO?.festa(110);const mx=Math.max(...G.J.map(j=>j.mao.length)),v=G.J.filter(j=>j.mao.length==mx);
  $('#jt').textContent=G.b.nome;
  mesa(`<p class="fala">${v.length>1?'Empate entre '+v.map(j=>esc(j.nome)).join(' e '):esc(v[0].nome)+(v[0].nome=='Você'?' venceu a partida!':' venceu a partida')}</p><div class="pn"><div class="pod">${G.J.map(j=>`<div style="--c:${j.cor}"><b>${j.mao.length}</b>${esc(j.nome)}</div>`).join('')}${G.palpites[1]?`<div style="--c:var(--az)"><b>${G.palpites[0]} de ${G.palpites[1]}</b>palpites certos</div>`:''}</div><div class="op"><button class="bt vm" id="dn">Jogar de novo</button><button class="bt" id="vt">Trocar o baralho</button><button class="bt" id="va">Ver o ranking no álbum</button></div><h3 style="margin:26px 0 8px">Para revisar</h3><ul class="fim">${G.hist.map(h=>`<li>${esc(h.tit)}<p>${h.x}</p></li>`).join('')}</ul></div>`);
  const {b,modo,max}=G,n=G.J.map(j=>j.nome);ligar('#dn',()=>comecar(b,modo,n,max));ligar('#vt',()=>voltar('#baralhos'));ligar('#va',()=>{$('#ab').value=b.id;trocaAlbum();voltar('#album')})};

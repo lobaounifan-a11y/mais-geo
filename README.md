@@ -35,4 +35,11 @@ Aulas interativas de Geografia do canal Mais Geo.
 - Link direto para uma fase: `relevo/?fase=3`.
 - `perfil.js`: elevação real das cinco rotas (Terrain Tiles da AWS, com dados SRTM). Gerado, não editar.
 - `arte.js` e `arte2.js`: desenhos do cenário em SVG. `jogo.js`: física, desenho e telas. Os contornos do mapa vêm de `snake/estados.js`.
-- `luz.js`: gráficos "Com luz" (céu, reflexo na água, brilho, raios de sol, desfoque no disparo, cor) e textura das rochas com ruído e normal map. Aparelho lento ou sem WebGL cai sozinho para "Leves". Para testar: `?graf=max` trava a luz, `?graf=leve` desliga.
+
+## Luz dos três jogos (`luz.js`)
+
+- Camada WebGL sobre o desenho 2D: ruído, normal map, céu ou mar, reflexo, brilho, raios de sol, desfoque e cor. Corrida usa a cena `relevo`; Snake, a cena `mapa`.
+- Aparelho lento ou sem WebGL cai sozinho para os gráficos leves. Para testar na Corrida e no Snake: `?graf=max` trava a luz, `?graf=leve` desliga.
+- No Trunfo a luz fica em `trunfo/luz.css` e `trunfo/brilho.js` (texturas, verniz das cartas, confete). Bandeiras e números ficam sem efeito.
+- A textura da terra no Snake é só decoração: não representa relevo real.
+- Ao mudar um arquivo, aumente o `?v=` dele no `index.html`.

@@ -1,0 +1,37 @@
+/* Luz do Trunfo. --grao e --onda são texturas de ruído com normal map, feitas em brilho.js.
+   Os números das cartas ficam sem efeito, para a leitura não perder contraste. */
+#jogo{background:radial-gradient(90% 70% at 78% -8%,#ffe9a838,#ffe9a800 70%),radial-gradient(120% 90% at 50% 20%,#0000 40%,#001a2699),var(--grao,none),linear-gradient(color-mix(in srgb,var(--b,#005a74) 22%,#00566f),color-mix(in srgb,var(--b,#005a74) 14%,#003f54));background-size:auto,auto,340px,auto;position:relative;isolation:isolate}
+.ab{background:radial-gradient(80% 90% at 82% 0,#ffe9a84d,#ffe9a800 70%),var(--grao,none),linear-gradient(115deg,#006483,#00809f);background-size:auto,340px,auto;position:relative;isolation:isolate}
+/* raios de sol sobre a mesa */
+#jogo::before,.ab::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-conic-gradient(from 182deg at 84% -12%,#fff3c400 0 5deg,#fff3c41c 8deg 10deg,#fff3c400 14deg 17deg);-webkit-mask:linear-gradient(#000,#0000 85%);mask:linear-gradient(#000,#0000 85%)}
+.jb{position:relative}
+/* carta: papel com volume */
+.ct{--mx:70%;--my:15%;box-shadow:0 0 0 2px var(--ink),0 3px 0 2px #cbd6da,0 8px 14px #00141f59,0 22px 36px #00141f47;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.ct .cb{background:radial-gradient(120% 220% at 88% -60%,#ffffff6b,#fff0 60%),var(--grao,none),var(--c);background-size:auto,220px,auto;text-shadow:0 1px 2px #0006}
+.ct .cb img{box-shadow:0 0 0 2px #fff,0 3px 6px #0006}
+/* céu e mar atrás do contorno, com reflexo do sol */
+.ct .ar{background:radial-gradient(circle at 86% 10%,#fffbe0 0 5%,#ffeeb099 7%,#ffeeb000 34%),var(--onda,none),linear-gradient(#a9e4f2,#46b3d3 70%,#2b93bb);background-size:auto,260px 120px,auto}
+/* o contorno fica acima do verniz: a bandeira não muda de cor */
+.ct .ar svg{position:relative;z-index:1;filter:drop-shadow(0 4px 3px #00334d80)}
+/* verniz: acompanha o dedo ou o mouse */
+.ct .ar::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--mx) var(--my),#ffffff80,#fff0 38%);mix-blend-mode:soft-light}
+.ct .cp{z-index:2}
+/* Super Trunfo: folha dourada, a superfície mais lisa e brilhante do baralho */
+.ct.sp{border-color:#0000;background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from 40deg at var(--mx) var(--my),#a86b00,#ffe89a,#f0b400,#fff6cf,#c98a00,#ffe07a,#a86b00) border-box;box-shadow:0 0 0 2px var(--ink),0 0 26px #ffd34dcc,0 0 70px #ffc21a66,0 14px 26px #00141f66}
+.ct.sp .ar::after{background:radial-gradient(circle at var(--mx) var(--my),#fffbe6,#ffe89a55 26%,#fff0 50%),linear-gradient(calc(115deg + var(--ry,0deg)*4),#fff0 34%,#ff9ecb66 42%,#fff38a88 48%,#8af0ff66 54%,#fff0 62%);mix-blend-mode:hard-light}
+.ct.fe .ver{background:radial-gradient(circle at 50% 42%,#ffffff40,#fff0 52%),var(--grao,none),repeating-linear-gradient(45deg,var(--c) 0 14px,color-mix(in srgb,var(--c),#fff 14%) 14px 28px);background-size:auto,220px,auto}
+.ver span{text-shadow:0 4px 0 #0003,0 0 26px #fff9}
+.ct .on>*{box-shadow:inset 0 0 0 2px #fff6,0 0 16px #ffc21a99;position:relative}
+/* mesa lisa: os personagens refletem */
+.vs img{-webkit-box-reflect:below -5px linear-gradient(#0000 62%,#fff4)}.vs{padding-bottom:46px}
+.pn{box-shadow:0 10px 30px #00141f59}.cmp .br i,#al .br i{background-image:linear-gradient(#ffffff73,#fff0 55%)}.cmp .ga .br i{background:linear-gradient(#ffffff66,#fff0 55%),var(--vd);box-shadow:0 0 12px #2ad06a}.rv svg{background:radial-gradient(circle at 80% 0,#fffbe6,#cfecf5 45%,#aedcea)}
+#lb button{background:radial-gradient(110% 130% at 92% -20%,#ffffff59,#fff0 55%),var(--grao,none),var(--c);background-size:auto,300px,auto;box-shadow:0 5px 12px #00141f33;text-shadow:0 1px 2px #0005}
+#festa{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+@media(prefers-reduced-motion:no-preference){
+.ct{transition:transform .18s ease-out}
+.ct .ar{animation:onda 26s linear infinite}@keyframes onda{to{background-position:0 0,260px 0,0 0}}
+/* a carta entra borrada pela velocidade e fica nítida */
+.vira{animation:vi .5s cubic-bezier(.2,.8,.3,1)}@keyframes vi{from{transform:perspective(900px) translateX(90px) rotateY(80deg);filter:blur(7px)}60%{filter:blur(1px)}}
+.ct.sp{animation:aura 2.6s ease-in-out infinite alternate}.ct.sp.vira{animation:vi .5s cubic-bezier(.2,.8,.3,1),aura 2.6s ease-in-out infinite alternate}@keyframes aura{to{box-shadow:0 0 0 2px var(--ink),0 0 40px #ffe07a,0 0 100px #ffc21a99,0 14px 26px #00141f66}}}
+@media(max-width:700px){.vs{padding-bottom:28px}}
+dialog .ct.sp{animation:none;box-shadow:0 0 0 2px var(--ink),0 0 9px #ffd34d}

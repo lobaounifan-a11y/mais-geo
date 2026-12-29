@@ -1,5 +1,6 @@
-/* Luz da Corrida do Relevo: pega o desenho 2D pronto e acrescenta céu, reflexo na água, brilho (bloom),
-   raios de sol, desfoque de movimento e cor. Se o aparelho não tiver WebGL, o jogo segue só com o desenho 2D. */
+/* Luz dos jogos do Mais Geo: pega o desenho 2D pronto e acrescenta céu ou mar, reflexo, brilho (bloom),
+   raios de sol, desfoque de movimento e cor. Sem WebGL, o jogo segue só com o desenho 2D.
+   Corrida do Relevo usa a cena 'relevo'; o Snake usa a cena 'mapa'; o Trunfo usa só as texturas. */
 const LUZ=(()=>{
 /* ---------- ruído procedural que se repete sem emenda ---------- */
 const N=512;let ruidoP;
@@ -40,8 +41,19 @@ void main(){vec2 q=vec2(v.x,1.-v.y)*R;vec3 c=cena(q);
   c*=1.-.3*smoothstep(30.,260.,d);
   float b=smoothstep(.13,.24,o)*exp(-d/70.)*(.25+.75*exp(-abs(q.x-sol.x)/170.)*sol.z);c+=vec3(1.,.95,.78)*b*.75;}}
  gl_FragColor=vec4(c,1.);}`;
-const CLARO=CAB+`void main(){vec3 c=vec3(0.);for(int i=0;i<4;i++){vec2 o=vec2(mod(float(i),2.)*2.-1.,i<2?-1.:1.);c+=texture2D(A,v+o*P).rgb*.25;}
- float m=max(c.r,max(c.g,c.b)),n=min(c.r,min(c.g,c.b)),s=m-n;float k=smoothstep(.86,1.,m)*(.3+.9*s*smoothstep(.45,.8,m));gl_FragColor=vec4(c*k,1.);}`;
+/* mapa visto de cima: onde o desenho é transparente há mar, com ondas e brilho do sol; sombras de nuvem passam por cima */
+const MAPAF=CAB+`uniform vec4 quadro;uniform vec3 c0;
+void main(){vec2 q=vec2(v.x,1.-v.y)*R;vec4 t=texture2D(A,v);
+ if(q.x<quadro.x||q.y<quadro.y||q.x>quadro.z||q.y>quadro.w){gl_FragColor=vec4(c0,1.);return;}
+ float g=texture2D(Bt,q/900.+vec2(T*.004,.1)).r,a=texture2D(Bt,q/300.+vec2(T*.016,T*.01)).r,b=texture2D(Bt,q/250.-vec2(T*.013,-T*.017)).r;
+ vec3 mar=mix(vec3(.03,.53,.71),vec3(.07,.63,.78),smoothstep(.3,.68,g));
+ float o=a-b;mar+=o*.13;float m=texture2D(Bt,vec2(q.x/70.+T*.03,q.y/26.-T*.05)).r-texture2D(Bt,vec2(q.x/60.-T*.04,q.y/22.)).r;mar+=vec3(.7,.95,1.)*smoothstep(.2,.36,m)*.15;
+ vec2 s=vec2(R.x*.82,R.y*.1);mar+=vec3(1.,.93,.7)*smoothstep(.12,.3,m)*exp(-length(q-s)/(R.x*.3))*.55;
+ vec3 c=mar*(1.-t.a)+t.rgb;
+ float n=texture2D(Bt,q/1500.+vec2(T*.006,T*.002)).r;c*=1.-.13*smoothstep(.5,.64,n);
+ gl_FragColor=vec4(c,1.);}`;
+const CLARO=CAB+`uniform float branco;void main(){vec3 c=vec3(0.);for(int i=0;i<4;i++){vec2 o=vec2(mod(float(i),2.)*2.-1.,i<2?-1.:1.);c+=texture2D(A,v+o*P).rgb*.25;}
+ float m=max(c.r,max(c.g,c.b)),n=min(c.r,min(c.g,c.b)),s=m-n;float k=smoothstep(.86,1.,m)*(branco+.9*s*smoothstep(.45,.8,m));gl_FragColor=vec4(c*k,1.);}`;
 const BORRA=CAB+`uniform vec2 dir;void main(){vec3 c=texture2D(A,v).rgb*.227;vec2 d=dir*P;
  c+=(texture2D(A,v+d*1.385).rgb+texture2D(A,v-d*1.385).rgb)*.316;c+=(texture2D(A,v+d*3.231).rgb+texture2D(A,v-d*3.231).rgb)*.07;gl_FragColor=vec4(c,1.);}`;
 /* luz volumétrica: soma o céu aberto entre cada ponto e o sol; o que tapa o sol faz sombra no ar */
@@ -58,26 +70,29 @@ void main(){vec2 q=vec2(v.x,1.-v.y)*R;vec3 c=texture2D(A,v).rgb;
  vec2 e=v-.5;c*=1.-dot(e,e)*.36;
  c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/190.;
  gl_FragColor=vec4(c,1.);}`;
-let gl,cv,pr={},tx={},fb={},vivo=false,larg=0,altu=0;
+const DIV={cena:1,b1:4,b1x:4,b2:12,b2x:12,raios:4},CENAS={relevo:CENAF,mapa:MAPAF};
+/* cada tela do jogo tem a sua luz */
+const nova=()=>{
+let gl,cv,qual,pr={},tx={},fb={},vivo=false,larg=0,altu=0;
 const prog=(f,n)=>{const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,f]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(n+': '+gl.getShaderInfoLog(h));gl.attachShader(p,h)}gl.bindAttribLocation(p,0,'p');gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(n+': '+gl.getProgramInfoLog(p));const u={};for(let i=0,k=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<k;i++){const a=gl.getActiveUniform(p,i).name.replace('[0]','');u[a]=gl.getUniformLocation(p,a)}return pr[n]={p,u}};
 const tex=(n,rep)=>{const t=tx[n]=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);const w=rep?gl.REPEAT:gl.CLAMP_TO_EDGE;gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,w);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,w);return t};
-const DIV={cena:1,b1:4,b1x:4,b2:12,b2x:12,raios:4};
-const inicia=alvo=>{if(vivo)return true;try{cv=alvo;gl=cv.getContext('webgl',{alpha:false,antialias:false,depth:false,powerPreference:'high-performance'});if(!gl||gl.isContextLost())return false;
- [[CENAF,'cena'],[CLARO,'claro'],[BORRA,'borra'],[RAIOS,'raios'],[FINAL,'final']].forEach(a=>prog(...a));
+const inicia=(alvo,cena='relevo')=>{if(vivo)return true;try{cv=alvo;qual=cena;gl=cv.getContext('webgl',{alpha:false,antialias:false,depth:false,powerPreference:'high-performance'});if(!gl||gl.isContextLost())return false;
+ [[CENAS[cena],'cena'],[CLARO,'claro'],[BORRA,'borra'],[RAIOS,'raios'],[FINAL,'final']].forEach(a=>prog(...a));
  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
  tex('jogo');tex('ruido',1);const r=ruido(),d=new Uint8Array(N*N);for(let i=0;i<d.length;i++)d[i]=Math.min(255,r[i]*255);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,N,N,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,d);
  for(const n in DIV){tex(n);fb[n]=gl.createFramebuffer()}larg=0;
- cv.onwebglcontextlost=e=>{e.preventDefault();vivo=false;LUZ.caiu?.()};return vivo=true}catch(e){console.warn('Luz desligada:',e.message);return vivo=false}};
+ cv.onwebglcontextlost=e=>{e.preventDefault();vivo=false;eu.caiu?.()};return vivo=true}catch(e){console.warn('Luz desligada:',e.message);return vivo=false}};
 const tamanho=(w,h)=>{if(w===larg&&h===altu)return;larg=w;altu=h;cv.width=w;cv.height=h;for(const n in DIV){const f=fb[n];f.w=Math.max(1,w/DIV[n]|0);f.h=Math.max(1,h/DIV[n]|0);gl.bindTexture(gl.TEXTURE_2D,tx[n]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,f.w,f.h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tx[n],0)}};
 /* roda um programa: entradas em A, Bt, Ct, Dt; o destino vazio é a tela */
 const roda=(n,saida,ent,val={},px)=>{const{p,u}=pr[n],f=fb[saida];gl.useProgram(p);gl.bindFramebuffer(gl.FRAMEBUFFER,f||null);gl.viewport(0,0,f?f.w:larg,f?f.h:altu);['A','Bt','Ct','Dt'].forEach((s,i)=>{if(!ent[i]||!u[s])return;gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,tx[ent[i]]);gl.uniform1i(u[s],i)});
  const e=fb[ent[0]];val={...val,P:px||(e?[1/e.w,1/e.h]:[1/larg,1/altu])};for(const k in val){if(!u[k])continue;const x=val[k];if(typeof x==='number')gl.uniform1f(u[k],x);else if(x.length>4)gl.uniform4fv(u[k],x);else gl['uniform'+x.length+'fv'](u[k],x)}gl.drawArrays(gl.TRIANGLES,0,3)};
 /* o: medidas, cores e posições do quadro (veja luzQuadro em jogo.js) */
 const pinta=(fonte,o)=>{if(!vivo)return;tamanho(fonte.width,fonte.height);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tx.jogo);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,fonte);
- const g={R:o.R,T:o.T,sol:o.sol};roda('cena','cena',['jogo','ruido'],{...g,c0:o.c0,c1:o.c1,ag:o.ag});
+ const g={R:o.R,T:o.T,sol:o.sol,branco:o.branco??.3};roda('cena','cena',['jogo','ruido'],{...g,c0:o.c0,c1:o.c1,ag:o.ag,quadro:o.quadro});
  roda('claro','b1',['cena'],g);roda('borra','b1x',['b1'],{dir:[1,0]});roda('borra','b1',['b1x'],{dir:[0,1]});
  roda('borra','b2x',['b1'],{dir:[2,0]});roda('borra','b2',['b2x'],{dir:[0,1.6]});roda('borra','b2x',['b2'],{dir:[1.6,0]});roda('borra','b2',['b2x'],{dir:[0,1]});
- roda('raios','raios',['jogo','ruido'],g);
+ if(qual==='relevo')roda('raios','raios',['jogo','ruido'],g);
  roda('final','',['cena','b1','b2','raios'],{...g,mov:o.mov,eu:o.eu,raio:o.raio,som:o.som,luz:o.luz,forca:o.forca,viv:o.viv})};
-return{inicia,pinta,rocha,encosta,volume,N,get vivo(){return vivo}};
+const eu={inicia,pinta,get vivo(){return vivo}};return eu};
+const L=nova();L.nova=nova;Object.assign(L,{rocha,encosta,volume,N});return L;
 })();
