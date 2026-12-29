@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trunfo Mais Geo | Jogo de Geografia</title>
+<meta name="claude:search" content="Jogo de cartas de Geografia no estilo trunfo. O jogador escolhe um baralho (países de cada continente, economia, meio ambiente, energia, rios e outros), compara números com o computador ou com colegas e lê a explicação de cada rodada. Tem carta Super Trunfo, mapa e álbum com ranking dos países.">
+<meta name="description" content="Compare países, rios e montanhas em um jogo de cartas com dados oficiais e explicação em cada rodada.">
+<meta property="og:title" content="Trunfo Mais Geo"><meta property="og:description" content="Compare países, rios e montanhas em 12 baralhos, com mapa e explicação em cada rodada."><meta property="og:image" content="https://lobaounifan-a11y.github.io/mais-geo/img/trunfo.png"><meta property="og:locale" content="pt_BR">
+<meta name="theme-color" content="#007090"><link rel="icon" href="../img/icone.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,500;0,700;0,800;1,900&display=swap">
+<link rel="stylesheet" href="estilo.css"></head><body>
+<div id="inicio">
+<div class="tp"><div class="w"><a href="../"><img src="../img/logo.webp" alt="Mais Geo" width="136" height="44"></a><nav aria-label="Seções"><a href="#baralhos">Baralhos</a><a href="#regras">Regras</a><a href="#album">Álbum</a></nav></div></div>
+<header class="ab"><div class="w"><div><h1>Trunfo Mais&nbsp;Geo</h1><p>Escolha o número mais forte da sua carta e vença a do adversário. Cada rodada termina com mapa e explicação.</p><a class="bt vm" href="#baralhos">Montar a partida</a></div><div id="leque" aria-hidden="true"></div></div></header>
+<main>
+<section class="sc" id="baralhos"><div class="w"><h2>Escolha o baralho</h2><ul id="lb"></ul>
+<h2 class="h2b">Contra quem?</h2>
+<form id="cfg"><ul id="lm"></ul>
+<div id="nomes"><label>Quantos jogadores ou equipes<select id="nj"><option>2</option><option>3</option><option>4</option></select></label><div id="ln"></div></div>
+<div class="pe"><label>Duração<select id="dur"><option value="8">Rápida: 8 rodadas</option><option value="15" selected>Média: 15 rodadas</option><option value="0">Até alguém ficar com tudo</option></select></label><button class="bt vm">Embaralhar e jogar</button></div></form></div></section>
+<section class="sc cr" id="regras"><div class="w"><h2>Como se joga</h2><ol class="rg">
+<li><b>As cartas são sorteadas.</b> O baralho é embaralhado e dividido. Ninguém escolhe carta.</li>
+<li><b>Você vê só o nome do adversário.</b> Os números dele ficam escondidos até você decidir.</li>
+<li><b>Escolha um número da sua carta.</b> Em geral o maior vence. Com a marca “menor vence”, é o contrário.</li>
+<li><b>Quem vence leva as cartas</b> e escolhe na próxima rodada. Empate? As cartas vão para o monte.</li>
+<li><b>O Super Trunfo vence todas,</b> mas pode ser tomado: o adversário leva a carta se acertar uma pergunta sobre ela.</li></ol></div></section>
+<section class="sc" id="album"><div class="w"><h2>Álbum e ranking</h2><p class="lead">Veja todas as cartas de um baralho em ordem. Serve para estudar antes ou para fechar a aula.</p>
+<div class="fl"><label>Baralho<select id="ab"></select></label><label>Ordenar por<select id="aa"></select></label></div><p id="ax"></p><ol id="al"></ol></div></section>
+</main>
+<footer><div class="w"><img src="../img/logo.webp" alt="Mais Geo" width="111" height="36"><p id="fontes"></p><a href="../">Voltar ao Mais Geo</a></div></footer>
+</div>
+<div id="jogo" hidden><div class="jb"><button id="sair">Sair</button><b id="jt"></b><ul id="placar"></ul></div><div id="mesa" tabindex="-1"></div></div>
+<script src="textos.js"></script><script src="dados.js"></script><script src="mapas.js"></script><script src="rios.js"></script><script src="baralhos.js"></script><script src="jogo.js"></script>
+</body></html>

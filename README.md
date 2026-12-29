@@ -16,3 +16,10 @@ Aulas interativas de Geografia do canal Mais Geo.
 - `jogo.js`: tabuleiro, partida, ranking e criador de jogos. Tudo fica no aparelho; o link da turma leva o jogo dentro dele.
 - `planilha.js`: lê .xlsx, .csv e listas coladas. `modelo-snake-mais-geo.xlsx` é o modelo para baixar.
 - `estados.js`: contornos do IBGE. `icones.js`: Material Design Icons.
+
+## Trunfo Mais Geo (`trunfo/`)
+
+- `textos.js`: nome e curiosidade de cada país e as perguntas do Super Trunfo. Pode editar à vontade.
+- `dados.js`: os números das cartas, cada um com o ano (`[valor, ano]`), e as cartas de rios.
+- `baralhos.js`: quais cartas entram em cada baralho, quais números aparecem, o que cada número significa e as frases de explicação.
+- `jogo.js`: partida, palpites, Super Trunfo e álbum. `mapas.js` e `rios.js`: desenhos (Natural Earth). `bandeiras/`: flag-icons (licença MIT).
