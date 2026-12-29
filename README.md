@@ -3,6 +3,7 @@
 Aulas interativas de Geografia do canal Mais Geo.
 
 - Aula nova: copie um bloco no começo da lista `AULAS`, em `aulas.js`. O próprio arquivo explica cada campo.
+- Aula do jogo Corrida do Relevo leva `serie:'relevo'`: fica fixa na seção "Aulas da Corrida do Relevo", fora da lista geral.
 - Vídeo curto novo: inclua uma linha em `VIDEOS`, no mesmo arquivo.
 - Playlists: rode `python3 playlists.py` para atualizar as seções com os vídeos novos do canal. Playlist nova entra na lista `GRUPOS`.
 - As aulas ficam no repositório `lobaounifan-a11y.github.io`, na pasta `aulas/`.

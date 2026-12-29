@@ -36,10 +36,11 @@ const mini=(c,a)=>{const[x,w,h]=nitido(c),m=T(a),P=[a.ponto,...a.mapa],o=P.lengt
 /* lista, temas e busca */
 let tema='';const limpa=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 $('temas').innerHTML=Object.entries(TEMAS).map(([k,v])=>{const n=AULAS.filter(a=>a.tema==k).length;return`<button type="button" data-k="${k}" aria-pressed="false" style="--c:${v.c}${v.e?';--t:#1d2a30':''}"><b>${v.t}</b><span>${n} ${n==1?'aula':'aulas'}</span></button>`}).join('');
-$('lista').innerHTML=AULAS.map((a,i)=>`<li style="--k:${T(a).k}"><canvas class="mp" aria-hidden="true"></canvas><small>${a.lugar}</small><h3>${a.t}</h3><p>${a.d}</p><div class="ac"><a class="bt" href="${BASE+a.id}/" aria-label="Abrir a aula: ${a.t}">Abrir a aula</a>${a.video?`<button class="bt" type="button" data-v="${a.video}" data-l="${a.largo||''}" data-t="${a.t}" aria-label="Ver o vídeo: ${a.t}">${PLAY}Vídeo</button>`:''}</div></li>`).join('');
-const itens=[...$('lista').children],mapas=itens.map(l=>l.querySelector('canvas'));
-const filtra=()=>{const q=limpa($('busca').value.trim());let n=0;itens.forEach((l,i)=>{const a=AULAS[i],ok=(!tema||a.tema==tema)&&limpa([a.t,a.d,a.lugar,T(a).t].join(' ')).includes(q);l.hidden=!ok;l.style.display=ok?'':'none';n+=ok});$('nada').hidden=n>0;$('tit').textContent=tema?TEMAS[tema].t:'Todas as aulas';for(const b of $('temas').children)b.setAttribute('aria-pressed',b.dataset.k==tema);desenha()};
-const desenha=()=>mapas.forEach((c,i)=>{if(c.clientWidth)mini(c,AULAS[i])});
+const cartao=a=>`<li style="--k:${T(a).k}"><canvas class="mp" aria-hidden="true"></canvas><small>${a.lugar}</small><h3>${a.t}</h3><p>${a.d}</p><div class="ac"><a class="bt" href="${BASE+a.id}/" aria-label="Abrir a aula: ${a.t}">Abrir a aula</a>${a.video?`<button class="bt" type="button" data-v="${a.video}" data-l="${a.largo||''}" data-t="${a.t}" aria-label="Ver o vídeo: ${a.t}">${PLAY}Vídeo</button>`:''}</div></li>`,SERIE=AULAS.filter(a=>a.serie);
+$('lista').innerHTML=AULAS.map(cartao).join('');$('serie').innerHTML=SERIE.map(cartao).join('');
+const itens=[...$('lista').children],mapas=[...itens,...$('serie').children].map(l=>l.querySelector('canvas')),DOMAPA=[...AULAS,...SERIE];
+const filtra=()=>{const q=limpa($('busca').value.trim());let n=0;itens.forEach((l,i)=>{const a=AULAS[i],ok=(tema||q||!a.serie)&&(!tema||a.tema==tema)&&limpa([a.t,a.d,a.lugar,T(a).t].join(' ')).includes(q);l.hidden=!ok;l.style.display=ok?'':'none';n+=ok});$('nada').hidden=n>0;$('tit').textContent=tema?TEMAS[tema].t:'Aulas por tema';for(const b of $('temas').children)b.setAttribute('aria-pressed',b.dataset.k==tema);desenha()};
+const desenha=()=>mapas.forEach((c,i)=>{if(c.clientWidth)mini(c,DOMAPA[i])});
 $('temas').onclick=e=>{const b=e.target.closest('button');if(!b)return;tema=tema==b.dataset.k?'':b.dataset.k;filtra();$('aulas').scrollIntoView()};
 $('busca').oninput=filtra;$('limpar').onclick=()=>{tema='';$('busca').value='';filtra()};
 /* vídeos */
@@ -55,6 +56,6 @@ const V=$('video'),qd=$('quadro');
 document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const d=b.dataset;V.className=d.l?'largo':'';$('vt').textContent=d.t;$('yt').href='https://www.youtube.com/watch?v='+d.v;
  qd.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${d.v}?autoplay=1&rel=0&playsinline=1" title="Vídeo do canal Mais Geo" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;V.showModal()});
 V.onclose=()=>qd.innerHTML='';V.onclick=e=>{if(e.target===V)V.close()};$('fechar').onclick=()=>V.close();
-ir(0,false);const ro=new ResizeObserver(()=>{medir();desenha()});ro.observe(cv);desenha();
+filtra();ir(0,false);const ro=new ResizeObserver(()=>{medir();desenha()});ro.observe(cv);desenha();
 if(!calmo)requestAnimationFrame(passo);
 }

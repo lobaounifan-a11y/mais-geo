@@ -57,17 +57,18 @@ p{margin:0}img{display:block;max-width:100%}a{color:inherit}button{font:inherit;
 .cb{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:end;margin-bottom:28px}.cb h2{flex:1 1 300px}
 .cb label{font-weight:700;font-size:16px;display:grid;gap:4px;flex:0 1 320px}
 input{font:inherit;color:inherit;min-height:48px;padding:6px 14px;border:2px solid #9fb0b8;border-radius:8px;width:100%;background:#fff}
-#lista{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px;list-style:none;margin:0;padding:0}
-#lista li{position:relative;display:flex;flex-direction:column}
+.lista{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px;list-style:none;margin:0;padding:0}
+.lista li{position:relative;display:flex;flex-direction:column}
 .mp{display:block;width:100%;aspect-ratio:3/2;border-radius:10px}
-#lista small{font-weight:800;font-size:16px;color:var(--k);margin-top:12px}
-#lista h3{font-size:27px;margin:2px 0 6px}#lista p{color:var(--mut);margin-bottom:12px}
+.lista small{font-weight:800;font-size:16px;color:var(--k);margin-top:12px}
+.lista h3{font-size:27px;margin:2px 0 6px}.lista p{color:var(--mut);margin-bottom:12px}
 .ac{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
 .ac a{background:var(--ink);color:#fff}.ac a::after{content:"";position:absolute;inset:0}
 li:hover .ac a{background:var(--vm)}
 .ac button{position:relative;z-index:1;background:none;border:2px solid #9fb0b8}.ac button:hover{border-color:var(--ink)}
 .ac svg,.vd svg{width:16px;height:16px;fill:currentColor;flex:none}
 #nada{font-size:21px;padding:20px 0}#nada button{border:0;background:none;padding:10px 0;font-weight:800;text-decoration:underline}
+.sr{background:#e4f3e9;padding-block:clamp(40px,5vw,68px)}.sr .lead{max-width:34em;margin-bottom:28px}
 /* videos */
 .vs{background:var(--am);padding-block:clamp(40px,5vw,68px)}
 .vs .hd{max-width:34em;margin-bottom:22px}.vs .hd p{margin-top:8px;font-size:19px}
@@ -105,10 +106,10 @@ dialog.largo{width:min(94vw,1000px)}dialog::backdrop{background:#000b}
 #quadro{aspect-ratio:9/16;background:#000;border-radius:8px;overflow:hidden}.largo #quadro{aspect-ratio:16/9}#quadro iframe{width:100%;height:100%;border:0;display:block}
 .vh{display:flex;align-items:center;gap:12px;margin-bottom:12px}.vh h2{flex:1;font-size:22px}.vh button{background:#fff;color:var(--ink)}
 #yt{display:inline-block;padding:12px 0 2px;font-weight:700}dialog :focus-visible{outline-color:#fff}.ab .x>a:focus-visible,.qf :focus-visible{outline-color:#fff}
-@media(max-width:900px){#lista{grid-template-columns:repeat(2,minmax(0,1fr))}.tm{grid-template-columns:repeat(2,minmax(0,1fr))}.tm button{min-height:100px}}
+@media(max-width:900px){.lista{grid-template-columns:repeat(2,minmax(0,1fr))}.tm{grid-template-columns:repeat(2,minmax(0,1fr))}.tm button{min-height:100px}}
 @media(max-width:760px){.he{grid-template-columns:minmax(0,1fr);padding-block:22px 0}.he .x{display:contents}.he h1{order:0}.he .x>p{order:1;margin:0;font-size:19px}.gb{order:2}.ps{order:3;margin:0 0 28px;max-width:none}.dp{margin-top:-84px}#fala{font-size:16px;padding:8px 10px}#globo{max-width:400px}.ps h2{min-height:0;font-size:28px}
 .cu .w,.qf .w,.jg .w{grid-template-columns:minmax(0,1fr)}.qf .x{padding-bottom:0}.av{padding-top:0;max-width:460px}.vd{columns:1}.ph .st{display:none}.ph a{margin-left:0;flex-basis:100%;padding:4px 0 8px}.tp img{height:36px}.tp nav a{padding:12px 5px;font-size:16.5px;white-space:nowrap}.tp .w{gap:6px}.tp img{height:32px}}
-@media(max-width:560px){.ct dl{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}#lista{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.ct dl{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}.lista{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dp img.oi{animation:none}}
 </style></head><body>
 <header class="ab"><div class="tp"><div class="w"><a href="#"><img src="img/logo.webp" alt="Mais Geo"></a><nav aria-label="Seções"><a href="#aulas">Aulas</a><a href="#jogos">Jogos</a><a href="#playlists">Playlists</a><a href="#quem">Quem faz</a></nav></div></div>
@@ -118,10 +119,11 @@ dialog.largo{width:min(94vw,1000px)}dialog::backdrop{background:#000b}
 <div class="gb"><canvas id="globo" role="img" aria-label="Globo com um ponto para cada aula. Use os botões de aula anterior e próxima para viajar."></canvas><div class="dp" id="dupla"><img id="lob" src="img/lobinho0.webp" alt="Lobinho"><p id="fala"></p><img id="roc" src="img/rocha0.webp" alt="Velho Rocha"></div></div></div></header>
 <main>
 <section class="jg" id="jogos"><div class="w"><a href="snake/" tabindex="-1" aria-hidden="true"><img src="img/snake-mapa.webp" alt="" width="1200" height="750" loading="lazy"></a><div><h2>Snake Mais Geo</h2><p>Leve a cobra até a resposta certa em 25 mundos de Geografia. Ou monte o seu jogo com uma lista ou planilha.</p><div class="r"><a class="bt" href="snake/">Jogar agora</a><a class="bt b2" href="snake/#criar">Criar o meu jogo</a></div></div></div>
-<div class="w"><a href="relevo/" tabindex="-1" aria-hidden="true"><img src="img/relevo-jogo.webp" alt="" width="1200" height="750" loading="lazy"></a><div><h2>Corrida do Relevo</h2><p>Cinco fases pelo Brasil, do pampa ao Pico da Neblina, com o Lobinho ou o Velho Rocha. O chão de cada fase é o relevo de verdade.</p><div class="r"><a class="bt" href="relevo/">Jogar agora</a></div></div></div>
+<div class="w"><a href="relevo/" tabindex="-1" aria-hidden="true"><img src="img/relevo-jogo.webp" alt="" width="1200" height="750" loading="lazy"></a><div><h2>Corrida do Relevo</h2><p>Cinco fases pelo Brasil, do pampa ao Pico da Neblina, com o Lobinho ou o Velho Rocha. O chão de cada fase é o relevo de verdade.</p><div class="r"><a class="bt" href="relevo/">Jogar agora</a><a class="bt b2" href="#aulas-do-relevo">Ver as aulas</a></div></div></div>
 <div class="w"><a href="trunfo/" tabindex="-1" aria-hidden="true"><img src="img/trunfo-cartas.webp" alt="" width="1200" height="750" loading="lazy"></a><div><h2>Trunfo Mais Geo</h2><p>Compare países, rios e montanhas em 12 baralhos com dados oficiais. Jogue contra o Lobinho, com os amigos ou com a turma no projetor.</p><div class="r"><a class="bt" href="trunfo/">Jogar agora</a><a class="bt b2" href="trunfo/#album">Ver as cartas</a></div></div></div></section>
+<section class="sr" id="aulas-do-relevo"><div class="w"><h2>Aulas da Corrida do Relevo</h2><p class="lead">Uma aula para cada fase do jogo. Dê a aula e depois chame a turma para jogar.</p><ul class="lista" id="serie"></ul></div></section>
 <div class="tm" id="temas" role="group" aria-label="Filtrar aulas por tema"></div>
-<section class="au" id="aulas"><div class="w"><div class="cb"><h2 id="tit">Todas as aulas</h2><label for="busca">Procurar<input id="busca" type="search" placeholder="Cerrado, petróleo, clima" autocomplete="off"></label></div><ul id="lista"></ul><p id="nada" hidden>Nenhuma aula com essa busca. <button type="button" id="limpar">Ver todas</button></p></div></section>
+<section class="au" id="aulas"><div class="w"><div class="cb"><h2 id="tit">Aulas por tema</h2><label for="busca">Procurar<input id="busca" type="search" placeholder="Cerrado, petróleo, clima" autocomplete="off"></label></div><ul class="lista" id="lista"></ul><p id="nada" hidden>Nenhuma aula com essa busca. <button type="button" id="limpar">Ver todas</button></p></div></section>
 <section class="vs" id="videos"><div class="w"><div class="hd"><h2>Um assunto em poucos minutos</h2><p>Vídeos curtos do canal, bons para começar a aula ou revisar.</p></div><ul class="vd" id="vids"></ul></div></section>
 <section class="pls" id="playlists"><div class="w"><h2>Playlists do canal</h2><p class="lead">Toque em um tema para ir direto a ele, ou role a página e escolha um vídeo.</p><nav id="idx" aria-label="Playlists"></nav></div><div id="est"></div></section>
 <section class="cu"><div class="w"><h2>Como usar na sala</h2><dl><div><dt>Projete e avance</dt><dd>Use as setas do teclado, deslize o dedo ou toque no canto da tela. O slide se ajusta ao projetor e ao celular.</dd></div><div><dt>Chame a turma para tocar</dt><dd>Tem votação, cartões para virar, globo para girar e etapas para pôr em ordem.</dd></div><div><dt>Feche com o superquiz</dt><dd>São 10 questões no estilo do Enem. Cada alternativa explica por que está certa ou errada.</dd></div><div><dt>Confira as fontes</dt><dd>Cada aula traz a lista de onde os dados saíram.</dd></div></dl></div></section>
