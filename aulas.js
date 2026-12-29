@@ -13,6 +13,7 @@ const TEMAS={
  mundo:{t:'Economia e poder',c:'#c4161c',k:'#c4161c'}
 };
 const AULAS=[
+ {id:'guerra-dos-chips',fala:'R|O chip vem do quartzo, menino. É da minha família!',t:'A guerra dos chips',tema:'mundo',lugar:'Taiwan',ponto:[121,23.8],mapa:[[-98,39],[5.3,52],[104,35],[-51.2,-30]],liga:'sai',d:'Por que Estados Unidos e China brigam por uma plaquinha de silício, e onde o Brasil entra nisso.'},
  {id:'rio-paraguai-cheia',fala:'L|Nasce no Brasil? Então foi a gente que mandou a água?',t:'O rio Paraguai bateu o recorde',tema:'terra',lugar:'Assunção, Paraguai',ponto:[-57.64,-25.28],mapa:[[-56.5,-14.6],[-57.6,-18.5],[-57.64,-25.28],[-58.6,-27.3],[-58.4,-34.2]],liga:'rota',video:'61oAOXkNcUI',d:'A cheia de 2026, a planície de inundação, o Pantanal, a bacia Platina e o El Niño.'},
  {id:'cerrado-encolhe',fala:'R|Cair não é parar, menino. E respeita a raiz!',t:'O Cerrado está sumindo?',tema:'terra',lugar:'Goiás, Brasil',ponto:[-49.2,-16],mapa:[[-45.3,-6],[-48.3,-10.2],[-44.5,-8.5],[-45,-12.1]],liga:'sai',video:'oOy3l-XBfEQ',d:'O desmatamento caiu, mas o bioma ainda encolhe: solos, águas, Matopiba e Código Florestal.'},
  {id:'cuba-ataque-fidel',fala:'R|1959? Menino, eu já tinha até rachadura!',t:'Cuba sob ataque: de Fidel até hoje',tema:'mundo',lugar:'Havana, Cuba',ponto:[-82.4,23.1],mapa:[[-77,38.9],[37.6,55.7]],liga:'sai',video:'b9-ucCvhyWg',d:'O ataque ao porto de Havana, a revolução de 1959, o governo Fidel e como a ilha está hoje.'},
