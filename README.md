@@ -26,6 +26,7 @@ Aulas interativas de Geografia do canal Mais Geo.
 
 ## Corrida do Relevo (`relevo/`)
 
-- `fase.js`: textos, perguntas (`f` = Fundamental, `v` = Vestibular), cartões-postais e a posição dos obstáculos da fase Centro-Sudeste.
-- `perfil.js`: elevação real de Corumbá a Santos (Terrain Tiles da AWS, com dados SRTM). Gerado, não editar.
-- `arte.js`: desenhos do cenário em SVG. `jogo.js`: física, desenho e telas. Os contornos do mapa vêm de `snake/estados.js`.
+- `fase1.js` a `fase5.js` (Centro-Sudeste, Nordeste, Cerrado, Sul e Amazônia): textos, perguntas (`f` = Fundamental, `v` = Vestibular), cartões-postais, cenário e posição dos obstáculos. A resposta certa é sempre a primeira; o jogo embaralha.
+- Link direto para uma fase: `relevo/?fase=3`.
+- `perfil.js`: elevação real das cinco rotas (Terrain Tiles da AWS, com dados SRTM). Gerado, não editar.
+- `arte.js` e `arte2.js`: desenhos do cenário em SVG. `jogo.js`: física, desenho e telas. Os contornos do mapa vêm de `snake/estados.js`.
