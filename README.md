@@ -23,3 +23,9 @@ Aulas interativas de Geografia do canal Mais Geo.
 - `dados.js`: os números das cartas, cada um com o ano (`[valor, ano]`), e as cartas de rios.
 - `baralhos.js`: quais cartas entram em cada baralho, quais números aparecem, o que cada número significa e as frases de explicação.
 - `jogo.js`: partida, palpites, Super Trunfo e álbum. `mapas.js` e `rios.js`: desenhos (Natural Earth). `bandeiras/`: flag-icons (licença MIT).
+
+## Corrida do Relevo (`relevo/`)
+
+- `fase.js`: textos, perguntas (`f` = Fundamental, `v` = Vestibular), cartões-postais e a posição dos obstáculos da fase Centro-Sudeste.
+- `perfil.js`: elevação real de Corumbá a Santos (Terrain Tiles da AWS, com dados SRTM). Gerado, não editar.
+- `arte.js`: desenhos do cenário em SVG. `jogo.js`: física, desenho e telas. Os contornos do mapa vêm de `snake/estados.js`.
