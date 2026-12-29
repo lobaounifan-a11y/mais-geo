@@ -24,6 +24,10 @@ Aulas interativas de Geografia do canal Mais Geo.
 - `baralhos.js`: quais cartas entram em cada baralho, quais números aparecem, o que cada número significa e as frases de explicação.
 - `jogo.js`: partida, palpites, Super Trunfo e álbum. `mapas.js` e `rios.js`: desenhos (Natural Earth). `bandeiras/`: flag-icons (licença MIT).
 
+## Tela cheia (`tela.js`)
+
+- Põe o botão no topo de todas as páginas. Em página nova, basta incluir o script; ele usa a faixa `.tp`.
+
 ## Corrida do Relevo (`relevo/`)
 
 - `fase1.js` a `fase5.js` (Centro-Sudeste, Nordeste, Cerrado, Sul e Amazônia): textos, perguntas (`f` = Fundamental, `v` = Vestibular), cartões-postais, cenário e posição dos obstáculos. A resposta certa é sempre a primeira; o jogo embaralha.
