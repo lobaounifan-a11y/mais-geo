@@ -18,6 +18,14 @@ Aulas interativas de Geografia do canal Mais Geo.
 - `planilha.js`: lê .xlsx, .csv e listas coladas. `modelo-snake-mais-geo.xlsx` é o modelo para baixar.
 - `estados.js`: contornos do IBGE. `icones.js`: Material Design Icons.
 
+## Rolê em Goiânia (`goiania/`)
+
+- `lugares.js`: os 104 lugares, com posição, fala e pergunta (a primeira opção é a certa; o jogo embaralha). Mantenha as opções com tamanho parecido.
+- `conteudo.js`: falas e perguntas dos 8 lugares principais e as curiosidades dos pequis.
+- `modelos.js`: personagens, carro e monumentos em 3D (Three.js). `jogo.js`: cidade, trânsito, GPS, mapa e telas. `rede.js`: ruas e menor caminho.
+- `cidade.json`: ruas, parques, lagos e rios reais. Dados © colaboradores do OpenStreetMap (licença ODbL): mantenha o crédito na tela.
+- Ao mudar um arquivo, aumente o `?v=` dele no `index.html` (o de `cidade.json` fica no `jogo.js`).
+
 ## Trunfo Mais Geo (`trunfo/`)
 
 - `textos.js`: nome e curiosidade de cada país e as perguntas do Super Trunfo. Pode editar à vontade.

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Rolê em Goiânia</title>
+<meta name="claude:search" content="Jogo 3D educativo de dirigir por Goiânia inteira, com o mapa real de ruas, parques e lagos num raio de 15 km da Praça Cívica. O jogador leva Lobinho e Velho Rocha num conversível amarelo, visita 104 lugares importantes, responde a perguntas de Geografia e História e junta pequis. Visual low-poly com prédios art déco, ipês e pôr do sol. Também: jogo de carro, quiz de Goiás, Mais Geo.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="description" content="Dirija por Goiânia inteira em 3D com o Lobinho e o Velho Rocha: ruas reais, 104 lugares e perguntas de Geografia e História. Jogo grátis do Mais Geo.">
+<meta property="og:title" content="Rolê em Goiânia"><meta property="og:description" content="Goiânia inteira em 3D: ruas reais e 104 lugares para visitar."><meta property="og:image" content="https://lobaounifan-a11y.github.io/mais-geo/img/goiania.png"><meta property="og:locale" content="pt_BR">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Rolê em Goiânia"><link rel="apple-touch-icon" href="../img/icone.png"><link rel="icon" href="../img/icone.png"><meta name="theme-color" content="#1c2f63">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Lilita+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css?v=1"></head><body>
+<canvas id="cena" aria-label="Cidade em 3D"></canvas>
+
+<section id="inicio">
+ <a class="sair" href="../#jogos">Outros jogos</a>
+ <div class="topo"><img src="logo.png" alt="Mais Geo" width="180"><h1>Rolê em Goiânia</h1>
+ <p>A cidade inteira para dirigir com o Lobinho e o Velho Rocha. São 104 lugares de verdade, cada um com sua pergunta.</p></div>
+ <div class="base"><button id="jogar" class="grande" disabled>Baixando o mapa…</button>
+ <p class="ajuda"><span class="pc">Setas ou WASD dirigem, espaço freia, H buzina, M abre o mapa.</span><span class="cel">Use os botões na tela para dirigir.</span> Ruas, parques e lagos nos lugares reais. Prédios e modelos simplificados. Mapa © colaboradores do OpenStreetMap.</p></div>
+</section>
+
+<div id="hud" hidden>
+ <div id="placar"><b id="pontos">0</b><span>pontos</span><b id="npq">0</b><span>pequis</span><b id="npar">0/104</b><span>lugares</span></div>
+ <div id="alvo"><span id="alvoNome"></span><b id="alvoDist"></b></div>
+ <div id="menu"><button id="bMapa">Mapa</button><button id="bLuz" aria-label="Mudar a hora do dia">Tarde</button><button id="bSom" aria-label="Ligar ou desligar o som">Som</button><button id="bVolta" aria-label="Voltar o carro para a rua">Destravar</button></div>
+ <button id="mini" aria-label="Abrir o mapa"><canvas id="mm" width="340" height="340"></canvas></button>
+ <div id="vel"><b id="kmh">0</b><span>km/h</span></div>
+ <div id="rua"></div>
+ <div id="toast"><img alt=""><p></p></div>
+ <div id="toque"><div><button data-k="esq" aria-label="Esquerda"><svg viewBox="0 0 24 24"><path d="M16 4 6 12l10 8z"/></svg></button><button data-k="dir" aria-label="Direita"><svg viewBox="0 0 24 24"><path d="m8 4 10 8-10 8z"/></svg></button></div>
+ <div><button data-k="re" class="re">Freio<br>e ré</button><button data-k="ac" class="ac">Acelerar</button></div></div>
+</div>
+
+<section id="papo" hidden role="dialog" aria-live="polite"><img id="cara" alt=""><div id="balao"><h2 id="quem"></h2><p id="texto"></p><div id="ops"></div><button id="segue">Continuar</button></div></section>
+
+<section id="mapao" hidden role="dialog" aria-label="Mapa e passaporte"><div class="caixa"><header><h2>Passaporte de Goiânia</h2><span id="conta"></span><button id="fecha">Voltar ao jogo</button></header>
+ <div class="dois"><div id="mcx"><canvas id="mg"></canvas><div id="zoom"><button id="mMais" aria-label="Aproximar">+</button><button id="mMenos" aria-label="Afastar">−</button><button id="mEu">Eu</button></div>
+ <div id="sel" hidden><div><b id="selN"></b><span id="selC"></span></div><button id="selR">Traçar rota</button><button id="selJ">Ir já</button></div></div>
+ <div id="lado"><input id="busca" type="search" placeholder="Buscar um lugar" aria-label="Buscar um lugar"><div id="cats"></div><ul id="lista"></ul></div></div>
+ <p id="cred">Mapa © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores do OpenStreetMap</a></p></div></section>
+<div id="nuvem"><b>Voando sobre Goiânia…</b></div>
+
+<section id="fim" hidden role="dialog"><div class="caixa"><div class="par"><img src="lobinho.png" alt="Lobinho"><img src="rocha.png" alt="Velho Rocha"></div><h2 id="fTit"></h2><p id="fTxt"></p><p id="fSub"></p><div class="lin"><button id="fCont">Continuar passeando</button><button id="fNovo">Jogar de novo</button></div></div></section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="rede.js?v=1"></script><script src="lugares.js?v=1"></script><script src="conteudo.js?v=1"></script><script src="modelos.js?v=1"></script><script src="jogo.js?v=1"></script>
+</body></html>
