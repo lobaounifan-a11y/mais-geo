@@ -237,7 +237,7 @@ const titulo=()=>{const n=nf();return n>=NL?'goianiense de carteirinha':n>=70?'g
 function final(){modo='fim';const n=LUGARES.reduce((a,p)=>a+p.q.length,0);const t=titulo();$('fTit').textContent=t[0].toUpperCase()+t.slice(1);$('fTxt').textContent=`Você visitou os ${NL} lugares, acertou ${J.certas} de ${n} perguntas, juntou ${J.peq.length} de ${PQ.length} pequis e fez ${J.pts} pontos.`;$('fSub').textContent=J.peq.length<PQ.length?'Ainda há pequis pela cidade. Procure os pontos laranja no mapa pequeno.':'Você achou todos os pequis!';$('fim').hidden=false;solta()}
 // ---------- rotas: seis passeios com começo e fim
 const acertos=r=>r.ps.reduce((a,i)=>a+(J.feitas[i]||0),0),pergs=r=>r.ps.reduce((a,i)=>a+ID.get(i).q.length,0),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-function abreRotas(){if(modo!='jogo')return;solta();est.v=0;modo='rotas';$('rFecha').hidden=!J.rota&&!J.livre;$('rNum').textContent=`${nf()} de ${NL} lugares`;$('rLivre').textContent=nf()?'Continuar o roteiro':'Começar o roteiro';$('rTodo').classList.toggle('atual',J.livre);
+function abreRotas(){if(modo!='jogo')return;solta();est.v=0;modo='rotas';$('rFecha').hidden=!J.rota&&!J.livre;$('rNum').textContent=`${nf()} de ${NL} lugares`;$('rLivre').textContent=nf()?'Continuar o roteiro':'Começar o roteiro';$('rTodo').classList.toggle('atual',J.livre);$('rZera').hidden=!temJogo();
  $('rLista').replaceChildren(...ROTAS.map((r,i)=>{const n=nR(r),t=r.ps.length,li=el('li',r.id==J.rota?'atual':''),s=el('span','rs'),d=el('div','rt'),a=el('div','ra');li.style.setProperty('--r',r.cor);s.innerHTML=selo(r.id,84,r.id in J.selos);d.append(el('h3','',`${i+1}. ${r.n}`),el('p','',r.d),el('b','',r.id in J.selos?`Selo ganho: ${J.selos[r.id]} de ${pergs(r)} acertos`:`${n} de ${t} paradas`));
   const b=el('button','',n==t?'Refazer':n?'Continuar':'Começar'),l=el('a','','Ver a aula');b.setAttribute('aria-label',b.textContent+' a rota '+r.n);b.onclick=()=>iniciaRota(r);l.href=`aulas/${r.id}/`;l.setAttribute('aria-label','Ver a aula '+r.n);a.append(b,l);li.append(s,d,a);return li}));$('rotas').hidden=false;$('rotas').querySelector('.caixa').scrollTop=0}
 const fechaRotas=()=>{$('rotas').hidden=true;modo='jogo'};
@@ -259,7 +259,12 @@ async function vaiJa(p){fechaMapa();modo='voo';$('nuvem').classList.add('on');no
 $('selR').onclick=()=>MV.sel&&rotaPara(MV.sel);$('selJ').onclick=()=>MV.sel&&vaiJa(MV.sel);$('busca').oninput=lista;
 let PEDE=new URLSearchParams(location.search).get('rota');
 function comeca(){liga();ac?.resume();$('inicio').hidden=true;$('hud').hidden=false;modo='jogo';placar();calcula();const r=RT.get(PEDE);if(r){PEDE=null;return iniciaRota(r)}if(PEDE=='completo'){PEDE=null;return passeioLivre()}if(!J.rota&&!J.livre)return abreRotas();const a=ID.get(J.alvo);toast(['L',a?'Segue as setas brancas! Próximo lugar: '+a.n+'.':'Passeio livre pela cidade!'])}
-function zera(){J=NOVO();PQ.forEach(p=>p.ok=false);LUGARES.forEach(p=>p.fora=false);$('fim').hidden=true;modo='jogo';placar();calcula();salva();abreRotas()}
+const temJogo=()=>nf()>0||J.pts>0||J.peq.length>0||Object.keys(J.selos).length>0;
+function limpa(){J=NOVO();PQ.forEach(p=>p.ok=false);LUGARES.forEach(p=>p.fora=false);salva()}
+// botão de zerar pede dois toques: o segundo confirma
+function confirma(b,f){const t=b.textContent;let h;const volta=()=>{clearTimeout(h);b.classList.remove('certeza');b.textContent=t};b.onclick=()=>{if(b.classList.contains('certeza')){volta();f()}else{b.classList.add('certeza');b.textContent='Tem certeza? Toque de novo para apagar tudo';h=setTimeout(volta,6000)}}}
+confirma($('rZera'),zera);confirma($('iZera'),()=>{limpa();$('iZera').hidden=true;diga(RT.has(PEDE)?'Começar a rota':PEDE=='completo'?'Começar o roteiro':'Dar a partida')});
+function zera(){limpa();$('rotas').hidden=true;$('fim').hidden=true;modo='jogo';placar();calcula();salva();abreRotas()}
 const destrava=()=>{poeNaRua(est.x,est.z);calcula()};
 $('jogar').onclick=comeca;$('segue').onclick=segue;$('mini').onclick=abreMapa;$('bMapa').onclick=abreMapa;$('fecha').onclick=fechaMapa;$('fCont').onclick=()=>{$('fim').hidden=true;modo='jogo'};$('fNovo').onclick=zera;$('bVolta').onclick=destrava;$('bLuz').onclick=()=>ilumina((luz+1)%3);$('bSom').onclick=()=>{mudo=!mudo;$('bSom').textContent=mudo?'Mudo':'Som'};
 const K={},TC={ArrowLeft:'esq',KeyA:'esq',ArrowRight:'dir',KeyD:'dir',ArrowUp:'ac',KeyW:'ac',ArrowDown:'re',KeyS:'re',Space:'fr'};function solta(){for(const k in K)K[k]=false}
@@ -301,7 +306,7 @@ const mc=$('mm').getContext('2d');
 try{const s=JSON.parse(localStorage.getItem(CH));if(s?.feitas&&s.peq){J={...NOVO(),...s};if(J.rota&&(!rotaJ()||nR(rotaJ())==rotaJ().ps.length)){J.rota=null;J.livre=true}for(const r of ROTAS)if(nR(r)==r.ps.length)J.selos[r.id]??=acertos(r);for(const i of J.peq)if(PQ[i])PQ[i].ok=true;if(!J.alvo||J.alvo in J.feitas||!ID.has(J.alvo))J.alvo=J.fim?null:proximo()}}catch(e){}
 {const g=arPerto(70,-150);poeNaRua(70,-150);const a=ID.get(J.alvo);if(a&&J.alvo!='praca'&&nf()){poeNaRua(...a.p,a)}}
 tam();ilumina(0);diga('Construindo os prédios…');await new Promise(r=>setTimeout(r,30));areas();{let k=0;while(!blocos(120)&&k++<200)await new Promise(r=>setTimeout(r,0))}verdes();placar();
-$('jogar').disabled=false;diga(RT.has(PEDE)?'Começar a rota':PEDE=='completo'?'Começar o roteiro':J.pts||nf()?'Continuar o rolê':'Dar a partida');if(RT.has(PEDE))$('sobre').textContent=`Rota ${ROTAS.findIndex(r=>r.id==PEDE)+1}: ${RT.get(PEDE).n}. São 6 paradas, com perguntas em cada uma.`;
+$('jogar').disabled=false;$('iZera').hidden=!temJogo();diga(RT.has(PEDE)?'Começar a rota':PEDE=='completo'?'Começar o roteiro':J.pts||nf()?'Continuar o rolê':'Dar a partida');if(RT.has(PEDE))$('sobre').textContent=`Rota ${ROTAS.findIndex(r=>r.id==PEDE)+1}: ${RT.get(PEDE).n}. São 6 paradas, com perguntas em cada uma.`;
 window.jogo={postal,iniciaRota,passeioLivre,abreRotas,nR,verdes,areas,blocos,quieta(v){modo=v},sim(dt){if(modo=='jogo'){dirige(dt);transito(dt);areas();blocos(3);if((tqs-=dt)<0){tqs=.4;gps()}}},est,K,get J(){return J},get modo(){return modo},ilumina,R,TR,get rota(){return rota},PQ,ID,LUGARES,vaiJa,rotaPara,ruaPerto,perto,noObb,E,NO,abreMapa,fechaMapa,BL,MV,mapaGrande,poeNaRua,cam,PARQ};
 requestAnimationFrame(quadro);
 })();

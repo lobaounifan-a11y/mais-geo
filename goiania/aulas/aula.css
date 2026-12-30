@@ -42,3 +42,4 @@ input[type=range]{width:100%;height:2.4rem;accent-color:var(--r);cursor:pointer;
 @media(min-width:821px){.fala{flex-shrink:0}.par .fala:nth-child(n+3) img{width:3.4rem;height:3.4rem}.par .fala:nth-last-child(n+3) img{width:3.4rem;height:3.4rem}}
 .barras button{min-height:2.4rem}
 .postal .alta{object-fit:contain;background:var(--azul)}
+.zera{justify-self:start}.certeza,.certeza:hover{background:var(--nao)!important;color:#fff;border-color:var(--nao)}
