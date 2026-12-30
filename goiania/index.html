@@ -3,25 +3,25 @@
 <title>Rolê em Goiânia</title>
 <meta name="claude:search" content="Jogo 3D educativo de dirigir por Goiânia inteira, com o mapa real de ruas, parques e lagos num raio de 15 km da Praça Cívica. O jogador leva Lobinho e Velho Rocha num conversível amarelo, visita 104 lugares importantes, responde a perguntas de Geografia e História e junta pequis. Visual low-poly com prédios art déco, ipês e pôr do sol. Também: jogo de carro, quiz de Goiás, Mais Geo.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<meta name="description" content="Dirija por Goiânia inteira em 3D com o Lobinho e o Velho Rocha: ruas reais, 104 lugares e perguntas de Geografia e História. Jogo grátis do Mais Geo.">
+<meta name="description" content="Dirija por Goiânia inteira em 3D com o Lobinho e o Velho Rocha: ruas reais, 6 rotas temáticas, 104 lugares e perguntas de Geografia e História. Jogo grátis do Mais Geo.">
 <meta property="og:title" content="Rolê em Goiânia"><meta property="og:description" content="Goiânia inteira em 3D: ruas reais e 104 lugares para visitar."><meta property="og:image" content="https://lobaounifan-a11y.github.io/mais-geo/img/goiania.png"><meta property="og:locale" content="pt_BR">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Rolê em Goiânia"><link rel="apple-touch-icon" href="../img/icone.png"><link rel="icon" href="../img/icone.png"><meta name="theme-color" content="#1c2f63">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Lilita+One&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=1"></head><body>
+<link rel="stylesheet" href="estilo.css?v=2"></head><body>
 <canvas id="cena" aria-label="Cidade em 3D"></canvas>
 
 <section id="inicio">
  <a class="sair" href="../#jogos">Outros jogos</a>
  <div class="topo"><img src="logo.png" alt="Mais Geo" width="180"><h1>Rolê em Goiânia</h1>
- <p>A cidade inteira para dirigir com o Lobinho e o Velho Rocha. São 104 lugares de verdade, cada um com sua pergunta.</p></div>
+ <p id="sobre">A cidade inteira para dirigir com o Lobinho e o Velho Rocha. Faça uma das 6 rotas ou o roteiro completo, com 104 lugares.</p></div>
  <div class="base"><button id="jogar" class="grande" disabled>Baixando o mapa…</button>
  <p class="ajuda"><span class="pc">Setas ou WASD dirigem, espaço freia, H buzina, M abre o mapa.</span><span class="cel">Use os botões na tela para dirigir.</span> Ruas, parques e lagos nos lugares reais. Prédios e modelos simplificados. Mapa © colaboradores do OpenStreetMap.</p></div>
 </section>
 
 <div id="hud" hidden>
  <div id="placar"><b id="pontos">0</b><span>pontos</span><b id="npq">0</b><span>pequis</span><b id="npar">0/104</b><span>lugares</span></div>
- <div id="alvo"><span id="alvoNome"></span><b id="alvoDist"></b></div>
- <div id="menu"><button id="bMapa">Mapa</button><button id="bLuz" aria-label="Mudar a hora do dia">Tarde</button><button id="bSom" aria-label="Ligar ou desligar o som">Som</button><button id="bVolta" aria-label="Voltar o carro para a rua">Destravar</button></div>
+ <div id="alvo"><span id="alvoRota" role="img" hidden></span><span id="alvoNome"></span><span class="lj"><b id="alvoDist"></b><button id="bJa" hidden>Ir já</button></span></div>
+ <div id="menu"><button id="bRotas">Rotas</button><button id="bMapa">Mapa</button><button id="bLuz" aria-label="Mudar a hora do dia">Tarde</button><button id="bSom" aria-label="Ligar ou desligar o som">Som</button><button id="bVolta" aria-label="Voltar o carro para a rua">Destravar</button></div>
  <button id="mini" aria-label="Abrir o mapa"><canvas id="mm" width="340" height="340"></canvas></button>
  <div id="vel"><b id="kmh">0</b><span>km/h</span></div>
  <div id="rua"></div>
@@ -37,10 +37,13 @@
  <div id="sel" hidden><div><b id="selN"></b><span id="selC"></span></div><button id="selR">Traçar rota</button><button id="selJ">Ir já</button></div></div>
  <div id="lado"><input id="busca" type="search" placeholder="Buscar um lugar" aria-label="Buscar um lugar"><div id="cats"></div><ul id="lista"></ul></div></div>
  <p id="cred">Mapa © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores do OpenStreetMap</a></p></div></section>
+<section id="rotas" hidden role="dialog" aria-label="Escolha da rota"><div class="caixa"><header><h2>Escolha seu passeio</h2><button id="rFecha">Voltar ao jogo</button></header>
+ <p>Faça uma rota de 6 paradas e ganhe o selo, ou encare o roteiro completo. O que você já visitou vale nos dois.</p><ol id="rLista"></ol><div id="rTodo"><div><h3>Roteiro completo</h3><p>A cidade inteira: os 104 lugares, na ordem que você quiser. O jogo sempre mostra o mais perto.</p><b id="rNum"></b></div><button id="rLivre"></button></div></div></section>
+<section id="fimR" hidden role="dialog" aria-labelledby="rTit"><div class="caixa"><div id="rSelo"></div><h2 id="rTit"></h2><p id="rTxt"></p><p id="rSub"></p><div class="lin"><button id="rProx"></button><a id="rAula" class="bt">Ver a aula desta rota</a><button id="rOutra">Escolher outra rota</button><button id="rSolto">Roteiro completo</button></div></div></section>
 <div id="nuvem"><b>Voando sobre Goiânia…</b></div>
 
 <section id="fim" hidden role="dialog"><div class="caixa"><div class="par"><img src="lobinho.png" alt="Lobinho"><img src="rocha.png" alt="Velho Rocha"></div><h2 id="fTit"></h2><p id="fTxt"></p><p id="fSub"></p><div class="lin"><button id="fCont">Continuar passeando</button><button id="fNovo">Jogar de novo</button></div></div></section>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-<script src="rede.js?v=1"></script><script src="lugares.js?v=1"></script><script src="conteudo.js?v=1"></script><script src="modelos.js?v=1"></script><script src="jogo.js?v=1"></script>
+<script src="rede.js?v=2"></script><script src="lugares.js?v=2"></script><script src="rotas.js?v=2"></script><script src="conteudo.js?v=2"></script><script src="modelos.js?v=2"></script><script src="jogo.js?v=2"></script>
 </body></html>

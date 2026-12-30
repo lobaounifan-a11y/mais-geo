@@ -23,8 +23,12 @@ Aulas interativas de Geografia do canal Mais Geo.
 - `lugares.js`: os 104 lugares, com posição, fala e pergunta (a primeira opção é a certa; o jogo embaralha). Mantenha as opções com tamanho parecido.
 - `conteudo.js`: falas e perguntas dos 8 lugares principais e as curiosidades dos pequis.
 - `modelos.js`: personagens, carro e monumentos em 3D (Three.js). `jogo.js`: cidade, trânsito, GPS, mapa e telas. `rede.js`: ruas e menor caminho.
+- `rotas.js`: as 6 rotas (nome, cor, selo e as 6 paradas de cada uma). O jogo, as aulas e a página inicial usam os mesmos lugares. Link direto para uma rota: `?rota=capital`. O roteiro completo, com os 104 lugares, é `?rota=completo`.
+- `aulas/`: as aulas-passeio, uma pasta por rota. O texto, as atividades, o quiz, as notas do professor e as fontes ficam em `dados.js`. `aula.js` e `aula.css` servem para todas. `mapa.js` é gerado.
+- `aulas/postais/`: imagens tiradas do jogo. `aulas/fotos/` e `aulas/fotos.js`: fotos livres do Wikimedia Commons, com autor e licença.
 - `cidade.json`: ruas, parques, lagos e rios reais. Dados © colaboradores do OpenStreetMap (licença ODbL): mantenha o crédito na tela.
 - Ao mudar um arquivo, aumente o `?v=` dele no `index.html` (o de `cidade.json` fica no `jogo.js`).
+- O original do jogo e das aulas fica no repositório `jogo-3d-de-goiania`. Mude lá, teste e copie para cá.
 
 ## Trunfo Mais Geo (`trunfo/`)
 
