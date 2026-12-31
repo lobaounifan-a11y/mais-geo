@@ -1,0 +1,14 @@
+// Construções reais de Goiânia, em quadrados de 1920 m (pasta predios/). O jogo só baixa o que está por perto.
+// Cada construção: x, z (centro), w (frente), d (fundo), a (giro: a frente olha para a rua), n (andares), t (tipo), f (fica nos fundos), m (metros até o muro) ou p (contorno).
+// Tipos: 0 casa, 1 comércio, 2 galpão, 3 prédio de moradia, 4 prédio comercial, 5 escola, hospital ou órgão público, 6 igreja, 7 posto de combustível.
+// Fontes: Overture Maps (OpenStreetMap, Google Open Buildings e Microsoft) e alturas do Google Open Buildings 2.5D. Para refazer: ferramentas/construcoes.py.
+function montaPredios(tile,limpa,base='predios/',v=''){const Q=1920,M=new Map(),k=(i,j)=>i+'_'+j,fl=Math.floor;let tem=new Set(),TO=[],TT=null;
+ const le=b=>{const D=new DataView(b),nr=D.getUint16(0,true),np=D.getUint16(2,true),o=[];let c=4;const X=c,Z=c+nr*2,U=[0,1,2,3,4,5].map(i=>c+nr*(4+i));for(let i=0;i<nr;i++){const t=D.getUint8(U[4]+i);o.push({x:D.getUint16(X+i*2,true)/10,z:D.getUint16(Z+i*2,true)/10,w:D.getUint8(U[0]+i)/4,d:D.getUint8(U[1]+i)/4,a:D.getUint8(U[2]+i)*Math.PI/128,n:D.getUint8(U[3]+i),t:t&7,f:t>7,m:D.getUint8(U[5]+i)/10})}
+  c+=nr*10;for(let i=0;i<np;i++){const n=D.getUint8(c),r={n:D.getUint8(c+1),t:D.getUint8(c+2),p:[]};c+=4;let x=0,z=0;for(let q=0;q<n;q++){const a=D.getInt16(c,true)/10,b=D.getInt16(c+2,true)/10;c+=4;r.p.push([a,b]);x+=a/n;z+=b/n}r.x=x;r.z=z;o.push(r)}return o};
+ const pega=(i,j)=>{const c=k(i,j);let q=M.get(c);if(q&&(q.ok||q.indo||performance.now()<q.volta))return;if(!q)M.set(c,q={i,j,er:0,ts:new Set()});if(!tem.has(c)){q.ok=true;return}q.indo=true;
+  fetch(base+c+'.bin'+v).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>{for(const r of le(b)){const X=i*Q,Z=j*Q;r.x+=X;r.z+=Z;if(r.p)for(const e of r.p)e[0]+=X,e[1]+=Z;const t=tile(r.x,r.z);t.pre.push(r);q.ts.add(t)}q.ok=true;P.lidos++}).catch(()=>{q.er++;q.volta=performance.now()+1500*q.er;if(q.er>3)q.desiste=true}).finally(()=>q.indo=false)};
+ const P={lidos:0,get torres(){return TO},pronto(x,z){const q=M.get(k(fl(x/Q),fl(z/Q)));return!!q&&(q.ok||q.desiste)},
+  pede(x,z,r){for(let i=fl((x-r)/Q);i<=fl((x+r)/Q);i++)for(let j=fl((z-r)/Q);j<=fl((z+r)/Q);j++)pega(i,j);if(M.size>14)for(const[c,q]of M)if(!q.indo&&Math.max(Math.abs((q.i+.5)*Q-x),Math.abs((q.j+.5)*Q-z))>Q*1.6+r){for(const t of q.ts)t.pre=[];M.delete(c);limpa?.()}},
+  async abre(){const g=u=>fetch(base+u+v).then(r=>{if(!r.ok)throw 0;return r});tem=new Set(await(await g('lista.json')).json());g('torres.bin').then(r=>r.arrayBuffer()).then(b=>{const D=new DataView(b);for(let i=0;i<b.byteLength;i+=8)TO.push({x:D.getInt16(i,true),z:D.getInt16(i+2,true),w:D.getUint8(i+4),d:D.getUint8(i+5),a:D.getUint8(i+6)*Math.PI/128,n:D.getUint8(i+7)})}).catch(()=>{})}};
+ return P}
+if(typeof module!='undefined')module.exports={montaPredios};
