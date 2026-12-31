@@ -61,8 +61,7 @@ function chapaV(L,a,b,oa,ob,ya,yb,k){L.quad(P(a,oa[1],ya),P(b,ob[1],yb),P(b,ob[0
 function muro(L,a,b,oa,ob,ya,yb,h,k){const e=.13;for(const s of[-1,1])face(L,...(s>0?[P(b,ob+e,yb),P(a,oa+e,ya),P(a,oa+e,ya+h),P(b,ob+e,yb+h)]:[P(a,oa-e,ya),P(b,ob-e,yb),P(b,ob-e,yb+h),P(a,oa-e,ya+h)]),k);chapaV(L,a,b,[oa-e,oa+e],[ob-e,ob+e],ya+h,yb+h,k)}
 // ponto fora das outras ruas (só as que passam abaixo de y contam)
 const livreRua_=(x,z,f,y)=>{for(const g of RD.GS.get(kc(x,z))||VAZIO)if(dSeg(g,x,z)<g.e.w/2+f){if(y===undefined)return false;const h=altR(g.e,g.s0+cl((x-g.ax)*g.dx+(z-g.az)*g.dz,0,g.l));if(h<y-2)return false}return true};
-// o chão tapa o que está abaixo dele, menos no buraco das passagens
-{const L=[];for(const R of D.masc){const r=R.map(v=>{const o=[];for(let i=0;i<v.length;i+=2)o.push(new T.Vector2(v[i]/10,v[i+1]/10));return o}),t=T.ShapeUtils.triangulateShape(r[0],r.slice(1)),f=r.flat();for(const q of t)for(const i of q)L.push(f[i].x,-.03,f[i].y)}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(L,3));const m=new T.Mesh(g,new T.MeshBasicMaterial({colorWrite:false,side:2}));m.renderOrder=-14;m.frustumCulled=false;S.add(m)}
+// os buracos das passagens por baixo já vêm recortados no terreno (relevo.json)
 function perto_(x,z,r,tudo){let n=0;for(const c of GR_.values()){const d=max(abs(c.x-x),abs(c.z-z))-CEL_/2;if(!c.m&&d<r&&(tudo||n++<1)){c.m=monta(c);S.add(c.m)}else if(c.m&&d>r+250){S.remove(c.m);c.m.geometry.dispose();c.m=null}}}
 return{pistas,pisa,alto,buraco,teto,perto:perto_,GV,GR_,ES}}
 if(typeof module!='undefined')module.exports={altR,largR};
