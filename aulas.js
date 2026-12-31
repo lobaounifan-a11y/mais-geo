@@ -4,7 +4,7 @@
    lugar = nome do lugar; ponto = [longitude, latitude] do pino no globo
    mapa  = outros pontos do mapinha; liga: 'sai' (do pino para cada ponto) ou 'rota' (um ponto depois do outro)
    fala  = frase do balão: L| para o Lobinho, R| para o Velho Rocha
-   serie = 'relevo' só nas aulas do jogo Corrida do Relevo: elas ficam fixas em uma seção própria, e aulas novas não as empurram
+   serie = 'relevo' só nas aulas do jogo Corrida do Relevo: elas aparecem no botão "Corrida do Relevo" e no fim da lista geral
    video = código do vídeo no YouTube (opcional); largo:1 se for deitado */
 const BASE='https://lobaounifan-a11y.github.io/aulas/';
 const TEMAS={

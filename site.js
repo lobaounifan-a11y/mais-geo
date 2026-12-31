@@ -33,29 +33,39 @@ const mini=(c,a)=>{const[x,w,h]=nitido(c),m=T(a),P=[a.ponto,...a.mapa],o=P.lengt
  x.beginPath();p(G.grade());x.strokeStyle=m.e?'#1d2a3026':'#ffffff30';x.lineWidth=1;x.stroke();forma(x,p,G.terra,m.e?'#fff3cc':'#ffffffd9');x.beginPath();p(G.brasil);x.fillStyle='#fff';x.fill();x.strokeStyle=m.k;x.lineWidth=1.5;x.stroke();
  if(a.liga){x.strokeStyle='#1d2a30';x.lineWidth=3;x.setLineDash([7,6]);x.beginPath();for(let i=1;i<P.length;i++)p({type:'LineString',coordinates:[a.liga=='sai'?P[0]:P[i-1],P[i]]});x.stroke();x.setLineDash([])}
  P.forEach((q,i)=>{const[X,Y]=pr(q),r=i?6:11;x.beginPath();x.arc(X,Y,r,0,7);x.fillStyle=i?'#1d2a30':m.e?'#1d2a30':m.c;x.fill();x.strokeStyle='#fff';x.lineWidth=i?2:4;x.stroke()});x.restore()};
-/* lista, temas e busca */
-let tema='';const limpa=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-$('temas').innerHTML=Object.entries(TEMAS).map(([k,v])=>{const n=AULAS.filter(a=>a.tema==k).length;return`<button type="button" data-k="${k}" aria-pressed="false" style="--c:${v.c}${v.e?';--t:#1d2a30':''}"><b>${v.t}</b><span>${n} ${n==1?'aula':'aulas'}</span></button>`}).join('');
-const cartao=a=>`<li style="--k:${T(a).k}"><canvas class="mp" aria-hidden="true"></canvas><small>${a.lugar}</small><h3>${a.t}</h3><p>${a.d}</p><div class="ac"><a class="bt" href="${BASE+a.id}/" aria-label="Abrir a aula: ${a.t}">Abrir a aula</a>${a.video?`<button class="bt" type="button" data-v="${a.video}" data-l="${a.largo||''}" data-t="${a.t}" aria-label="Ver o vídeo: ${a.t}">${PLAY}Vídeo</button>`:''}</div></li>`,SERIE=AULAS.filter(a=>a.serie);
-$('lista').innerHTML=AULAS.map(cartao).join('');$('serie').innerHTML=SERIE.map(cartao).join('');
-const itens=[...$('lista').children],mapas=[...itens,...$('serie').children].map(l=>l.querySelector('canvas')),DOMAPA=[...AULAS,...SERIE];
-const filtra=()=>{const q=limpa($('busca').value.trim());let n=0;itens.forEach((l,i)=>{const a=AULAS[i],ok=(tema||q||!a.serie)&&(!tema||a.tema==tema)&&limpa([a.t,a.d,a.lugar,T(a).t].join(' ')).includes(q);l.hidden=!ok;l.style.display=ok?'':'none';n+=ok});$('nada').hidden=n>0;$('tit').textContent=tema?TEMAS[tema].t:'Aulas por tema';for(const b of $('temas').children)b.setAttribute('aria-pressed',b.dataset.k==tema);desenha()};
-const desenha=()=>mapas.forEach((c,i)=>{if(c.clientWidth)mini(c,DOMAPA[i])});
-$('temas').onclick=e=>{const b=e.target.closest('button');if(!b)return;tema=tema==b.dataset.k?'':b.dataset.k;filtra();$('aulas').scrollIntoView()};
-$('busca').oninput=filtra;$('limpar').onclick=()=>{tema='';$('busca').value='';filtra()};
+const ROTAS=[{r:'capital',t:'A capital planejada',d:'Quem desenhou Goiânia, por que a capital mudou e o que é art déco.',img:'palacio'},{r:'antes',t:'Goiás antes de Goiânia',d:'Arte nas pedras, povos indígenas, ouro, bandeiras, Campinas e quilombos.',img:'bandeirante'},{r:'cresceu',t:'A cidade que cresceu',d:'Migração, grafite, moradia, prédios altos e a divisa que virou rua.',img:'parque-flamboyant'},{r:'cerrado',t:'Cerrado, água e clima',d:'Para onde vai a chuva: rio, bosque, nascente, lago, morro e raiz.',img:'parque-vaca-brava'},{r:'economia',t:'Economia e transporte',d:'Trabalho, indústria, trilhos, rodovias, ônibus e a comida do dia.',img:'estacao'},{r:'cidadania',t:'Cidadania, saúde e memória',d:'Leis, impostos, SUS, Césio-137, ditadura e hanseníase.',img:'camara-municipal'}];
+/* todas as aulas em uma lista só: as gerais, as do Rolê e as da Corrida do Relevo */
+const limpa=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),PASSO=9;
+const TODAS=[...AULAS.filter(a=>!a.serie).map(a=>({a,f:[a.tema]})),...ROTAS.map((r,i)=>({r,n:i+1,f:['goiania']})),...AULAS.filter(a=>a.serie).map(a=>({a,f:[a.tema,'relevo']}))];
+const FILTROS=[['','Todas','#1d2a30'],...Object.entries(TEMAS).map(([k,v])=>[k,v.t,v.c,v.e]),['goiania','Rolê em Goiânia','#a8431d'],['relevo','Corrida do Relevo','#5b3f8c']];
+const DICA={goiania:'Seis aulas-passeio. A turma segue o conversível pelo mapa real e termina com um quiz. Depois é só jogar a mesma rota.',relevo:'Uma aula para cada fase do jogo. Dê a aula e depois chame a turma para jogar.'};
+const cartao=({a,r,n},i)=>a?`<li class="${i<3?'novo':''}" style="--k:${T(a).k}"><canvas class="mp" aria-hidden="true"></canvas><small>${a.lugar}</small><h3>${a.t}</h3><p>${a.d}</p><div class="ac"><a class="bt" href="${BASE+a.id}/" aria-label="Abrir a aula: ${a.t}">Abrir a aula</a>${a.video?`<button class="bt" type="button" data-v="${a.video}" data-l="${a.largo||''}" data-t="${a.t}" aria-label="Ver o vídeo: ${a.t}">${PLAY}Vídeo</button>`:''}</div></li>`
+:`<li style="--k:#a8431d"><img class="mp" loading="lazy" src="goiania/aulas/postais/${r.img}.webp" alt=""><small>Goiânia, rota ${n}</small><h3>${r.t}</h3><p>${r.d}</p><div class="ac"><a class="bt" href="goiania/aulas/${r.r}/" aria-label="Abrir a aula: ${r.t}">Abrir a aula</a><a class="bt ro2" href="goiania/?rota=${r.r}" aria-label="Jogar a rota: ${r.t}">Jogar</a></div></li>`;
+let tema='',max=PASSO;
+$('temas').innerHTML=FILTROS.map(([k,t,c,e])=>`<button type="button" data-k="${k}" style="--c:${c}${e?';--t:#1d2a30':''}">${t} <span>${TODAS.filter(u=>!k||u.f.includes(k)).length}</span></button>`).join('');
+$('lista').innerHTML=TODAS.map(cartao).join('');const itens=[...$('lista').children];try{const s=JSON.parse(localStorage['role-aulas-1']||'{}');TODAS.forEach(({r},i)=>r&&itens[i].classList.toggle('feita',s[r.r]?.v?.length==6))}catch{}
+const desenha=()=>itens.forEach((l,i)=>{const c=l.querySelector('canvas');if(c&&c.clientWidth)mini(c,TODAS[i].a)});
+const filtra=()=>{const q=limpa($('busca').value.trim());let n=0;itens.forEach((l,i)=>{const{a,r,f}=TODAS[i],ok=(!tema||f.includes(tema))&&limpa(a?[a.t,a.d,a.lugar,T(a).t].join(' '):r.t+' '+r.d+' Goiânia').includes(q);if(ok)n++;l.style.display=ok&&n<=max?'':'none'});
+ $('nada').hidden=n>0;$('mais').hidden=n<=max;$('mais').textContent=`Ver mais ${n-max} ${n-max==1?'aula':'aulas'}`;$('dica').hidden=!DICA[tema];$('dica').textContent=DICA[tema]||'';for(const b of $('temas').children)b.setAttribute('aria-pressed',b.dataset.k==tema);desenha()};
+const poe=k=>{tema=k;max=PASSO;filtra()};
+$('temas').onclick=e=>{const b=e.target.closest('button');if(b)poe(b.dataset.k)};
+$('mais').onclick=()=>{max=1e3;filtra()};
+$('busca').oninput=()=>{max=PASSO;filtra()};$('limpar').onclick=()=>{$('busca').value='';poe('')};
 /* vídeos */
 $('vids').innerHTML=VIDEOS.map(v=>`<li><button type="button" data-v="${v[0]}" data-t="${v[1]}"><i>${PLAY}</i>${v[1]}</button></li>`).join('');
 /* playlists: a lista vem de playlists.js */
 {const C=Object.values(TEMAS),est=[...'<>'].map(s=>`<button class="st" type="button" data-d="${s=='<'?-1:1}" aria-label="${s=='<'?'Voltar':'Avançar'} na lista"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="${s=='<'?'M15 5l-7 7 7 7':'M9 5l7 7-7 7'}"/></svg></button>`).join('');let n=0;
 const cor=k=>{const c=C[k%4];return`--c:${c.c}${c.e?';--t:#1d2a30':''}`},q=v=>v+(v==1?' vídeo':' vídeos'),A=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-$('idx').innerHTML=PLAYLISTS.map(g=>`<h3>${g.g}</h3><div>${g.p.map(p=>`<a href="#${p.id}" style="${cor(n++)}">${p.t} <span>${p.v.length}</span></a>`).join('')}</div>`).join('');n=0;
-$('est').innerHTML=PLAYLISTS.map(g=>`<div class="gp"><div class="w"><h2>${g.g}</h2>${g.p.map(p=>`<section class="pl" id="${p.id}" style="${cor(n++)}" aria-label="${p.t}"><div class="ph"><h3>${p.t}</h3><span>${q(p.v.length)}</span><a href="https://www.youtube.com/playlist?list=${p.id}" target="_blank" rel="noopener">Abrir no YouTube</a>${p.v.length>4?est:''}</div><ul class="fx">${p.v.map(v=>`<li><button type="button" data-v="${v[0]}" data-l="${v[3]?'':1}" data-t="${A(v[1])}"><span class="th">${PLAY}<img src="https://i.ytimg.com/vi/${v[0]}/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><b>${v[2]}</b></span><span class="tx">${A(v[1])}</span></button></li>`).join('')}</ul></section>`).join('')}</div></div>`).join('');
+$('est').innerHTML=PLAYLISTS.map(g=>`<div class="gp"><div class="w"><h2>${g.g}</h2>${g.p.map(p=>`<details class="pl" id="${p.id}" style="${cor(n++)}"><summary><i></i>${p.t}<span>${q(p.v.length)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="ph"><a href="https://www.youtube.com/playlist?list=${p.id}" target="_blank" rel="noopener">Abrir no YouTube</a>${p.v.length>4?est:''}</div><ul class="fx">${p.v.map(v=>`<li><button type="button" data-v="${v[0]}" data-l="${v[3]?'':1}" data-t="${A(v[1])}"><span class="th">${PLAY}<img src="https://i.ytimg.com/vi/${v[0]}/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><b>${v[2]}</b></span><span class="tx">${A(v[1])}</span></button></li>`).join('')}</ul></details>`).join('')}</div></div>`).join('');
 $('est').addEventListener('error',e=>e.target.tagName=='IMG'&&e.target.remove(),true);
 $('est').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){const u=b.closest('.pl').querySelector('ul');u.scrollBy({left:b.dataset.d*u.clientWidth*.85,behavior:calmo?'auto':'smooth'})}})}
 const V=$('video'),qd=$('quadro');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const d=b.dataset;V.className=d.l?'largo':'';$('vt').textContent=d.t;$('yt').href='https://www.youtube.com/watch?v='+d.v;
  qd.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${d.v}?autoplay=1&rel=0&playsinline=1" title="Vídeo do canal Mais Geo" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;V.showModal()});
 V.onclose=()=>qd.innerHTML='';V.onclick=e=>{if(e.target===V)V.close()};$('fechar').onclick=()=>V.close();
-filtra();ir(0,false);const ro=new ResizeObserver(()=>{medir();desenha()});ro.observe(cv);desenha();
+filtra();ir(0,false);
+/* links antigos para seções que viraram botões da lista */
+const antigo=()=>{const k={'#aulas-do-role':'goiania','#aulas-do-relevo':'relevo'}[location.hash];if(k){poe(k);$('aulas').scrollIntoView()}};addEventListener('hashchange',antigo);antigo();
+const ro=new ResizeObserver(()=>{medir();desenha()});ro.observe(cv);desenha();
 if(!calmo)requestAnimationFrame(passo);
 }
