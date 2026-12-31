@@ -5,7 +5,17 @@ class Lote{constructor(){this.p=[];this.n=[];this.c=[];this.u=[]}
   for(let i=0;i<P.count;i++){this.p.push(P.getX(i),P.getY(i),P.getZ(i));this.n.push(N.getX(i),N.getY(i),N.getZ(i));this.u.push(U?U.getX(i):0,U?U.getY(i):0);this.c.push(k.r,k.g,k.b)}return this}
  quad(a,b,c,d,n,cor,uv=[0,0,1,0,1,1,0,1]){const k=cor.isColor?cor:C(cor),v=[a,b,c,d];for(const i of[0,1,2,0,2,3]){this.p.push(...v[i]);this.n.push(...n);this.c.push(k.r,k.g,k.b);this.u.push(uv[i*2],uv[i*2+1])}}
  geo(){const g=new T.BufferGeometry(),f=(a,k)=>new T.Float32BufferAttribute(a,k);g.setAttribute('position',f(this.p,3));g.setAttribute('normal',f(this.n,3));g.setAttribute('color',f(this.c,3));g.setAttribute('uv',f(this.u,2));return g}}
-const MP=new T.MeshLambertMaterial({vertexColors:true}),MF=new T.MeshLambertMaterial({vertexColors:true,flatShading:true});
+// tira o aspecto de plástico: manchas leves pela posição no mundo e parede encardida perto do chão
+const sujeira=(m,chao)=>{m.onBeforeCompile=s=>{s.vertexShader='varying vec3 vMu;\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+ vec4 mu_=vec4(transformed,1.);
+ #ifdef USE_INSTANCING
+ mu_=instanceMatrix*mu_;
+ #endif
+ vMu=(modelMatrix*mu_).xyz;`);s.fragmentShader=`varying vec3 vMu;
+ float hs(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
+ float rd(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
+`+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+(chao?'{float d=distance(vMu,cameraPosition);diffuseColor.rgb*=.86+.16*rd(vMu.xz*.23)+.12*rd(vMu.xz*1.3)*smoothstep(160.,40.,d)+.09*(hs(floor(vMu.xz*9.))-.35)*smoothstep(45.,8.,d);}':'diffuseColor.rgb*=(.74+.26*smoothstep(-.1,1.5,vMu.y))*(.93+.1*rd(vec2(vMu.x+vMu.z,vMu.y*.6)*.7));'))};m.customProgramCacheKey=()=>'suj'+(chao?1:0);return m};
+const MP=sujeira(new T.MeshLambertMaterial({vertexColors:true})),MF=new T.MeshLambertMaterial({vertexColors:true,flatShading:true});
 const mat=(x,y,z,o={})=>new T.Matrix4().compose(V(x,y,z),new T.Quaternion().setFromEuler(new T.Euler(o.rx||0,o.ry||0,o.rz||0)),V(...(o.s||[1,1,1])));
 // atalhos: caixa, cilindro, bola, cone, anel. y é sempre a base da caixa e do cilindro.
 const pecas=(L,base=new T.Matrix4())=>{const add=(g,x,y,z,cor,o)=>L.add(g,base.clone().multiply(mat(x,y,z,o)),cor);return{
@@ -62,6 +72,7 @@ function carroComum(cor,tipo){const L=new Lote(),p=pecas(L),V='#30425a';const a=
  p.cx(0,.35,0,1.8,.6,4.1,cor);p.cx(0,.9,.25,1.62,a-.45,tipo?2.9:2.2,V);p.cx(0,.45+a,.25,1.6,.1,tipo?2.8:2.05,cor);
  for(const x of[-.6,.6]){p.cx(x,.62,-2.03,.35,.18,.08,'#fff6cf');p.cx(x,.62,2.03,.35,.18,.08,'#d8301f')}
  for(const x of[-.85,.85])for(const z of[-1.3,1.3])roda(p,x,z,.38);return L.geo()}
+function carroParado(){const L=new Lote(),p=pecas(L),V='#2c3740';p.cx(0,.3,0,1.76,.62,4.1,'#fff');p.cx(0,.9,.2,1.56,.5,2.3,V);p.cx(0,1.36,.25,1.5,.1,1.7,'#fff');for(const x of[-.86,.86])for(const z of[-1.3,1.3])p.cl(x,.22,z,.34,.2,'#1f1e22',{rz:Math.PI/2,n:8});p.cx(0,.6,2.06,1.6,.16,.04,'#a8322a');p.cx(0,.6,-2.06,1.6,.16,.04,'#e9e6d8');return L.geo()}
 function onibus(){const L=new Lote(),p=pecas(L);for(const z of[-5.6,4.6]){p.cx(0,.5,z,2.5,2.7,9.4,'#e9efe6');p.cx(0,1.5,z,2.54,1.1,8.6,'#2c3b4d');p.cx(0,.7,z,2.55,.5,9.42,'#1d8a55');p.cx(0,3.2,z+1,1.6,.25,3,'#cfd6d0');for(const x of[-1.1,1.1]){roda(p,x,z-2.8,.5);roda(p,x,z+2.8,.5)}}
  p.cx(0,.6,-.5,2.2,2.4,1.2,'#23212b');p.cx(0,1.5,-10.32,2.2,1.3,.08,'#2c3b4d');for(const x of[-.9,.9])p.cx(x,.7,-10.33,.4,.22,.08,'#fff6cf');return L.geo()}
 
