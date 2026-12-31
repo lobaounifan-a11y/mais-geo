@@ -1,8 +1,8 @@
 // Relevo real de Goiânia (predios/relevo.bin, feito por ferramentas/relevo.py a partir do Copernicus DEM GLO-30).
 // O jogo continua calculando tudo no plano: "y" é sempre a altura acima do chão. Quem sobe e desce é o desenho: cada ponto ganha, na placa de vídeo, a altitude do terreno embaixo dele.
-// Começa desligado (liso=true, tudo plano como antes); o botão "Relevo" da tela inicial liga. Motivo: em celular de verdade o chão piscou.
+// Começa ligado; o botão "Relevo" da tela inicial desliga (liso=true, tudo plano), para aparelho em que o chão pisque.
 // Material com defines:{PLANO:1} fica de fora (céu, nuvens, placas) e usa altura absoluta.
-const REL=(()=>{let liso=true;try{liso=localStorage.getItem('role-goiania-relevo')!='1'}catch(e){}const T=THREE,M=16320,fl=Math.floor,uR={value:null},uG={value:null},R={base:0,cH:0,ok:false,liso};let P=40,N=817,A=new Float32Array(N*N),tira=new Map(),novo=new Map();
+const REL=(()=>{let liso=false;try{liso=localStorage.getItem('role-goiania-relevo')=='0'}catch(e){}const T=THREE,M=16320,fl=Math.floor,uR={value:null},uG={value:null},R={base:0,cH:0,ok:false,liso};let P=40,N=817,A=new Float32Array(N*N),tira=new Map(),novo=new Map();
 // altitude do chão (a partir da base), no mesmo triângulo que a placa de vídeo usa
 const H=R.H=(x,z)=>{const u=Math.min(N-1.001,Math.max(0,(x+M)/P)),v=Math.min(N-1.001,Math.max(0,(z+M)/P)),i=fl(u),j=fl(v),a=u-i,b=v-j,k=j*N+i,h=A[k],q=A[k+N+1];if(a>b){const d=A[k+1];return h+a*(d-h)+b*(q-d)}const d=A[k+N];return h+b*(d-h)+a*(q-d)};
 R.alt=(x,z)=>H(x,z)+R.base;
