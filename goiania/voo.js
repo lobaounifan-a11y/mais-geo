@@ -81,8 +81,9 @@ function pousa(){V_.on=false;eu().visible=false;longeChao();iC.visible=iT.visibl
 function rumo(){const l=V_.dest;$('vRumo').hidden=!l;if(l)$('vNome').textContent=l.n}
 // ---------- pousar um pouco no lugar, passear a pé e continuar o voo
 function botao(){const p=V_.pe;$('vPousa').textContent=p?'Continuar o voo':'Pousar aqui';$('vPousa').disabled=p==1;$('vCorre').textContent=p?'Correr':'Turbo';document.body.classList.toggle('ape',!!p)}
-const vago=(x,z)=>{for(let r=0;r<70;r+=3)for(let i=0;i<(r?12:1);i++){const X=x+cos(i*PI/6)*r,Z=z+sin(i*PI/6)*r;if(!teto(X,Z,1.6)&&!noLago(X,Z,1))return[X,Z]}return null};
-function desce(){if(V_.pe)return;let l=V_.dest&&hypot(V_.dest.x-est.x,V_.dest.z-est.z)<420?V_.dest:null,m=280;if(!l)for(const o of LUGARES){const d=hypot(o.x-est.x,o.z-est.z);if(d<m){m=d;l=o}}
+const frente=d=>[est.x-sin(est.a)*d,est.z-cos(est.a)*d];
+const vago=(x,z)=>{for(let r=0;r<160;r+=3)for(let i=0;i<(r?12:1);i++){const X=x+cos(i*PI/6)*r,Z=z+sin(i*PI/6)*r;if(!teto(X,Z,1.6)&&!noLago(X,Z,1))return[X,Z]}return null};
+function desce(){if(V_.pe)return;let l=V_.dest&&hypot(V_.dest.x-est.x,V_.dest.z-est.z)<420?V_.dest:null,m=150;if(!l)for(const o of LUGARES){const d=hypot(o.x-est.x,o.z-est.z);if(d<m){m=d;l=o}}
  let[x,z]=l?l.p:frente(25),a=est.a;if(l&&hypot(l.x-x,l.z-z)>110){const D=14-l.b[1]*l.s;x=l.x-sin(l.a)*D;z=l.z-cos(l.a)*D} // a rua fica longe: pousa bem na frente
  else if(l){const d=hypot(l.x-x,l.z-z)||1,ux=(l.x-x)/d,uz=(l.z-z)/d;for(let s=0;s<min(d,26);s+=1.5){const X=x+ux*s,Z=z+uz*s;if(teto(X,Z,1.6))break;if(livre(X,Z,1)){x=X;z=Z;break}}}
  const q=vago(x,z);if(!q)return fala(['L','Aqui não dá para pousar. Voa mais um pouquinho!'],3500);[x,z]=q;if(l)a=Math.atan2(-(l.x-x),-(l.z-z));let da=a-est.a;da=Math.atan2(sin(da),cos(da));
@@ -113,6 +114,8 @@ function camera(dt,t){const mob=innerWidth<innerHeight,g=eu();if(V_.pe==2)return
 // manche na tela, para celular
 {const m=$('manche'),b=m.firstElementChild;let id=null;const mo=e=>{const r=m.getBoundingClientRect(),R=r.width/2;let x=(e.clientX-r.left-R)/R,y=(e.clientY-r.top-R)/R;const h=max(1,hypot(x,y));x/=h;y/=h;V_.jx=abs(x)<.12?0:x;V_.jy=abs(y)<.16?0:-y;b.style.transform=`translate(${x*R*.6}px,${y*R*.6}px)`},f=()=>{id=null;V_.jx=V_.jy=0;b.style.transform=''};
  m.addEventListener('pointerdown',e=>{e.preventDefault();id=e.pointerId;m.setPointerCapture(id);mo(e)});m.addEventListener('pointermove',e=>{if(e.pointerId==id)mo(e)});for(const n of['pointerup','pointercancel','lostpointercapture'])m.addEventListener(n,f);m.addEventListener('contextmenu',e=>e.preventDefault())}
-$('vSurp').onclick=()=>{if(!V_.on)return;sv=(sv+1)%SV.length;tSv=0;$('vSurp').textContent=SV[sv][1];if(sv)fala(['L',SV[sv][1]+' por perto: é só seguir os ícones.'],2600)};
-$('vPousa').onclick=()=>V_.pe?sobe():desce();
+// no celular, um dedo segura o manche e o outro toca no botão: o navegador não manda 'click' do segundo dedo, então vale o toque
+const toca2=(b,f)=>{let t=-1e9;b.addEventListener('pointerdown',e=>{if(e.pointerType!='mouse'&&!b.disabled){e.preventDefault();t=performance.now();f()}});b.onclick=()=>{if(performance.now()-t>900)f()}};
+toca2($('vSurp'),()=>{if(!V_.on)return;sv=(sv+1)%SV.length;tSv=0;$('vSurp').textContent=SV[sv][1];if(sv)fala(['L',SV[sv][1]+' por perto: é só seguir os ícones.'],2600)});
+toca2($('vPousa'),()=>V_.on&&(V_.pe?sobe():desce()));
 return{V:V_,desce,sobe,decola,pousa,passo,camera,nevoa,vai,chega,conta,prepara,ar,get servicos(){return SL}}}
