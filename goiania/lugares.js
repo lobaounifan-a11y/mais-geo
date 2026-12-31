@@ -1,7 +1,7 @@
 // Os 104 lugares. x = leste e z = sul, em metros a partir da Praça Cívica (posições do OpenStreetMap). m = modelo 3D, f = fala, q = pergunta (a primeira opção é a certa).
 const LUGARES=[
 {"id":"praca","n":"Praça Cívica e Três Raças","c":"História","x":2.4,"z":-114.6,"m":"tresracas","s":1.3,"b":[-4.5,-4.5,4.5,4.5],"a":-0.133,"p":[8.9,-176.7],"v":62},
-{"id":"palacio","n":"Palácio das Esmeraldas","c":"História","x":12.2,"z":87.7,"m":"palacio","a":0,"b":[-23.5,-13.5,23.5,7.5],"s":1,"p":[30.5,174.5],"v":89},
+{"id":"palacio","n":"Palácio das Esmeraldas","c":"História","x":18,"z":17,"m":"palacio","a":0.288,"b":[-52,-19,45.5,52],"s":1,"p":[43,-168.5],"v":187},
 {"id":"relogio","n":"Torre do Relógio","c":"História","x":-41,"z":-188,"m":"relogio","b":[-2.3,-2.3,2.3,2.3],"a":-2.985,"s":1,"p":[-50.6,-183],"v":11},
 {"id":"bandeirante","n":"Praça do Bandeirante","c":"História","x":-191.2,"z":-688.3,"m":"bandeirante","s":1.2,"b":[-3.4,-3.4,3.4,3.4],"a":-2.829,"p":[-187.6,-678],"v":11},
 {"id":"teatro","n":"Teatro Goiânia","c":"História","x":-532,"z":-505,"m":"teatro","b":[-15.4,-20.4,15.4,21.2],"a":1.39,"s":1,"p":[-559.8,-508.1],"v":28},
