@@ -1,7 +1,8 @@
 // Relevo real de Goiânia (predios/relevo.bin, feito por ferramentas/relevo.py a partir do Copernicus DEM GLO-30).
 // O jogo continua calculando tudo no plano: "y" é sempre a altura acima do chão. Quem sobe e desce é o desenho: cada ponto ganha, na placa de vídeo, a altitude do terreno embaixo dele.
+// Começa desligado (liso=true, tudo plano como antes); o botão "Relevo" da tela inicial liga. Motivo: em celular de verdade o chão piscou.
 // Material com defines:{PLANO:1} fica de fora (céu, nuvens, placas) e usa altura absoluta.
-const REL=(()=>{const T=THREE,M=16320,fl=Math.floor,uR={value:null},uG={value:null},R={base:0,cH:0,ok:false};let P=40,N=817,A=new Float32Array(N*N),tira=new Map(),novo=new Map();
+const REL=(()=>{let liso=true;try{liso=localStorage.getItem('role-goiania-relevo')!='1'}catch(e){}const T=THREE,M=16320,fl=Math.floor,uR={value:null},uG={value:null},R={base:0,cH:0,ok:false,liso};let P=40,N=817,A=new Float32Array(N*N),tira=new Map(),novo=new Map();
 // altitude do chão (a partir da base), no mesmo triângulo que a placa de vídeo usa
 const H=R.H=(x,z)=>{const u=Math.min(N-1.001,Math.max(0,(x+M)/P)),v=Math.min(N-1.001,Math.max(0,(z+M)/P)),i=fl(u),j=fl(v),a=u-i,b=v-j,k=j*N+i,h=A[k],q=A[k+N+1];if(a>b){const d=A[k+1];return h+a*(d-h)+b*(q-d)}const d=A[k+N];return h+b*(d-h)+a*(q-d)};
 R.alt=(x,z)=>H(x,z)+R.base;
@@ -10,7 +11,7 @@ R.destaque=(x,z)=>{let s=0;for(const r of[1100,2400])for(let i=0;i<8;i++)s+=H(x+
 const S=T.ShaderChunk,troca=(k,a,b)=>{if(!S[k].includes(a))throw Error('three.js mudou: '+k);S[k]=S[k].replace(a,b)};
 S.clipping_planes_pars_vertex=`#ifndef PLANO
 uniform highp sampler2D uRel;uniform mediump sampler2D uGra;
-float relH(vec2 p){p=clamp((p+16320.)/40.,vec2(0.),vec2(815.999));ivec2 i=ivec2(floor(p));vec2 f=p-vec2(i);float h=texelFetch(uRel,i,0).r,q=texelFetch(uRel,i+ivec2(1,1),0).r;
+${liso?'float relH(vec2 p){return 0.;}\nfloat relHv':'float relH'}(vec2 p){p=clamp((p+16320.)/40.,vec2(0.),vec2(815.999));ivec2 i=ivec2(floor(p));vec2 f=p-vec2(i);float h=texelFetch(uRel,i,0).r,q=texelFetch(uRel,i+ivec2(1,1),0).r;
  if(f.x>f.y){float d=texelFetch(uRel,i+ivec2(1,0),0).r;return h+f.x*(d-h)+f.y*(q-d);}float d=texelFetch(uRel,i+ivec2(0,1),0).r;return h+f.y*(d-h)+f.x*(q-d);}
 #endif
 `+S.clipping_planes_pars_vertex;
@@ -18,13 +19,17 @@ troca('project_vertex','mvPosition = modelViewMatrix * mvPosition;',`#ifdef PLAN
  mvPosition = modelViewMatrix * mvPosition;
 #else
  float relY=relH((modelMatrix*mvPosition).xz);mvPosition=modelViewMatrix*mvPosition+viewMatrix*vec4(0.,relY,0.,0.);
+#ifdef CHAO
+ // folga entre o terreno e o asfalto: 4 cm mais baixo e 0,4% mais longe. Não usar polygonOffset: em alguns celulares ele falha e o chão inteiro pisca
+ mvPosition=vec4(mvPosition.xyz*1.004+(viewMatrix*vec4(0.,-.04,0.,0.)).xyz,1.);
+#endif
 #endif`);
 troca('worldpos_vertex','worldPosition = modelMatrix * worldPosition;',`worldPosition = modelMatrix * worldPosition;
 #ifndef PLANO
  worldPosition.y+=relH(worldPosition.xz);
 #endif`);
 // a encosta virada para o sol fica mais clara
-S.defaultnormal_vertex+=`
+if(!liso)S.defaultnormal_vertex+=`
 #ifndef PLANO
 {vec4 rp=vec4(position,1.);
 #ifdef USE_INSTANCING
@@ -62,10 +67,10 @@ const pedaco=(i,j,S_)=>{const X=i*CH+CH/2,Z=j*CH+CH/2,k=i+'_'+j,t=tira.get(k);le
  const m=new T.Mesh(g,mT);m.position.set(X,0,Z);m.renderOrder=-20;m.receiveShadow=true;S_.add(m);return{i,j,m,p:g!=gT}};
 R.perto=(S_,x,z,r)=>{const i0=fl((x-r)/CH),i1=fl((x+r)/CH),j0=fl((z-r)/CH),j1=fl((z+r)/CH);for(const[k,b]of PE)if(b.i<i0-1||b.i>i1+1||b.j<j0-1||b.j>j1+1){S_.remove(b.m);if(b.p)b.m.geometry.dispose();PE.delete(k)}for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++)if(i>=-14&&i<14&&j>=-14&&j<14&&!PE.has(i+'_'+j))PE.set(i+'_'+j,pedaco(i,j,S_))};
 R.pinta=(mapa,PAL)=>{const n=816,d=new Uint8Array(n*n*4);for(let q=0;q<n*n;q++){const p=PAL[mapa[q>>1]>>(q&1?4:0)&15];d[q*4]=p[0];d[q*4+1]=p[1];d[q*4+2]=p[2];d[q*4+3]=255}const t=new T.DataTexture(d,n,n);t.colorSpace=T.SRGBColorSpace;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=4;t.needsUpdate=true;cor.value=t;mT.userData.tem.value=1};
-R.abre=async(base,v)=>{const g=u=>fetch(base+u+v).then(r=>{if(!r.ok)throw 0;return r}),[J,b]=await Promise.all([g('relevo.json').then(r=>r.json()),g('relevo.bin').then(r=>r.arrayBuffer())]);R.base=J.base;const D=new DataView(b),q=new Int32Array(N*N);let o=0;
- for(let j=0,k=0;j<N;j++)for(let i=0;i<N;i++,k++){let e=D.getInt8(o++);if(e==-128){e=D.getInt16(o,true);o+=2}q[k]=e+(j?q[k-N]:0)+(i?q[k-1]:0)-(i&&j?q[k-N-1]:0);A[k]=q[k]/25}
+R.abre=async(base,v)=>{const g=u=>fetch(base+u+v).then(r=>{if(!r.ok)throw 0;return r}),[J,b]=await Promise.all([g('relevo.json').then(r=>r.json()),liso?null:g('relevo.bin').then(r=>r.arrayBuffer())]);R.base=J.base;const D=b&&new DataView(b),q=new Int32Array(N*N);let o=0;
+ if(b)for(let j=0,k=0;j<N;j++)for(let i=0;i<N;i++,k++){let e=D.getInt8(o++);if(e==-128){e=D.getInt16(o,true);o+=2}q[k]=e+(j?q[k-N]:0)+(i?q[k-1]:0)-(i&&j?q[k-N-1]:0);A[k]=q[k]/25}
  const t=uR.value=new T.DataTexture(A,N,N,T.RedFormat,T.FloatType);t.needsUpdate=true;const G=new Uint16Array(N*N*2),h=T.DataUtils.toHalfFloat,a=(i,j)=>A[Math.min(N-1,Math.max(0,j))*N+Math.min(N-1,Math.max(0,i))];for(let j=0,k=0;j<N;j++)for(let i=0;i<N;i++){G[k++]=h((a(i+1,j)-a(i-1,j))/2/P);G[k++]=h((a(i,j+1)-a(i,j-1))/2/P)}const u=uG.value=new T.DataTexture(G,N,N,T.RGFormat,T.HalfFloatType);u.magFilter=u.minFilter=T.LinearFilter;u.needsUpdate=true;
  const ch=(x,z)=>fl(x/CH)+'_'+fl(z/CH);for(const id of J.tira){const c=id>>1,i=c%(N-1),j=fl(c/(N-1)),x=i*P-M,z=j*P-M,k=ch(x+1,z+1),li=((x%CH)+CH)%CH/P,lj=((z%CH)+CH)%CH/P;if(!tira.has(k))tira.set(k,new Set());tira.get(k).add((lj*n+li)*2+(id&1?0:1))}
  for(let i=0;i<J.novo.length;i+=6){const v=J.novo.slice(i,i+6).map(q=>q/10),k=ch((v[0]+v[2]+v[4])/3,(v[1]+v[3]+v[5])/3);if(!novo.has(k))novo.set(k,[]);novo.get(k).push(...v)}
- gT=R.grade();mT=new T.MeshLambertMaterial({color:'#fff',polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:2});const tem=mT.userData.tem={value:0};mT.onBeforeCompile=s=>{R.liga(s);s.uniforms.uCor=cor;s.uniforms.uTem=tem;s.vertexShader='varying vec2 vCor;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vCor=((modelMatrix*vec4(position,1.)).xz+16320.)/32640.;');s.fragmentShader='varying vec2 vCor;uniform sampler2D uCor;uniform float uTem;\n'+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n diffuseColor.rgb=uTem>.5?texture2D(uCor,vCor).rgb:vec3(.27,.23,.14);')};mT.customProgramCacheKey=()=>'terreno';R.ok=true};
+ gT=R.grade();mT=new T.MeshLambertMaterial({color:'#fff'});if(liso)mT.depthWrite=false;else mT.defines={CHAO:1};const tem=mT.userData.tem={value:0};mT.onBeforeCompile=s=>{R.liga(s);s.uniforms.uCor=cor;s.uniforms.uTem=tem;s.vertexShader='varying vec2 vCor;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vCor=((modelMatrix*vec4(position,1.)).xz+16320.)/32640.;');s.fragmentShader='varying vec2 vCor;uniform sampler2D uCor;uniform float uTem;\n'+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n diffuseColor.rgb=uTem>.5?texture2D(uCor,vCor).rgb:vec3(.27,.23,.14);')};mT.customProgramCacheKey=()=>'terreno';R.ok=true};
 return R})();

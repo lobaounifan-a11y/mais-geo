@@ -101,6 +101,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:10px}he
 #gLista{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}#gLista button{display:grid;justify-items:center;align-content:start;gap:2px;padding:8px;background:#e4eef6;text-align:center}#gLista img{width:100%;aspect-ratio:3/2;object-fit:contain}#gLista b{font-size:18px;line-height:1.1}#gLista span{font:500 15px/1.2 'Baloo 2',sans-serif}#gLista [aria-pressed=true]{background:var(--ipe)}#gLista button:focus-visible,#gVolta:focus-visible{outline-color:var(--terra)}
 .voando #bGar{display:none}
 @media(max-width:760px){#gLista{grid-template-columns:repeat(2,minmax(0,1fr))}#garagem{padding:0}#garagem .caixa{border-radius:0;height:100%;align-content:start}#gLista b{font-size:16px}#gLista span{font-size:14px}}@media(max-width:640px){#toast{top:426px}}@media(max-height:480px){#toast{top:106px}}
+.par2{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.par2 .gar,.par2 .zera{font-size:16px;padding:8px 14px}
 
 .sair{position:absolute;left:14px;top:14px;pointer-events:auto;background:var(--papel);color:var(--azul);border:3px solid var(--azul);border-radius:12px;padding:8px 14px;font-weight:700;text-decoration:none}
 @media(max-width:640px){.sair{left:12px;top:10px;padding:3px 10px;font-size:14px;border-width:2px}.topo{padding-top:26px}}

@@ -1,6 +1,6 @@
 // Sobrevoo de Goiânia: o Lobinho ou o Velho Rocha (mochila a jato de pequi) voa sobre a cidade, com os nomes dos lugares e dos serviços (postos, padarias, hospitais…) como no GPS.
 function montaVoo(G){
-const{VI,S,cam,sol,hor,nuv,est,K,cel,TS,TT,kt,tl,BL,FA,E,NO,segs,noLago,parqueEm,PRE,perto,noObb,LUGARES,LAGOS,ID,gG,gH,CORES,mNuv,dirSol,toast,nota,$}=G;
+const{VI,S,cam,sol,miraSol,hor,nuv,est,K,cel,TS,TT,kt,tl,BL,FA,E,NO,segs,noLago,parqueEm,PRE,perto,noObb,LUGARES,LAGOS,ID,gG,gH,CORES,mNuv,dirSol,toast,nota,$}=G;
 const{sin,cos,PI,abs,min,max,hypot,random,floor}=Math,cl=(x,a,b)=>min(b,max(a,x)),lp=(a,b,t)=>a+(b-a)*t,qq=a=>a[floor(random()*a.length)],calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const D=new T.Object3D(),faz=(f,m)=>{const L=new Lote();f(pecas(L));return malha(L,m)},basico=(cor,o=1,mais={})=>new T.MeshBasicMaterial({color:cor,transparent:o<1,opacity:o,depthWrite:o>=1,...mais}),brilho=(cor,o)=>basico(cor,o,{blending:T.AdditiveBlending,side:2,fog:false});
 const placa=(txt,w,h,cor,fundo,z=110)=>new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:letreiro(txt,w,h,cor,fundo,null,z),side:2}));
@@ -106,7 +106,7 @@ let visto=0;function passo(dt,t){const jx=cl((K.dir?1:0)-(K.esq?1:0)+V_.jx,-1,1)
 let CA=0;function camPe(dt,t,mob,g){let a=est.a-CA;CA+=Math.atan2(sin(a),cos(a))*min(1,dt*4);g.position.set(est.x,0,est.z);g.rotation.set(0,est.a,0);g.userData.chao(t,est.v);let r=mob?9.5:8;for(let f=1;f<=8;f++)if(teto(est.x+sin(CA)*r*f/8,est.z+cos(CA)*r*f/8,.7)){r=max(3.4,r*(f-1)/8);break}
  cp.set(est.x+sin(CA)*r,5+(8-r)*.3,est.z+cos(CA)*r);cam.position.lerp(cp,min(1,dt*7));ct.set(est.x-sin(CA)*9,3.6,est.z-cos(CA)*9);if(V_.treme>0)V_.treme-=dt;luzCam(mob?68:62,dt,40)}
 function luzCam(f,dt,d){cam.up.set(0,1,0);REL.olha(cam,ct.x,ct.y,ct.z,V_.pe==2?undefined:REL.H(est.x,est.z));if(!calmo&&!V_.pe)cam.rotateZ(est.dir*.1);if(abs(f-cam.fov)>.1){cam.fov=lp(cam.fov,f,min(1,dt*4));cam.updateProjectionMatrix()}cam.updateMatrixWorld();cam.matrixWorldInverse.copy(cam.matrixWorld).invert();
- const fx=Math.round((est.x-sin(CA)*d)/4)*4,fz=Math.round((est.z-cos(CA)*d)/4)*4;sol.target.position.set(fx,REL.H(est.x,est.z),fz);sol.position.copy(sol.target.position).addScaledVector(dirSol,400);nomes()}
+ const fx=Math.round((est.x-sin(CA)*d)/4)*4,fz=Math.round((est.z-cos(CA)*d)/4)*4;miraSol(sol,dirSol,fx,REL.H(est.x,est.z),fz,400);nomes()}
 const cp=new T.Vector3(),ct=new T.Vector3();
 function camera(dt,t){const mob=innerWidth<innerHeight,g=eu();if(V_.pe==2)return camPe(dt,t,mob,g);let a=est.a-CA;CA+=Math.atan2(sin(a),cos(a))*min(1,dt*3.4);const r=(mob?13:11.5)+est.v*.03,y=V_.y+sin(t*1.7)*.25;
  g.position.set(est.x,y,est.z);g.rotation.set(0,est.a,0);g.rotateX(cl(V_.vy/30,-1,1)*.4-(est.v-42)*.004+(est.v<20?.45*(1-est.v/20):0));g.rotateZ(est.dir*.62);g.userData.anda(t,est.v);
