@@ -21,8 +21,8 @@ const malha=(L,m=MP)=>{const o=new T.Mesh(L.geo(),m);o.castShadow=o.receiveShado
 const letreiro=(txt,w,h,cor,fundo,borda,z=70)=>{const k=document.createElement('canvas');k.width=512;k.height=Math.round(512*h/w);const g=k.getContext('2d');if(fundo){g.fillStyle=fundo;g.fillRect(0,0,k.width,k.height)}g.font=`${z}px "Lilita One","Arial Black",sans-serif`;g.textAlign='center';g.textBaseline='middle';while(g.measureText(txt).width>480)g.font=`${--z}px "Lilita One","Arial Black",sans-serif`;if(borda){g.lineWidth=16;g.lineJoin='round';g.strokeStyle=borda;g.strokeText(txt,256,k.height/2)}g.fillStyle=cor;g.fillText(txt,256,k.height/2);const t=new T.CanvasTexture(k);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t};
 
 // ---------- personagens (olham para -z, como o carro)
-function lobinho3D(){const g=new T.Group(),L=new Lote(),p=pecas(L),CZ='#8e9bb3',ESC='#66738e',CR='#f7efdf',PR='#1b1524';
- p.cl(0,.05,0,.36,.75,'#22386e',{r2:.27});for(const k of[-1,1]){p.ca([k*.3,.68,0],[k*.4,.42,-.35],.1,'#22386e');p.ca([k*.4,.42,-.35],[k*.27,.52,-.62],.075,CZ);p.bo(k*.27,.52,-.65,.11,CZ)}
+function lobinho3D(voa){const g=new T.Group(),L=new Lote(),p=pecas(L),CZ='#8e9bb3',ESC='#66738e',CR='#f7efdf',PR='#1b1524';
+ p.cl(0,.05,0,.36,.75,'#22386e',{r2:.27});if(voa=='pe')for(const k of[-1,1]){p.ca([k*.3,.68,0],[k*.52,.4,.02],.1,'#22386e');p.ca([k*.52,.4,.02],[k*.56,.12,-.12],.075,CZ);p.bo(k*.56,.06,-.14,.12,CZ)}else if(voa)for(const k of[-1,1]){p.ca([k*.28,.66,0],[k*.74,1.05,-.05],.1,'#22386e');p.ca([k*.74,1.05,-.05],[k*.72,1.75,-.12],.08,CZ);p.bo(k*.72,1.84,-.12,.15,CZ);p.ca([k*.17,.12,0],[k*.2,-.75,.06],.14,'#3b4668',.1);p.bo(k*.2,-.84,-.04,.16,'#d8301f',{s:[1,.8,1.5]})}else for(const k of[-1,1]){p.ca([k*.3,.68,0],[k*.4,.42,-.35],.1,'#22386e');p.ca([k*.4,.42,-.35],[k*.27,.52,-.62],.075,CZ);p.bo(k*.27,.52,-.65,.11,CZ)}
  p.ca([.2,.2,.3],[.55,.45,.62],.13,CZ,.17);p.co(.68,.62,.72,.16,.4,CR,{rz:-.7,rx:.5});
  const h=new T.Group(),H=new Lote(),q=pecas(H);
  q.bo(0,.5,0,.56,CZ,{s:[1.08,.95,.92],n:20,m:14});q.bo(0,.38,-.1,.47,CR,{s:[1,.8,1.02],n:18,m:12});
