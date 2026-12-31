@@ -1,7 +1,7 @@
 name: Números do canal
 on:
   schedule:
-    - cron: "23 9 * * 1"
+    - cron: "23 9 * * *"
   workflow_dispatch:
 permissions:
   contents: write

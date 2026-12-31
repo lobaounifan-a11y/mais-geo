@@ -1,5 +1,5 @@
 """Atualiza canal.js com os números do canal no YouTube. Uso: python3 canal.py
-O GitHub roda este arquivo sozinho toda semana (.github/workflows/canal.yml)."""
+O GitHub roda este arquivo sozinho todo dia (.github/workflows/canal.yml)."""
 import json,os,re,subprocess
 h=subprocess.run(["curl","-sSL","-m","30","-H","Accept-Language: pt-BR","https://www.youtube.com/@MaisGeo/about?hl=pt-BR"],capture_output=True,text=True).stdout
 i=h.find('"aboutChannelViewModel":{');b=h[i:i+6000] if i>=0 else ""
