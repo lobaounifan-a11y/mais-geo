@@ -1,13 +1,15 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Rolê em Goiânia</title>
-<meta name="claude:search" content="Jogo 3D educativo de dirigir por Goiânia inteira, com o mapa real de ruas, parques e lagos num raio de 15 km da Praça Cívica. O jogador leva Lobinho e Velho Rocha num conversível amarelo, visita 104 lugares importantes, responde a perguntas de Geografia e História e junta pequis. Também dá para sobrevoar a cidade com um dos dois personagens, com os nomes dos lugares no ar e surpresas como dinossauros, shows de rock, corridas e micareta. Visual low-poly com prédios art déco, ipês e pôr do sol. Também: jogo de carro, quiz de Goiás, Mais Geo.">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<meta name="description" content="Dirija por Goiânia inteira em 3D com o Lobinho e o Velho Rocha: ruas reais, 6 rotas temáticas, 104 lugares, perguntas de Geografia e História e um sobrevoo cheio de surpresas. Jogo grátis do Mais Geo.">
+<meta name="description" content="Dirija por Goiânia inteira em 3D com o Lobinho e o Velho Rocha: ruas reais, 6 rotas temáticas, 104 lugares, perguntas de Geografia e História e um sobrevoo com os nomes dos lugares, postos, padarias, hospitais e escolas. Jogo grátis do Mais Geo.">
 <meta property="og:title" content="Rolê em Goiânia"><meta property="og:description" content="Goiânia inteira em 3D: ruas reais e 104 lugares para visitar."><meta property="og:image" content="https://lobaounifan-a11y.github.io/mais-geo/img/goiania.png"><meta property="og:locale" content="pt_BR">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Rolê em Goiânia"><link rel="apple-touch-icon" href="../img/icone.png"><link rel="icon" href="../img/icone.png"><meta name="theme-color" content="#1c2f63">
+<meta name="claude:search" content="Jogo 3D educativo de dirigir por Goiânia inteira, com o mapa real de ruas, parques e lagos num raio de 15 km da Praça Cívica. O jogador leva Lobinho e Velho Rocha num conversível amarelo, visita 104 lugares importantes, responde a perguntas de Geografia e História e junta pequis. Também dá para sobrevoar a cidade com um dos dois personagens, com os nomes dos lugares no ar e dos serviços reais, como postos, padarias, restaurantes, hospitais, clínicas e escolas. Visual low-poly com prédios art déco, ipês e pôr do sol. Também: jogo de carro, quiz de Goiás, Mais Geo.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="claude:search" content="Jogo 3D educativo de dirigir por Goiânia inteira, com o mapa real de ruas, parques e lagos num raio de 15 km da Praça Cívica. O jogador leva Lobinho e Velho Rocha num conversível amarelo, visita 104 lugares importantes, responde a perguntas de Geografia e História e junta pequis. Também dá para sobrevoar a cidade com um dos dois personagens, com os nomes dos lugares no ar e dos serviços reais, como postos, padarias, restaurantes, hospitais, clínicas e escolas. Visual low-poly com prédios art déco, ipês e pôr do sol. Também: jogo de carro, quiz de Goiás, Mais Geo.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Lilita+One&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=6"></head><body>
+<link rel="stylesheet" href="estilo.css?v=7"></head><body>
 <canvas id="cena" aria-label="Cidade em 3D"></canvas>
 
 <section id="inicio">
@@ -26,10 +28,10 @@
  <div id="vel"><b id="kmh">0</b><span>km/h</span></div>
  <div id="rua"></div>
  <div id="pinos" aria-hidden="true"></div>
- <div id="placarV"><b id="vLug">0/104</b><span>lugares vistos</span><b id="vSur">0/15</b><span>surpresas</span><b id="vAlt">0 m</b><span>de altura</span></div>
+ <div id="placarV"><b id="vLug">0/104</b><span>lugares vistos</span><b id="vAlt">0 m</b><span>de altura</span></div>
  <div id="vRumo" hidden><svg id="vSeta" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 19-8-5-8 5z"/></svg><span id="vNome"></span><b id="vDist"></b><button id="vTira" aria-label="Tirar o destino">×</button></div>
  <div id="manche" aria-label="Manche: arraste para virar, subir e descer"><i></i></div>
- <div id="vBot"><button id="vPousa">Pousar aqui</button><button id="vSurp">Surpresa!</button><button id="vPara" data-k="pa" class="cel">Parar</button><button id="vCorre" data-k="fr" class="cel tur">Turbo</button></div>
+ <div id="vBot"><button id="vPousa">Pousar aqui</button><button id="vSurp">Serviços: todos</button><button id="vPara" data-k="pa" class="cel">Parar</button><button id="vCorre" data-k="fr" class="cel tur">Turbo</button></div>
  <div id="toast"><img alt=""><p></p></div>
  <div id="toque"><div><button data-k="esq" aria-label="Esquerda"><svg viewBox="0 0 24 24"><path d="M16 4 6 12l10 8z"/></svg></button><button data-k="dir" aria-label="Direita"><svg viewBox="0 0 24 24"><path d="m8 4 10 8-10 8z"/></svg></button></div>
  <div><button data-k="re" class="re">Freio<br>e ré</button><button data-k="ac" class="ac">Acelerar</button></div></div>
@@ -45,13 +47,13 @@
 <section id="rotas" hidden role="dialog" aria-label="Escolha da rota"><div class="caixa"><header><h2>Escolha seu passeio</h2><button id="rFecha">Voltar ao jogo</button></header>
  <p>Faça uma rota de 6 paradas e ganhe o selo, ou encare o roteiro completo. O que você já visitou vale nos dois.</p><ol id="rLista"></ol><div id="rTodo"><div><h3>Roteiro completo</h3><p>A cidade inteira: os 104 lugares, na ordem que você quiser. O jogo sempre mostra o mais perto.</p><b id="rNum"></b></div><button id="rLivre"></button></div><button id="rVoar" class="voo">Sobrevoar a cidade</button><button id="rZera" class="zera" hidden>Zerar o jogo</button></div></section>
 <section id="fimR" hidden role="dialog" aria-labelledby="rTit"><div class="caixa"><div id="rSelo"></div><h2 id="rTit"></h2><p id="rTxt"></p><p id="rSub"></p><div class="lin"><button id="rProx"></button><a id="rAula" class="bt">Ver a aula desta rota</a><button id="rOutra">Escolher outra rota</button><button id="rSolto">Roteiro completo</button></div></div></section>
-<section id="voar" hidden role="dialog" aria-labelledby="vTit"><div class="caixa"><h2 id="vTit">Quem vai voar?</h2><p>Sobrevoe Goiânia, veja os nomes dos lugares e fique de olho: tem surpresa aparecendo do nada.</p>
+<section id="voar" hidden role="dialog" aria-labelledby="vTit"><div class="caixa"><h2 id="vTit">Quem vai voar?</h2><p>Sobrevoe Goiânia, veja os nomes dos lugares e descubra postos, padarias, restaurantes, hospitais, clínicas e escolas de verdade.</p>
  <div class="quem"><button id="vL"><img src="lobinho.png" alt=""><b>Lobinho</b><span>Voa de braços esticados, como super-herói</span></button><button id="vR"><img src="rocha.png" alt=""><b>Velho Rocha</b><span>Voa de mochila a jato, movida a pequi</span></button></div>
- <p class="dica"><span class="pc">Setas ou WASD viram, sobem e descem. Espaço é turbo, Shift para no ar, E chama uma surpresa, M abre o mapa, P pousa e continua o voo, C volta ao carro.</span><span class="cel">Arraste o manche para virar, subir e descer. Pouse quando quiser e passeie a pé.</span></p><button id="vVolta">Voltar</button></div></section>
+ <p class="dica"><span class="pc">Setas ou WASD viram, sobem e descem. Espaço é turbo, Shift para no ar, E escolhe o tipo de serviço, M abre o mapa, P pousa e continua o voo, C volta ao carro.</span><span class="cel">Arraste o manche para virar, subir e descer. Pouse quando quiser e passeie a pé.</span></p><button id="vVolta">Voltar</button></div></section>
 <div id="nuvem"><b>Voando sobre Goiânia…</b></div>
 
 <section id="fim" hidden role="dialog"><div class="caixa"><div class="par"><img src="lobinho.png" alt="Lobinho"><img src="rocha.png" alt="Velho Rocha"></div><h2 id="fTit"></h2><p id="fTxt"></p><p id="fSub"></p><div class="lin"><button id="fCont">Continuar passeando</button><button id="fNovo">Jogar de novo</button></div></div></section>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-<script src="rede.js?v=6"></script><script src="lugares.js?v=6"></script><script src="rotas.js?v=6"></script><script src="conteudo.js?v=6"></script><script src="modelos.js?v=6"></script><script src="predios.js?v=6"></script><script src="voo.js?v=6"></script><script src="jogo.js?v=6"></script>
+<script src="rede.js?v=7"></script><script src="lugares.js?v=7"></script><script src="rotas.js?v=7"></script><script src="conteudo.js?v=7"></script><script src="modelos.js?v=7"></script><script src="predios.js?v=7"></script><script src="viadutos.js?v=7"></script><script src="voo.js?v=7"></script><script src="jogo.js?v=7"></script>
 </body></html>
