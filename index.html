@@ -32,7 +32,7 @@ p{margin:0}img{display:block;max-width:100%}a{color:inherit}button{font:inherit;
 .ps small{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;color:var(--mut)}
 .pt{width:14px;height:14px;border-radius:50%;background:var(--c);flex:none}
 .ps h2{font-size:30px;margin:6px 0 8px;min-height:2.04em;display:flex;align-items:flex-end}
-.ps .r{display:flex;gap:8px;margin-top:16px}.ps .bt:first-child{flex:1;background:var(--vm);color:#fff}.ps .bt:first-child:hover{background:#a01016}
+.ps .r{display:flex;gap:8px;margin-top:16px}.ps .vi{background:var(--ink);color:#fff;padding-inline:14px}.ps .vi svg{width:16px;height:16px;fill:currentColor}.ps .vi[hidden]{display:none}@media(max-width:480px){.ps .r{flex-wrap:wrap}.ps .r:has(.vi:not([hidden])) .bt:first-child{flex-basis:100%}.ps .vi{flex:1}}.ps .bt:first-child{flex:1;background:var(--vm);color:#fff}.ps .bt:first-child:hover{background:#a01016}
 .st{background:#e9f1f4;padding:6px 16px;min-width:52px}.st:hover{background:#d5e4ea}.st svg{width:22px;height:22px}
 .dp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1.06fr);gap:6px;align-items:end;max-width:640px;margin:-150px auto 0;position:relative;pointer-events:none}
 .dp img{width:100%;max-height:230px;object-fit:contain;object-position:bottom}
@@ -116,7 +116,7 @@ dialog.largo{width:min(94vw,1000px)}dialog::backdrop{background:#000b}
 <header class="ab"><div class="tp"><div class="w"><a href="#"><img src="img/logo.webp" alt="Mais Geo"></a><nav aria-label="Seções"><a href="#aulas">Aulas</a><a href="#jogos">Jogos</a><a href="#playlists">Playlists</a><a href="#quem">Quem faz</a></nav></div></div>
 <div class="ct"><dl class="w" id="contador" aria-label="Números do Mais Geo"></dl></div>
 <div class="w he"><div class="x"><h1>Gire o globo e escolha sua aula de Geografia</h1><p>Aulas prontas para abrir no celular ou projetar na sala, com vídeo do canal e 10 questões no fim.</p>
-<div class="ps" aria-live="polite"><small><i class="pt" id="cor"></i><span id="lugar"></span></small><h2 id="nome"></h2><p id="desc"></p><div class="r"><a class="bt" id="abrir">Abrir a aula</a><button class="bt st" id="ant" aria-label="Aula anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="bt st" id="pro" aria-label="Próxima aula"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div>
+<div class="ps" aria-live="polite"><small><i class="pt" id="cor"></i><span id="lugar"></span></small><h2 id="nome"></h2><p id="desc"></p><div class="r"><a class="bt" id="abrir">Abrir a aula</a><button class="bt vi" id="ver" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>Vídeo</button><button class="bt st" id="ant" aria-label="Aula anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="bt st" id="pro" aria-label="Próxima aula"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div>
 <div class="gb"><canvas id="globo" role="img" aria-label="Globo com um ponto para cada aula. Use os botões de aula anterior e próxima para viajar."></canvas><div class="dp" id="dupla"><img id="lob" src="img/lobinho0.webp" alt="Lobinho"><p id="fala"></p><img id="roc" src="img/rocha0.webp" alt="Velho Rocha"></div></div></div></header>
 <main>
 <section class="jg" id="jogos"><div class="w"><a href="goiania/" tabindex="-1" aria-hidden="true"><img src="img/goiania-jogo.webp" alt="" width="1200" height="750" loading="lazy"></a><div><h2>Rolê em Goiânia</h2><p>Dirija pela cidade inteira em 3D com o Lobinho e o Velho Rocha. As ruas são as de verdade. São 6 rotas para completar e 104 lugares para visitar. E agora dá para voar sobre a cidade, com dinossauros, shows de rock e outras surpresas.</p><div class="r"><a class="bt" href="goiania/">Jogar agora</a><a class="bt b2" href="goiania/?voo">Sobrevoar</a><button class="bt b2" type="button" data-v="sbRQLWNBfL4" data-t="Sobrevoo no Rolê em Goiânia" aria-label="Ver o vídeo do sobrevoo no Rolê em Goiânia">Ver o vídeo</button><a class="bt b2" href="#aulas-do-role">Ver as aulas</a></div></div></div>
@@ -142,11 +142,11 @@ dialog.largo{width:min(94vw,1000px)}dialog::backdrop{background:#000b}
 <footer><div class="w"><img src="img/logo.webp" alt="Mais Geo"><p>Aulas dos professores Rocha e Lobão. Mapas: Natural Earth.</p><a href="https://lobaounifan-a11y.github.io/">Site do Professor Lobão</a></div></footer>
 <dialog id="video" aria-labelledby="vt"><div class="vh"><h2 id="vt"></h2><button class="bt" id="fechar" type="button">Fechar</button></div><div id="quadro"></div><a id="yt" target="_blank" rel="noopener">Assistir no YouTube</a></dialog>
 <script src="mapa.js"></script>
-<script src="aulas.js"></script>
+<script src="aulas.js?v=2"></script>
 <script src="playlists.js"></script>
 <script src="canal.js"></script>
 <script src="contador.js"></script>
-<script src="site.js"></script>
+<script src="site.js?v=2"></script>
 <script src="tela.js"></script>
 <script>try{const s=JSON.parse(localStorage["role-aulas-1"]||"{}");document.querySelectorAll(".ro li").forEach(l=>l.classList.toggle("feita",s[l.dataset.r]?.v?.length==6))}catch{}</script>
 </body></html>
