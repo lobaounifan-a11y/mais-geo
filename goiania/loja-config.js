@@ -5,6 +5,8 @@ const LOJA_CFG={
  site:'https://maisgeo.com.br/goiania/',
  whats:'5562992270232',
  publica:'BLkZjBAl42hPjfXxM0nZ3QMcxpK7FrRDu6MNz_GQn2CMrI4R867bP7i-DU0yOYl9BB3M39ZVUlnEtGRfPF2IN6o',
+ // contas que usam as personalizações sem pagar. Guarda só a impressão (SHA-256) do e-mail em minúsculas, para o endereço não ficar público.
+ admin:['5c3fb013bae4953f70aa3e531fc85ffdb22043d26263746ab87a5c26cc16c911'],
  // itens do jogador: liberados por código, para sempre
  jogador:[
   {id:'cor',n:'Pintura da sua cor',d:'Qualquer cor, em qualquer veículo da garagem.',v:199},

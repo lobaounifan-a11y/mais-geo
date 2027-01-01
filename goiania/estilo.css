@@ -142,6 +142,9 @@ header{display:flex;justify-content:space-between;align-items:center;gap:10px}he
 #auto select{width:100%;min-height:44px;font:700 18px 'Baloo 2',sans-serif;color:var(--azul);background:#fff;border:3px solid var(--azul);border-radius:12px;padding:5px 10px}#aGoo{display:grid;gap:6px}#aGm{background:#fff}#vVoz{background:#fff8e8}#vVoz[hidden]{display:none}#vVoz.calada,#zMudo.calada{background:#5b6178;color:#fff}@media(pointer:coarse){.voando #vBot #vVoz{position:fixed;left:12px;top:252px;z-index:2}}@media(pointer:coarse) and (max-height:480px){.voando #vBot #vVoz{left:auto;right:12px;top:112px}}
 @media(pointer:coarse) and (max-width:640px) and (max-height:700px){.voando #vBot #vVoz{top:238px;min-height:38px;padding:1px 12px;font-size:15px}}
 @media(max-width:379px){.voando #menu{gap:6px}.voando #menu button{padding-left:9px;padding-right:9px;font-size:15px}}
+#auto.carro .sv{display:none}.voando #bLoc,.voando #bLoja{display:none}#bLoc{background:var(--ipe)!important}#bLoja{background:#ffb3d1!important}#vReal{display:none;background:#fff8e8}.ape #vReal{display:block}@media(pointer:coarse){.voando #vBot #vReal{position:fixed;left:12px;top:252px;z-index:2}}@media(pointer:coarse) and (max-height:480px){.voando #vBot #vReal{left:auto;right:12px;top:112px}}@media(pointer:coarse) and (max-width:640px) and (max-height:700px){.voando #vBot #vReal{top:238px;min-height:38px;padding:1px 12px;font-size:15px}}
+@media(max-width:640px){body:not(.voando) #menu{max-width:196px}}
+@media(max-height:480px){body:not(.voando) #menu{gap:4px;max-width:calc(100% - 170px)}body:not(.voando) #menu button{font-size:13px;padding:5px 7px}}
 
 .sair{position:absolute;left:14px;top:14px;pointer-events:auto;background:var(--papel);color:var(--azul);border:3px solid var(--azul);border-radius:12px;padding:8px 14px;font-weight:700;text-decoration:none}
 @media(max-width:640px){.sair{left:12px;top:10px;padding:3px 10px;font-size:14px;border-width:2px}.topo{padding-top:26px}}
