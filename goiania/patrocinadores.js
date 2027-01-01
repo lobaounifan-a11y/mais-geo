@@ -4,5 +4,6 @@ const PATROCINIO={
  placas:[
  ],
  apoio:[
+  "Canal Mais Geo",
  ]
 };
