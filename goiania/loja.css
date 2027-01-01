@@ -15,3 +15,4 @@
 #ljZap{position:absolute;right:12px;top:42%;display:grid;justify-items:center;pointer-events:auto;background:var(--papel);color:var(--azul);border:3px solid var(--azul);border-radius:14px;padding:6px 12px;text-decoration:none;max-width:200px;text-align:center}#ljZap span{background:#bfe8b8;border-radius:8px;padding:3px 10px;font-weight:700;margin-top:4px}#ljZap small{font-size:14px}.voando #ljZap{display:none}
 @media(max-width:640px){#loja{padding:0}#loja .caixa{border-radius:0;height:100%}.pagar{grid-template-columns:minmax(0,1fr)}.qr{max-width:230px;margin:auto}#iLoja{font-size:17px;padding:7px 18px}}
 #loja ol{margin:0;padding-left:22px;display:grid;gap:4px}#loja a.bot{text-decoration:none}
+#ljAviso{pointer-events:none}@media(pointer:coarse){#ljAviso{bottom:150px}}
