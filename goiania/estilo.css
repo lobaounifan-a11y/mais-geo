@@ -145,6 +145,11 @@ header{display:flex;justify-content:space-between;align-items:center;gap:10px}he
 #auto.carro .sv{display:none}.voando #bLoc,.voando #bLoja{display:none}#bLoc{background:var(--ipe)!important}#bLoja{background:#ffb3d1!important}#vReal{display:none;background:#fff8e8}.ape #vReal{display:block}@media(pointer:coarse){.voando #vBot #vReal{position:fixed;left:12px;top:252px;z-index:2}}@media(pointer:coarse) and (max-height:480px){.voando #vBot #vReal{left:auto;right:12px;top:112px}}@media(pointer:coarse) and (max-width:640px) and (max-height:700px){.voando #vBot #vReal{top:238px;min-height:38px;padding:1px 12px;font-size:15px}}
 @media(max-width:640px){body:not(.voando) #menu{max-width:196px}}
 @media(max-height:480px){body:not(.voando) #menu{gap:4px;max-width:calc(100% - 170px)}body:not(.voando) #menu button{font-size:13px;padding:5px 7px}}
+.jeito{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.jeito button{min-height:46px;padding:6px 20px;font-size:18px;background:#fff}.jeito button[aria-pressed=true]{background:var(--ipe)}.jeito p{flex-basis:100%;margin:0;text-align:center;font:700 16px/1.2 'Baloo 2',sans-serif}#rotas .jeito{order:-2;justify-content:flex-start}#rotas .jeito p{text-align:left}[hidden].bt{display:none!important}
+#bBuz{position:absolute;left:14px;bottom:14px;width:68px;height:68px;border-radius:50%;padding:0;display:grid;place-content:center;justify-items:center;gap:0;font-size:14px;line-height:1;background:#fff8e8e6;touch-action:manipulation;user-select:none;-webkit-user-select:none}#bBuz svg{width:28px;fill:var(--azul)}@media(pointer:coarse){#bBuz{bottom:112px}}.voando #bBuz,.papo #bBuz{display:none}
+#inicio .jeito p{display:none}@media(max-height:480px) and (pointer:coarse){#bBuz{left:190px;bottom:18px}}
+#inicio{overflow-y:auto;gap:12px}@media(pointer:coarse){#inicio{pointer-events:auto}}
+@media(max-width:380px){.jeito button{padding:6px 12px;font-size:16px}#inicio .par2 .voo,#inicio .par2 .ami{font-size:18px;padding-inline:14px}}
 
 .sair{position:absolute;left:14px;top:14px;pointer-events:auto;background:var(--papel);color:var(--azul);border:3px solid var(--azul);border-radius:12px;padding:8px 14px;font-weight:700;text-decoration:none}
 @media(max-width:640px){.sair{left:12px;top:10px;padding:3px 10px;font-size:14px;border-width:2px}.topo{padding-top:26px}}
