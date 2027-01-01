@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Jogo 3D educativo de dirigir por Goiânia inteira, com o mapa real de ruas, parques e lagos num raio de 15 km da Praça Cívica. O jogador leva Lobinho e Velho Rocha num conversível amarelo, visita 104 lugares importantes, responde a perguntas de Geografia e História e junta pequis. Também dá para sobrevoar a cidade com um dos dois personagens, com os nomes dos lugares no ar e dos serviços reais, como postos, padarias, restaurantes, hospitais, clínicas e escolas. Visual low-poly com prédios art déco, ipês e pôr do sol. Também: jogo de carro, quiz de Goiás, Mais Geo.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Lilita+One&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=14"></head><body>
+<link rel="stylesheet" href="estilo.css?v=15"></head><body>
 <canvas id="cena" aria-label="Cidade em 3D"></canvas>
 
 <section id="inicio">
@@ -23,7 +23,7 @@
  <div id="alvo"><span id="alvoRota" role="img" hidden></span><span id="alvoNome"></span><span class="lj"><b id="alvoDist"></b><button id="bJa" hidden>Ir já</button></span></div>
  <div id="menu"><button id="bRotas">Rotas</button><button id="bVoar">Voar</button><button id="bGar">Carros</button><button id="bAm" hidden>Amigos</button><button id="bPousar">Carro</button><button id="bMapa">Mapa</button><button id="bLuz" aria-label="Mudar a hora do dia">Tarde</button><button id="bSom" aria-label="Ligar ou desligar o som">Som</button><button id="bVolta" aria-label="Voltar o carro para a rua">Destravar</button></div>
  <button id="mini" aria-label="Abrir o mapa"><canvas id="mm" width="340" height="340"></canvas></button>
- <div id="turma" hidden><div id="tLista"></div><p id="tVazia">Turma aberta. Chame seus amigos!</p><div class="tb"><button id="tFala">Falar</button><button id="tSai">Sair</button></div><div id="frases" hidden></div></div>
+ <div id="turma" hidden><div id="tLista"></div><p id="tVazia">Turma aberta. Chame seus amigos!</p><div class="tb"><button id="tFala">Conversa</button><button id="tVoz">Voz</button><button id="tSai">Sair</button></div></div>
  <div id="vel"><b id="kmh">0</b><span>km/h</span><i id="alt"></i></div>
  <div id="rua"></div>
  <div id="pinos" aria-hidden="true"></div>
@@ -52,11 +52,12 @@
  <p class="dica"><span class="pc">Setas ou WASD viram, sobem e descem. Espaço é turbo, Shift para no ar, E escolhe o tipo de serviço, M abre o mapa, P pousa e continua o voo, C volta ao carro.</span><span class="cel">Arraste o manche para virar, subir e descer. Pouse quando quiser e passeie a pé.</span></p><button id="vVolta">Voltar</button></div></section>
 <section id="garagem" hidden role="dialog" aria-labelledby="gTit"><div class="caixa"><header><h2 id="gTit">Garagem</h2><button id="gDir">Direção: automática</button><button id="gVolta">Voltar</button></header><p>Escolha com qual você quer passear por Goiânia.</p><div id="gLista"></div></div></section>
 <section id="amigos" hidden role="dialog" aria-labelledby="amTit"><div class="caixa"><header><h2 id="amTit">Amigos</h2><button id="amFecha">Voltar</button></header><div id="amCorpo"></div></div></section>
+<section id="papoT" hidden role="dialog" aria-label="Conversa da turma"><header><h2>Conversa</h2><button id="cFecha">Fechar</button></header><div id="cLog" role="log" aria-live="polite"></div><form id="cForm"><input id="cTxt" maxlength="120" autocomplete="off" enterkeyhint="send" placeholder="Escreva aqui" aria-label="Mensagem para a turma"><button>Enviar</button><button type="button" id="cVoz">Voz</button></form><div id="frases"></div><div id="cMudo"></div></section>
 <div id="convite" hidden role="alert"><p id="cvTxt"></p><button id="cvSim">Entrar</button><button id="cvNao">Agora não</button></div>
 <div id="nuvem"><b>Voando sobre Goiânia…</b></div>
 
 <section id="fim" hidden role="dialog"><div class="caixa"><div class="par"><img src="lobinho.png" alt="Lobinho"><img src="rocha.png" alt="Velho Rocha"></div><h2 id="fTit"></h2><p id="fTxt"></p><p id="fSub"></p><div class="lin"><button id="fCont">Continuar passeando</button><button id="fNovo">Jogar de novo</button></div></div></section>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-<script src="rede.js?v=14"></script><script src="lugares.js?v=14"></script><script src="rotas.js?v=14"></script><script src="conteudo.js?v=14"></script><script src="relevo.js?v=14"></script><script src="modelos.js?v=14"></script><script src="carros.js?v=14"></script><script src="predios.js?v=14"></script><script src="viadutos.js?v=14"></script><script src="marcos.js?v=14"></script><script src="voo.js?v=14"></script><script src="amigos-config.js?v=14"></script><script src="amigos.js?v=14"></script><script src="trilho.js?v=14"></script><script src="jogo.js?v=14"></script>
+<script src="rede.js?v=15"></script><script src="lugares.js?v=15"></script><script src="rotas.js?v=15"></script><script src="conteudo.js?v=15"></script><script src="relevo.js?v=15"></script><script src="modelos.js?v=15"></script><script src="carros.js?v=15"></script><script src="predios.js?v=15"></script><script src="viadutos.js?v=15"></script><script src="marcos.js?v=15"></script><script src="voo.js?v=15"></script><script src="amigos-config.js?v=15"></script><script src="amigos.js?v=15"></script><script src="trilho.js?v=15"></script><script src="jogo.js?v=15"></script>
 </body></html>
