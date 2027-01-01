@@ -41,7 +41,7 @@ const solta=()=>{for(const o of g?.R_||[]){try{o.r.state!='inactive'&&o.r.stop()
 // aparelho lento: larga a cópia limpa e, dali em diante, grava um vídeo só
 function corta(){const i=g?g.R_.findIndex(o=>o.k=='limpo'):-1;if(i<0||g.livre)return;const[o]=g.R_.splice(i,1);try{o.r.stop()}catch(e){}o.s.getTracks().forEach(t=>t.stop());poe('role-goiania-grava','leve')}
 async function para(){if(!g||g.fim)return;const x=g;x.fim=true;bt();await Promise.all(x.R_.map(o=>o.r.state=='inactive'?0:new Promise(s=>{const t=setTimeout(s,6000);o.r.onstop=()=>{clearTimeout(t);s()};try{o.r.stop()}catch(e){s()}})));
- const B=k=>{const o=x.R_.find(o=>o.k==k);return o&&!o.mal&&o.p.length?new Blob(o.p,{type:(x.tp||o.p[0].type||'video/webm').split(';')[0]}):null},v={id:Date.now(),nome:x.nome,dur:Math.round(x.t),marca:B('marca'),limpo:B('limpo'),pago:false,deitado:x.W>x.H};solta();
+ const B=k=>{const o=x.R_.find(o=>o.k==k);return o&&!o.mal&&o.p.length?new Blob(o.p,{type:(x.tp||o.p[0].type||'video/webm').split(';')[0]}):null},v={id:Date.now(),nome:x.nome,dur:Math.round(x.t),marca:B('marca'),limpo:B('limpo'),junto:1,pago:false,deitado:x.W>x.H};solta();for(const k of['marca','limpo'])if(v[k])v[k]=await videoInteiro(v[k]);
  if(!v.marca&&!v.limpo||v.dur<1){G.toast(['L','A gravação não deu certo. Tente outra vez.']);return}
  if(x.livre){v.pago=true;v.marca=null;const lj=LOJA_();if(!lj?.chefe()){const p=lj?.creditos()[0];if(p)lj.usa(p)}}
  await guarda(v);await arruma();abre()}
@@ -59,7 +59,9 @@ let urls=[];const limpaUrls=()=>{urls.forEach(u=>URL.revokeObjectURL(u));urls=[]
 const arq=(v,b)=>new File([b],`role-em-goiania-${new Date(v.id).toISOString().slice(0,10)}-${String(v.id).slice(-4)}.${/mp4/.test(b.type)?'mp4':'webm'}`,{type:b.type});
 // junta o código pago com o vídeo que a pessoa tinha escolhido na hora do Pix
 async function concilia(){const lj=LOJA_();if(!lj)return;const ped=lj.pedidos(),L=await lista();for(const p of lj.creditos()){const v=L.find(v=>v.id==ped[p]&&v.limpo&&!v.pago);if(v){v.pago=true;lj.usa(p);await guarda(v)}}}
-async function tela(){await concilia();const L=await lista(),lj=LOJA_(),vende=!!lj?.vende,cr=lj?.creditos().length||0;limpaUrls();
+async function tela(){await concilia();const L=await lista();
+ // vídeos gravados antes desse conserto
+ for(const v of L)if(!v.junto){for(const k of['marca','limpo'])if(v[k])v[k]=await videoInteiro(v[k]);v.junto=1;if(!v.solto)await guarda(v)}const lj=LOJA_(),vende=!!lj?.vende,cr=lj?.creditos().length||0;limpaUrls();
  const B=(t,f,c)=>{const b=el('button',c||'',t);b.type='button';b.onclick=f;return b};
  $('vdLista').replaceChildren(...L.map((v,i)=>{const ok=v.pago||!v.marca&&lj?.chefe(),b=ok?v.limpo:v.marca,li=el('li'),d=el('div','vdB');if(!b)return li;const u=URL.createObjectURL(b);urls.push(u);
   const vi=el('video');vi.src=u;vi.controls=true;vi.playsInline=true;vi.preload='metadata';if(v.deitado)vi.className='dt';
@@ -75,4 +77,4 @@ $('vdFecha').onclick=fecha;VOO.toca2($('bGrava'),()=>{$('bGrava').blur();if(g)pa
 const opc=()=>{$('aGrN').setAttribute('aria-pressed',!quer);$('aGrS').setAttribute('aria-pressed',quer);const lj=LOJA_();$('aGrT').textContent=lj?.chefe()?'Conta de administrador: o vídeo sai sem a marca.':'De graça, com a marca do jogo.'+(lj?.vende?` Sem a marca: ${lj.preco}.`:'')+' O vídeo mostra o caminho: pense bem antes de postar um voo até a sua casa.'};
 $('aGrN').onclick=()=>{quer=false;opc()};$('aGrS').onclick=()=>{quer=true;opc()};$('aVid').onclick=()=>abre();if(!pode)$('aGrav').hidden=true;
 addEventListener('role-video',()=>{if(!$('video').hidden)tela()});
-return{quadro,abre,fecha,para,liga,async opcoes(){if(!pode)return;opc();$('aVid').hidden=!(await lista()).length},get gravando(){return!!g},teste:{lista,guarda,apaga,concilia,get g(){return g},corta}}}
+return{quadro,abre,fecha,para,liga,async opcoes(){if(!pode)return;opc();$('aVid').hidden=!(await lista()).length},get gravando(){return!!g},teste:{lista,guarda,apaga,concilia,get g(){return g},corta,inteiro:videoInteiro}}}
