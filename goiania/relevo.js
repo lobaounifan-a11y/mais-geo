@@ -45,6 +45,8 @@ if(!liso)S.defaultnormal_vertex+=`
 R.liga=s=>{s.uniforms.uRel=uR;s.uniforms.uGra=uG};T.Material.prototype.onBeforeCompile=function(s){R.liga(s)};
 // o recorte do que está fora da tela também precisa saber da altitude
 const esf=new T.Sphere();T.Frustum.prototype.intersectsObject=function(o){const g=o.geometry;if(!g.boundingSphere)g.computeBoundingSphere();esf.copy(g.boundingSphere).applyMatrix4(o.matrixWorld);if(o.material.defines?.PLANO===undefined){esf.center.y+=H(esf.center.x,esf.center.z);esf.radius=esf.radius*1.3+4}return this.intersectsSphere(esf)};
+// placas que olham para a câmera (nomes dos lugares e dos amigos) têm um recorte próprio
+T.Frustum.prototype.intersectsSprite=function(o){const p=o.matrixWorld.elements;esf.center.set(p[12],p[13]+(o.material.defines?.PLANO===undefined?H(p[12],p[14]):0),p[14]);esf.radius=Math.hypot(o.scale.x,o.scale.y)*.75;return this.intersectsSphere(esf)};
 R.plano=m=>{m.defines={...m.defines,PLANO:1};return m};
 // câmera: recebe alturas acima do chão e deixa a câmera na altitude certa. base = chão comum (voo)
 R.solta=c=>{c.position.y-=R.cH;R.cH=0};

@@ -119,4 +119,4 @@ function camera(dt,t){const mob=innerWidth<innerHeight,g=eu();if(V_.pe==2)return
 const toca2=(b,f)=>{let t=-1e9;b.addEventListener('pointerdown',e=>{if(e.pointerType!='mouse'&&!b.disabled){e.preventDefault();t=performance.now();f()}});b.onclick=()=>{if(performance.now()-t>900)f()}};
 toca2($('vSurp'),()=>{if(!V_.on)return;sv=(sv+1)%SV.length;tSv=0;$('vSurp').textContent=SV[sv][1];if(sv)fala(['L',SV[sv][1]+' por perto: é só seguir os ícones.'],2600)});
 toca2($('vPousa'),()=>V_.on&&(V_.pe?sobe():desce()));
-return{V:V_,desce,sobe,decola,pousa,passo,camera,vista,vai,chega,conta,prepara,ar,get servicos(){return SL}}}
+return{V:V_,voador,desce,sobe,decola,pousa,passo,camera,vista,vai,chega,conta,prepara,ar,get servicos(){return SL}}}
