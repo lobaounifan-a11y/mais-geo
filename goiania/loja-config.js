@@ -16,6 +16,8 @@ const LOJA_CFG={
   {id:'rastro',n:'Rastro de flores',d:'Flor de ipê, pequi ou confete por onde você passa.',v:299},
   {id:'faixa',n:'Faixa com seu recado',d:'Até 24 letras, em cima do carro.',v:299}],
  pacote:{id:'tudo',n:'Pacote completo',d:'As 6 personalizações de uma vez.',v:790},
+ // vídeo do voo automático sem a marca d'água: cada código vale 1 vídeo
+ video:{id:'voovideo',n:'Vídeo do voo sem a marca',per:'por vídeo',d:'O vídeo do seu voo automático, limpo, pronto para postar.',v:300},
  // pedidos com recado ou marca: o professor confere antes de publicar. c: campos pedidos. t: tipo da placa. dias: quanto tempo fica.
  recados:[
   {id:'apoio',n:'Nome no mural',d:'Seu nome na lista de apoiadores do jogo.',v:500,c:['nome']},

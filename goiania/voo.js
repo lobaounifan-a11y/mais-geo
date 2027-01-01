@@ -78,7 +78,7 @@ function nomes(){const W=innerWidth,H=innerHeight,L=[],mob=W<700,add=(id,n,c,x,y
  // o boneco no meio da tela também reserva espaço
  cx.push([W/2-40,H*.6,80,H*.16],...(mob?[[0,0,132,242]]:[[0,H-190,190,190],[0,0,215,122]]));
  for(const l of L){if(vai.length>=PIN.length)break;const k=cl(1.16-l.d/2000,.62,1.12)*(mob?.86:1),de=l.id==V_.dest?.id,lar=min(mob?170:230,l.n.length*8.6+20)*k,nome=l.ex||de||l.d<(mob?520:760)&&l.X>lar*.45&&l.X<W-lar*.45,w=nome?lar:0,h=44*k,b=[l.X-(nome?max(w/2,17*k):15*k),l.Y-h,nome?max(w,34*k):30*k,h+(nome?(l.n.length>24?52:34)*k:0)];if(cx.some(o=>b[0]<o[0]+o[2]&&o[0]<b[0]+b[2]&&b[1]<o[1]+o[3]&&o[1]<b[1]+b[3]))continue;cx.push(b);vai.push([l,k,nome,de])}
- const li=PIN.filter(p=>!vai.some(v=>v[0].id==p.id));for(const[l,k,nome,de]of vai){let p=us.get(l.id);if(!p){p=li.pop();p.id=l.id;p.b.textContent=l.n;p.g.innerHTML=IC[l.c]||IC['*'];p.e.style.setProperty('--c',CO[l.c]||'#d8452b')}p.e.hidden=false;const cn='pin'+(nome?' nome':'')+(l.ex?' festa':'')+(de?' dest':'')+(l.c=='Rua'?' rua':'');if(p.nm!=cn)p.e.className=p.nm=cn;const t=tx(l.d);if(p.di!=t)p.d.textContent=p.di=t;p.e.style.transform=`translate(${l.X.toFixed(1)}px,${l.Y.toFixed(1)}px) scale(${k.toFixed(3)})`;p.e.style.zIndex=9999-Math.round(l.d)}
+ const li=PIN.filter(p=>!vai.some(v=>v[0].id==p.id));for(const[l,k,nome,de]of vai){let p=us.get(l.id);if(!p){p=li.pop();p.id=l.id;p.b.textContent=l.n;p.g.innerHTML=IC[l.c]||IC['*'];p.e.style.setProperty('--c',CO[l.c]||'#d8452b')}p.e.hidden=false;const cn='pin'+(nome?' nome':'')+(l.ex?' festa':'')+(de?' dest':'')+(l.c=='Rua'?' rua':'');if(p.nm!=cn)p.e.className=p.nm=cn;const t=tx(l.d);if(p.di!=t)p.d.textContent=p.di=t;p.X=l.X;p.Y=l.Y;p.k=k;p.nome=nome;p.cor=CO[l.c]||'#d8452b';p.e.style.transform=`translate(${l.X.toFixed(1)}px,${l.Y.toFixed(1)}px) scale(${k.toFixed(3)})`;p.e.style.zIndex=9999-Math.round(l.d)}
  for(const p of li){p.e.hidden=true;p.id=null}}
 
 // ---------- voo
@@ -132,4 +132,4 @@ function camera(dt,t){const mob=innerWidth<innerHeight,g=eu();if(V_.pe==2)return
 const toca2=(b,f)=>{let t=-1e9;b.addEventListener('pointerdown',e=>{if(e.pointerType!='mouse'&&!b.disabled){e.preventDefault();t=performance.now();f()}});b.onclick=()=>{if(performance.now()-t>900)f()}};
 toca2($('vSurp'),()=>{if(!V_.on)return;sv=(sv+1)%SV.length;tSv=0;$('vSurp').textContent=SV[sv][1];if(sv)fala(['L',SV[sv][1]+' por perto: é só seguir os ícones.'],2600)});
 toca2($('vPousa'),()=>V_.on&&(V_.pe?sobe():desce()));
-return{V:V_,botao,ruaAqui,ruasPerto,fala,rumo,toca2,voador,desce,sobe,decola,pousa,passo,camera,vista,vai,chega,conta,prepara,ar,get servicos(){return SL}}}
+return{V:V_,PIN,botao,ruaAqui,ruasPerto,fala,rumo,toca2,voador,desce,sobe,decola,pousa,passo,camera,vista,vai,chega,conta,prepara,ar,get servicos(){return SL}}}
