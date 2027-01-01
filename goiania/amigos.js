@@ -96,9 +96,9 @@ function fala(m,t,voz){m.fr=t;nota(988,0,.12,.08);clearTimeout(m.tf);m.tf=setTim
 const RES={};const pega=t=>{let g=(RES[t]??=[]).pop();if(!g){if(t=='voa1'||t=='voa2')g=G.VOO.voador(t=='voa1'?'L':'R');else{g=CARROS.find(c=>c.id==t).faz();S.add(g);for(const v of g.userData.vagoes||[])S.add(v)}}g.visible=true;for(const v of g.userData.vagoes||[]){v.visible=true;v.userData.x=undefined}return g};
 function esconde(m){if(m.g){m.g.visible=false;for(const v of m.g.userData.vagoes||[])v.visible=false;RES[m.tipo].push(m.g);m.g=null;m.tipo=''}if(m.pl)m.pl.visible=false}
 function solta(m){esconde(m);clearTimeout(m.tf);clearTimeout(m.saiu);if(m.pl){S.remove(m.pl);m.pl.material.map.dispose();m.pl.material.dispose()}}
-function quadro(dt,t){if(!M.size)return;const ag=performance.now()/1000;for(const m of M.values()){if(!m.p){if(m.g)esconde(m);continue}const p=naHora(m.B,ag-ATRASO);
+function quadro(dt,t){if(!M.size)return;const ag=performance.now()/1000;for(const m of M.values()){if(!m.p){if(m.g)esconde(m);continue}const p=naHora(m.B,ag-ATRASO);m.o={k:m.k,carro:m.carro,x:p.x,z:p.z,y:p.y,a:p.a,v:p.v,m:p.m};
   // dois carros no mesmo lugar: o do amigo aparece ao lado, e os dois ficam visíveis
-  let al=0;if(!p.m&&!G.voa){const ex=est.x-p.x,ez=est.z-p.z,lo=abs(ex*-sin(p.a)+ez*-cos(p.a)),la=ex*cos(p.a)-ez*sin(p.a),K=abs(la);if(lo<9&&K<2.4&&abs(p.y-est.y)<3)al=(K>.5?-Math.sign(la):eu.uid<m.k?1:-1)*(2.5-K)*min(1,(9-lo)/3.5)}m.al=lp(m.al||0,al,min(1,dt*4));
+  let al=0;if(!p.m&&!G.voa){const ex=est.x-p.x,ez=est.z-p.z,lo=abs(ex*-sin(p.a)+ez*-cos(p.a)),la=ex*cos(p.a)-ez*sin(p.a),K=abs(la);if(lo<5.5&&K<2&&abs(p.y-est.y)<3)al=(K>.5?-Math.sign(la):eu.uid<m.k?1:-1)*(2.3-K)}m.al=lp(m.al||0,al,min(1,dt*7));
   const X=p.x+cos(p.a)*m.al,Z=p.z-sin(p.a)*m.al,d=hypot(X-est.x,Z-est.z),f=min(1,dt*14);if(!m.g||hypot(X-m.x,Z-m.z)>60){m.x=X;m.z=Z;m.y=p.y;m.a=p.a}else{m.x=lp(m.x,X,f);m.z=lp(m.z,Z,f);m.y=lp(m.y,p.y,f);const da=p.a-m.a;m.a+=Math.atan2(sin(da),cos(da))*f}
   if(d>1600){if(m.g)esconde(m);continue}
   const tipo=p.m?p.m%2?'voa1':'voa2':m.carro;if(tipo!=m.tipo){esconde(m);m.g=pega(tipo);m.tipo=tipo}const g=m.g,u=g.userData;
@@ -164,4 +164,4 @@ function desenha(){const n=Object.keys(PED).length;for(const i of['bAm','iAm']){
  if(aviso){const a=el('p','av',aviso);a.setAttribute('role','status');L.unshift(a)}C.replaceChildren(...L);if(fid)$(fid)?.focus({preventScroll:true})}
 $('iAm').hidden=$('bAm').hidden=false;document.body.classList.add('social');$('iAm').onclick=$('bAm').onclick=()=>G.abre();$('amFecha').onclick=()=>G.fecha();
 let salvo=false;try{salvo=!!localStorage.getItem(CONTA)}catch(e){}if(salvo)baixa();if(pedeCod)setTimeout(()=>G.abre(),0);
-return{quadro,mapa,placar,abriu(){aviso=certeza='';editando=false;tela();if(!au)baixa()},buzina(){manda_g(0)},trocou(){if(sala&&perfil)ref(`salas/${sala}/membros/${eu.uid}`).set(ficha()).catch(()=>{})},visitou(id){ult=id;placar()},get perto(){return M.size>0},get teste(){return{au,fb,db,M,sala,eu,perfil,AM,PED,ON,CV,entraSala,LOG,aperta,abreAudio,poeMsg,mandaTexto}}}}
+return{quadro,mapa,placar,abriu(){aviso=certeza='';editando=false;tela();if(!au)baixa()},buzina(){manda_g(0)},trocou(){if(sala&&perfil)ref(`salas/${sala}/membros/${eu.uid}`).set(ficha()).catch(()=>{})},visitou(id){ult=id;placar()},colegas(){const o=[];for(const m of M.values())if(m.o&&!m.o.m&&m.g)o.push(m.o);return o},get eu(){return eu?.uid},get perto(){return M.size>0},get teste(){return{au,fb,db,M,sala,eu,perfil,AM,PED,ON,CV,entraSala,LOG,aperta,abreAudio,poeMsg,mandaTexto}}}}

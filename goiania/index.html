@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Jogo 3D educativo de dirigir por Goiânia inteira, com o mapa real de ruas, parques e lagos num raio de 15 km da Praça Cívica. O jogador leva Lobinho e Velho Rocha num conversível amarelo, visita 104 lugares importantes, responde a perguntas de Geografia e História e junta pequis. Também dá para sobrevoar a cidade com um dos dois personagens, com os nomes dos lugares no ar e dos serviços reais, como postos, padarias, restaurantes, hospitais, clínicas e escolas. Visual low-poly com prédios art déco, ipês e pôr do sol. Também: jogo de carro, quiz de Goiás, Mais Geo.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Lilita+One&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=16"></head><body>
+<link rel="stylesheet" href="estilo.css?v=17"></head><body>
 <canvas id="cena" aria-label="Cidade em 3D"></canvas>
 
 <section id="inicio">
@@ -15,7 +15,7 @@
  <div class="topo"><img src="logo.png" alt="Mais Geo" width="180"><h1>Rolê em Goiânia</h1>
  <p id="sobre">A cidade inteira para dirigir com o Lobinho e o Velho Rocha. Faça uma das 6 rotas, o roteiro completo, com 104 lugares, ou voe sobre tudo.</p></div>
  <div class="base"><button id="jogar" class="grande" disabled>Baixando o mapa…</button><div class="par2"><button id="iVoar" class="voo" disabled>Sobrevoar a cidade</button><button id="iAm" class="ami" hidden>Amigos</button></div><div class="par2"><button id="iGar" class="gar">Escolher o carro</button><button id="iDir" class="zera">Direção: automática</button><button id="iRel" class="zera">Relevo: ligado</button></div><button id="iZera" class="zera" hidden>Zerar e jogar de novo</button>
- <p class="ajuda"><span class="pc">Acelere com a seta para cima. O carro segue a rua sozinho: aperte a seta para o lado e ele vira na próxima esquina. Espaço freia, R dá meia-volta, H buzina, M abre o mapa.</span><span class="cel">O carro segue a rua sozinho. Toque na seta para o lado e ele vira na próxima esquina.</span> Ruas, parques e lagos nos lugares reais. Casas e prédios no lugar e na altura medidos por satélite, com fachadas ilustrativas. Mapa © colaboradores do OpenStreetMap. Construções: Overture Maps, Google e Microsoft. Árvores: Meta e WRI. Cores: Copernicus Sentinel. Relevo: Copernicus DEM.</p></div>
+ <p class="ajuda"><span class="pc">Acelere com a seta para cima. O carro segue reto e diminui perto das esquinas: aperte a seta para o lado e ele vira. Espaço freia, R dá meia-volta, H buzina, M abre o mapa.</span><span class="cel">O carro segue reto e diminui perto das esquinas. Para virar, toque na seta do lado.</span> Ruas, parques e lagos nos lugares reais. Casas e prédios no lugar e na altura medidos por satélite, com fachadas ilustrativas. Mapa © colaboradores do OpenStreetMap. Construções: Overture Maps, Google e Microsoft. Árvores: Meta e WRI. Cores: Copernicus Sentinel. Relevo: Copernicus DEM.</p></div>
 </section>
 
 <div id="hud" hidden>
@@ -59,5 +59,5 @@
 <section id="fim" hidden role="dialog"><div class="caixa"><div class="par"><img src="lobinho.png" alt="Lobinho"><img src="rocha.png" alt="Velho Rocha"></div><h2 id="fTit"></h2><p id="fTxt"></p><p id="fSub"></p><div class="lin"><button id="fCont">Continuar passeando</button><button id="fNovo">Jogar de novo</button></div></div></section>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-<script src="rede.js?v=16"></script><script src="lugares.js?v=16"></script><script src="rotas.js?v=16"></script><script src="conteudo.js?v=16"></script><script src="relevo.js?v=16"></script><script src="modelos.js?v=16"></script><script src="carros.js?v=16"></script><script src="predios.js?v=16"></script><script src="viadutos.js?v=16"></script><script src="marcos.js?v=16"></script><script src="voo.js?v=16"></script><script src="amigos-config.js?v=16"></script><script src="amigos.js?v=16"></script><script src="trilho.js?v=16"></script><script src="jogo.js?v=16"></script>
+<script src="rede.js?v=17"></script><script src="lugares.js?v=17"></script><script src="rotas.js?v=17"></script><script src="conteudo.js?v=17"></script><script src="relevo.js?v=17"></script><script src="modelos.js?v=17"></script><script src="carros.js?v=17"></script><script src="predios.js?v=17"></script><script src="viadutos.js?v=17"></script><script src="marcos.js?v=17"></script><script src="voo.js?v=17"></script><script src="amigos-config.js?v=17"></script><script src="amigos.js?v=17"></script><script src="trilho.js?v=17"></script><script src="jogo.js?v=17"></script>
 </body></html>
