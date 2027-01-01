@@ -30,6 +30,7 @@ Aulas interativas de Geografia do canal Mais Geo.
 - `aulas/postais/`: imagens tiradas do jogo. `aulas/fotos/` e `aulas/fotos.js`: fotos livres do Wikimedia Commons, com autor e licença.
 - `predios/`: 676 mil construções reais (lugar, altura e uso), em quadrados que baixam conforme o jogador anda. Mantenha o crédito a Overture Maps, Google Open Buildings e Microsoft.
 - `cidade.json`: ruas, parques, lagos e rios reais. Dados © colaboradores do OpenStreetMap (licença ODbL): mantenha o crédito na tela.
+- Loja (botão "Personalizar e anunciar", na capa): `loja-config.js` tem a chave Pix, o WhatsApp, os itens e os preços. `loja.js` e `loja.css` fazem as telas, o Pix copia e cola e o visual do carro. `patrocinadores.js` tem as placas pagas e os apoiadores; cada placa some sozinha no fim do prazo. `caixa.html` é a página do professor: confere o pedido, gera o link de liberação e monta a linha da placa. O link é assinado; a chave fica cifrada com a senha do caixa. `?semanuncio` abre o jogo sem loja e sem placas, para aula. `qrcode.js`: qrcode-generator (MIT).
 - Ao mudar um arquivo, aumente o `?v=` dele no `index.html` (o de `cidade.json` fica no `jogo.js`).
 - O original do jogo e das aulas fica no repositório `jogo-3d-de-goiania`. Mude lá, teste e copie para cá.
 

@@ -333,7 +333,7 @@ function mapaGrande(){const k=$('mg'),r=k.getBoundingClientRect(),dp=min(2,devic
 // ---------- som
 let ac,mudo=false,mot,mg,mf;function liga(){if(ac)return;try{ac=new(window.AudioContext||webkitAudioContext)();mot=ac.createOscillator();mot.type='sawtooth';mf=ac.createBiquadFilter();mf.type='lowpass';mf.frequency.value=260;mg=ac.createGain();mg.gain.value=0;mot.connect(mf).connect(mg).connect(ac.destination);mot.start()}catch(e){ac=null}}
 function nota(f,t=0,d=.16,v=.12,tp='triangle'){if(!ac||mudo)return;const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;o.type=tp;o.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d)}
-const buzina=(id=ficha.id)=>{if(id=='bombeiro'){for(let i=0;i<6;i++)nota(i%2?620:830,i*.28,.3,.09,'sawtooth');return}if(id=='furacao'){[[523,0],[659,.15],[784,.3],[659,.45],[880,.6],[784,.75],[659,.9],[523,1.05],[587,1.2],[784,1.35]].forEach(([f,t])=>{nota(f,t,.16,.1,'square');nota(f/4,t,.14,.12)});return}nota(392,0,.45,.09,'square');nota(494,0,.45,.07,'square')};
+const buzina=id=>{if(!id&&window.LOJA?.buzina(nota))return;id??=ficha.id;if(id=='bombeiro'){for(let i=0;i<6;i++)nota(i%2?620:830,i*.28,.3,.09,'sawtooth');return}if(id=='furacao'){[[523,0],[659,.15],[784,.3],[659,.45],[880,.6],[784,.75],[659,.9],[523,1.05],[587,1.2],[784,1.35]].forEach(([f,t])=>{nota(f,t,.16,.1,'square');nota(f/4,t,.14,.12)});return}nota(392,0,.45,.09,'square');nota(494,0,.45,.07,'square')};
 
 
 // ---------- interface
