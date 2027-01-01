@@ -12,9 +12,10 @@ const VAZIO=[],naRua=(e,s)=>{s=Math.min(e.T,Math.max(0,s));let k=1;while(k<e.L.l
 const dSeg=(g,x,z)=>{const t=Math.min(g.l,Math.max(0,(x-g.ax)*g.dx+(z-g.az)*g.dz));return Math.hypot(x-g.ax-g.dx*t,z-g.az-g.dz*t)};
 // menor caminho (A*) com preferência por avenidas. A contramão existe, mas custa caro.
 const PESO=[.62,.68,.74,.86,1];
-function caminho(RD,de,ate){const{E,NO}=RD,n=NO.length,g=new Float32Array(n).fill(1e9),v=new Int32Array(n).fill(-1),f=new Uint8Array(n),H=[],hv=new Float32Array(n),X=NO[ate].x,Z=NO[ate].z;
+// livre: voando pelas ruas, a mão da rua não importa
+function caminho(RD,de,ate,livre){const{E,NO}=RD,n=NO.length,g=new Float32Array(n).fill(1e9),v=new Int32Array(n).fill(-1),f=new Uint8Array(n),H=[],hv=new Float32Array(n),X=NO[ate].x,Z=NO[ate].z;
  const sobe=(i,k)=>{hv[i]=k;H.push(i);let c=H.length-1;const kk=[k,i];while(c){const p=c-1>>1;if(F[p]<=k)break;H[c]=H[p];F[c]=F[p];c=p}H[c]=i;F[c]=k},F=[];
  const tira=()=>{const r=H[0],u=H.pop(),k=F[H.length];F.length=H.length;if(H.length){let c=0;for(;;){let d=2*c+1;if(d>=H.length)break;if(d+1<H.length&&F[d+1]<F[d])d++;if(F[d]>=k)break;H[c]=H[d];F[c]=F[d];c=d}H[c]=u;F[c]=k}return r};
- g[de]=0;sobe(de,0);while(H.length){const u=tira();if(f[u])continue;f[u]=1;if(u==ate)break;for(const[ei,s]of NO[u].v){const e=E[ei],w=s>0?e.b:e.a,c=g[u]+e.T*PESO[e.c]*(e.ow&&s<0?7:1)+6;if(c<g[w]){g[w]=c;v[w]=ei*2+(s>0?1:0);sobe(w,c+Math.hypot(NO[w].x-X,NO[w].z-Z)*.62)}}}
+ g[de]=0;sobe(de,0);while(H.length){const u=tira();if(f[u])continue;f[u]=1;if(u==ate)break;for(const[ei,s]of NO[u].v){const e=E[ei],w=s>0?e.b:e.a,c=g[u]+e.T*PESO[e.c]*(e.ow&&s<0&&!livre?7:1)+6;if(c<g[w]){g[w]=c;v[w]=ei*2+(s>0?1:0);sobe(w,c+Math.hypot(NO[w].x-X,NO[w].z-Z)*.62)}}}
  if(ate!=de&&v[ate]<0)return null;const o=[];for(let u=ate;u!=de;){const q=v[u],e=E[q>>1],s=q&1;o.push([e,s?1:-1]);u=s?e.a:e.b}return o.reverse()}
 if(typeof module!='undefined')module.exports={montaRede,naRua,dSeg,caminho,kc};

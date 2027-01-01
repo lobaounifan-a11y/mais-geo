@@ -45,22 +45,48 @@ function caminho(x0,z0,d,N){const X=d.x-x0,Z=d.z-z0,D=hypot(X,Z);if(D<450)return
  C.sort((a,b)=>b.v-a.v);const E=[],gap=max(420,D/13),us={};for(const c of C){if(c.v<.15||E.length>10)break;const m=c.l?c.id:marca(c.n);if(us[m]||E.some(e=>abs(e.a-c.a)<gap))continue;us[m]=1;E.push(c)}
  // passa um pouco ao lado, para o lugar aparecer na tela
  return E.sort((a,b)=>a.a-b.a).map(c=>{const b=c.b-Math.sign(c.b||1)*min(abs(c.b),60);return{...c,px:x0+ux*c.a-uz*b,pz:z0+uz*c.a+ux*b}})}
+
+// ---------- pelas ruas: a rota do jogo, de esquina em esquina, sem ligar para a mão (é voo)
+const PA=6;function trechos(x0,z0,x1,z1){const proj=(x,z)=>{const g=G.arPerto(x,z);return{e:g.e,s:g.s0+cl((x-g.ax)*g.dx+(z-g.az)*g.dz,0,g.l)}},A=proj(x0,z0),B=proj(x1,z1);if(A.e==B.e)return[[A.e,A.s,B.s]];
+ const c=G.rotaLivre(A.e.a,B.e.a);if(!c)return null;const o=c.map(([e,k])=>k>0?[e,0,e.T]:[e,e.T,0]);if(o.length&&o[0][0]==A.e)o[0][1]=A.s;else o.unshift([A.e,A.s,0]);const u=o[o.length-1];if(o.length>1&&u[0]==B.e)u[2]=B.s;else o.push([B.e,0,B.s]);return o}
+const mede=T=>T.reduce((a,[,s,f])=>a+abs(f-s),0);
+function pontos(T){const P=[];let sobra=0;for(const[e,s,f]of T){const k=f>s?1:-1,L=abs(f-s);let u=sobra;for(;u<L;u+=PA){const q=G.naRua(e,s+k*u);P.push({x:q.x,z:q.z,n:e.n})}sobra=u-L}const[e,,f]=T[T.length-1],q=G.naRua(e,f);P.push({x:q.x,z:q.z,n:e.n});return P}
+function pelasRuas(x0,z0,d,N,ditos){let T=trechos(x0,z0,d.x,d.z);if(!T)return null;let L=mede(T);const D0=L;
+ // desvia um pouco para passar na porta dos mais conhecidos, se a volta for pequena
+ if(D0>900){let via=[];for(const c of caminho(x0,z0,d,N).filter(c=>c.v>1.9&&!ditos.has(c.id)).sort((a,b)=>b.v-a.v).slice(0,5)){const v=[...via,c].sort((a,b)=>a.a-b.a),U=[];let x=x0,z=z0,ok=true;for(const p of[...v,d]){const t=trechos(x,z,p.x,p.z);if(!t){ok=false;break}U.push(...t);[x,z]=[p.x,p.z]}if(U.some((t,i)=>i&&t[0]==U[i-1][0]&&(t[2]-t[1])*(U[i-1][2]-U[i-1][1])<0))ok=false;const l=ok?mede(U):1e9;if(l<D0*1.15+120){via=v;T=U;L=l}}}
+ const P=pontos(T),n=P.length;
+ // velocidade em cada ponto: devagar na esquina, freando antes dela
+ const A=cl(L/cl(L/32,40,230),24,62),at=(i,j)=>Math.atan2(-(P[j].x-P[i].x),-(P[j].z-P[i].z));for(let i=0;i<n;i++){const a=max(0,i-3),b=min(n-1,i+3),t=b-i<1||i-a<1?0:abs(W(at(i,b)-at(a,i)));P[i].v=max(12,A*(1-min(1,t/1.1))+12*min(1,t/1.1));if(t<.12)P[i].v=A}for(let i=n-2;i>=0;i--)P[i].v=min(P[i].v,sqrt(P[i+1].v**2+2*9*PA));
+ // quem fica na beira da rota
+ const C=[],gr=new Map();P.forEach((p,i)=>{const k=Math.round(p.x/200)+'_'+Math.round(p.z/200);(gr.get(k)||gr.set(k,[]).get(k)).push(i)});
+ const poe=(o,v,R)=>{if(ditos.has(o.id)||hypot(o.x-d.x,o.z-d.z)<160||hypot(o.x-x0,o.z-z0)<90)return;let m=R,at=-1;const a=Math.round(o.x/200),b=Math.round(o.z/200);for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(const q of gr.get(a+i+'_'+(b+j))||[]){const h=hypot(P[q].x-o.x,P[q].z-o.z);if(h<m){m=h;at=q}}if(at>=0&&at*PA<L-90)C.push({...o,k:at,v:v-m/R*.7})};
+ for(const l of LUGARES)poe({id:l.id,n:l.n,c:l.c,x:l.x,z:l.z,l},3,170);for(const o of N){const s=G.semAc(o.n);if(!FORA.test(s))poe(o,o.p==2?BEM.test(s)?2.9:1.6:o.p==1?1.6:o.c=='E'&&/^(escola |colegio|cmei|em |ee |instituto|faculdade|universidade|educandario)/.test(s)?1.1:o.c=='M'&&/super|hiper/.test(s)?.95:0,o.p==2?120:80)}
+ C.sort((a,b)=>b.v-a.v);const E=[],gap=max(300,L/16)/PA,us={};for(const c of C){if(c.v<.2||E.length>15)break;const m=c.l?c.id:c.c=='E'?c.n:marca(c.n);if(us[m]||E.some(e=>abs(e.k-c.k)<gap))continue;us[m]=1;E.push(c)}
+ return{P,k:0,vr:A,pts:E.sort((a,b)=>a.k-b.k),D:L}}
+let porRua=true;try{porRua=localStorage.getItem('role-goiania-auto')!='direto'}catch(e){}
+function traca(d,N,ditos){const r=porRua&&pelasRuas(est.x,est.z,d,N,ditos);return r?{d,N,ditos,i:0,...r}:{d,N,ditos,i:0,pts:caminho(est.x,est.z,d,N).filter(p=>!ditos.has(p.id)),D:hypot(d.x-est.x,d.z-est.z)}}
 async function voa(d){if(indo)return;indo=true;try{$('aMsg').textContent='Preparando o voo…';let N=[];try{N=await nomes()}catch(e){}const sai=deCasa&&casa&&d.id!='casa';G.fecha();nota(523);nota(784,.12);if(!G.voa())await G.decola(VOO.ar().q||'L');
- if(sai)await G.levaPara(casa.x,casa.z,Math.atan2(-(d.x-casa.x),-(d.z-casa.z)));else if(V.pe)VOO.sobe();const pts=caminho(est.x,est.z,d,N);comeca({d,pts,i:0,D:hypot(d.x-est.x,d.z-est.z),N:pts.length});
- diz(`Vamos voando até ${d.fn||d.n}!`+(pts.length?' No caminho eu mostro os lugares conhecidos.':''),5200,true)}finally{indo=false;$('aMsg').textContent=''}}
+ if(sai)await G.levaPara(casa.x,casa.z,Math.atan2(-(d.x-casa.x),-(d.z-casa.z)));else if(V.pe)VOO.sobe();const A=traca(d,N,new Set());comeca(A);
+ diz(`Vamos voando até ${d.fn||d.n}!`+(A.pts.length?' No caminho eu mostro os lugares conhecidos.':''),5200,true)}finally{indo=false;$('aMsg').textContent=''}}
 function comeca(A){V.pe&&VOO.sobe();A.v=cl(A.D/cl(A.D/46,45,150),36,82);A.mao=0;A.tt=0;A.alt=70;V.dest=A.d;V.auto=A;pausado=null;VOO.rumo();botao()}
 function para(msg){if(!V.auto)return;pausado=V.auto;V.auto=null;botao();if(msg)diz(msg,3800)}
+// segue o meio da rua: mira um ponto um pouco à frente na rota
+function guiaRua(A,tur){const P=A.P,n=P.length;if(V.t0>0&&V.y>14)V.t0=0;let m=1e9,k=A.k;for(let i=A.k;i<min(n,A.k+14);i++){const d=hypot(P[i].x-est.x,P[i].z-est.z);if(d<m){m=d;k=i}}A.k=k;
+ const a=P[min(n-1,k+2+Math.round(est.v*.4/PA))],er=W(Math.atan2(-(a.x-est.x),-(a.z-est.z))-est.a);let v=P[k].v;if(tur)v=min(v*1.6,sqrt(v*v+1200)*(v<A.vr*.9?.6:1));if(abs(er)>.7)v=min(v,11);if(m>25)v=min(v,26);v=min(v,9+(n-k)*PA*.3);
+ const p=A.pts[A.i];if(p&&(p.k-k)*PA<max(60,est.v*2.6)&&V.t0<0){p.dito=true;A.ditos.add(p.id);anuncia(p,A);A.i++}
+ if(n-k<4){V.auto=null;VOO.desce();botao();return null}
+ return{rua:1,jx:-cl(er*2.2,-1,1),jy:cl((ALT-V.y)/12,-1,1),v}}
 // direção: chamado a cada quadro pelo voo.js
-function guia(dt,jx,jy,par){const A=V.auto;if(abs(jx)+abs(jy)>.35){if((A.mao+=dt)>.35){para('Agora é você que está voando! Para voltar, toque em Voo automático.');return null}}else A.mao=0;if(par)return{jx:0,jy:0,v:A.v};
+function guia(dt,jx,jy,par,tur){const A=V.auto;if(abs(jx)+abs(jy)>.35){if((A.mao+=dt)>.35){para('Agora é você que está voando! Para voltar, toque em Voo automático.');return null}}else A.mao=0;if(par)return{jx:0,jy:0,v:A.v};if(A.P)return guiaRua(A,tur);
  const p=A.pts[A.i],tx=p?p.px:A.d.x,tz=p?p.pz:A.d.z,d=hypot(tx-est.x,tz-est.z),er=W(Math.atan2(-(tx-est.x),-(tz-est.z))-est.a);let v=A.v;
- if(p){const q=hypot(p.x-est.x,p.z-est.z);if(!p.dito&&q<(A.v>60?430:340)&&V.t0<0){p.dito=true;anuncia(p,A)}if(p.dito)v=min(v,40);if(d<70||d<260&&abs(er)>1.5)A.i++}
+ if(p){const q=hypot(p.x-est.x,p.z-est.z);if(!p.dito&&q<(A.v>60?430:340)&&V.t0<0){p.dito=true;A.ditos.add(p.id);anuncia(p,A)}if(p.dito)v=min(v,40);if(d<70||d<260&&abs(er)>1.5)A.i++}
  else{if(d<520)v=min(v,20+d*.06);if(d<85||d<200&&abs(er)>1.4){V.auto=null;VOO.desce();botao();return null}}
  if(abs(er)>.9)v=min(v,34);
  // sobe antes de chegar perto de prédio alto
  if((A.tt-=dt)<0){A.tt=.35;let h=0;const ux=-sin(est.a),uz=-cos(est.a);for(const r of PRE.torres){const X=r.x-est.x,Z=r.z-est.z,a=X*ux+Z*uz;if(a>-40&&a<380&&abs(X*uz-Z*ux)<45)h=max(h,r.n*3.3)}A.alt=max(!p&&d<300?52:70,h+24)}
- return{jx:-cl(er*1.7,-1,1),jy:cl((A.alt-V.y)/14,-1,1),v}}
-const TIPO={M:'É um mercado.',H:'É um hospital.',E:'Aqui se estuda!',R:'Deu até fome!'};
-function anuncia(p,A){const a=W(Math.atan2(-(p.x-est.x),-(p.z-est.z))-est.a),on=a>.16?'Olha à esquerda':a<-.16?'Olha à direita':'Olha ali na frente',pr=A.pts[A.i+1],folga=hypot((pr?pr.x:A.d.x)-p.x,(pr?pr.z:A.d.z)-p.z);let t=`${on}: ${p.n}!`;if(p.l&&folga>600){const f=p.l.fala[min(1,p.l.fala.length-1)][1];if(f.length<150)t+=' '+f}else if(!p.l&&TIPO[p.c]&&!/mercado|hospital|shopping/i.test(p.n))t+=' '+TIPO[p.c];nota(1047,0,.12,.06);diz(t,min(7500,2600+t.length*50))}
+ return{jx:-cl(er*1.7,-1,1),jy:cl((A.alt-V.y)/14,-1,1),v:tur?max(90,v):v}}
+const ALT=24;
+function anuncia(p,A){const a=W(Math.atan2(-(p.x-est.x),-(p.z-est.z))-est.a),on=a>.16?'Olha à esquerda':a<-.16?'Olha à direita':'Olha ali na frente',pr=A.pts[A.i+1],folga=hypot((pr?pr.x:A.d.x)-p.x,(pr?pr.z:A.d.z)-p.z);let t=`${on}: ${p.n}!`;if(p.l&&folga>600){const f=p.l.fala[min(1,p.l.fala.length-1)][1];if(f.length<150)t+=' '+f}nota(1047,0,.12,.06);diz(t,min(7500,2600+t.length*50))}
 function chegou(l){nota(523);nota(659,.12);nota(784,.24);nota(1047,.36,.4);diz(l.id=='casa'?'Chegamos! Sua casa fica bem aqui.':`Chegamos! Aqui é ${l.fn||l.n}.`,7000,true);botao()}
 // balão na tela e voz do próprio aparelho (nada é enviado). O botão Som desliga
 function diz(t,ms,ja){VOO.fala([V.quem,t],ms);if(G.mudo||typeof speechSynthesis=='undefined')return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),v=speechSynthesis.getVoices().filter(v=>/^pt/i.test(v.lang)).sort((a,b)=>/BR/i.test(b.lang)-/BR/i.test(a.lang))[0];u.lang='pt-BR';if(v)u.voice=v;u.rate=1.05;u.pitch=V.quem=='R'?.7:V.quem=='L'?1.3:1.15;speechSynthesis.speak(u)}catch(e){}}
@@ -68,7 +94,7 @@ function diz(t,ms,ja){VOO.fala([V.quem,t],ms);if(G.mudo||typeof speechSynthesis=
 // ---------- tela
 const aperta=(b,v)=>b.setAttribute('aria-pressed',v);
 const botao=()=>VOO.botao();
-function tela(){$('aDe').hidden=$('aIrCasa').hidden=$('aEsq').hidden=!casa;if(!casa)deCasa=false;aperta($('aAqui'),!deCasa);aperta($('aCasa'),deCasa);$('aIrCasa').hidden=!casa||deCasa;for(const b of $('aTipo').children)if(b.dataset.t!='casa')aperta(b,b.dataset.t==tipo);$('aEnd').hidden=tipo!='end';$('aLug').hidden=tipo!='lug';$('aSegue').hidden=!pausado||!G.voa();if(pausado)$('aSegue').textContent='Continuar até '+pausado.d.n;$('aNota').textContent=(G.turma?'Seus amigos da turma veem por onde você voa. ':'')+'Endereços: IBGE, Censo 2022.'}
+function tela(){$('aDe').hidden=$('aIrCasa').hidden=$('aEsq').hidden=!casa;if(!casa)deCasa=false;aperta($('aAqui'),!deCasa);aperta($('aCasa'),deCasa);aperta($('aRua'),porRua);aperta($('aReto'),!porRua);$('aIrCasa').hidden=!casa||deCasa;for(const b of $('aTipo').children)if(b.dataset.t!='casa')aperta(b,b.dataset.t==tipo);$('aEnd').hidden=tipo!='end';$('aLug').hidden=tipo!='lug';$('aSegue').hidden=!pausado||!G.voa();if(pausado)$('aSegue').textContent='Continuar até '+pausado.d.n;$('aNota').textContent=(G.turma?'Seus amigos da turma veem por onde você voa. ':'')+'Endereços: IBGE, Censo 2022.'}
 function abriu(){$('aMsg').textContent='';$('aRes').replaceChildren();if(!$('eM').dataset.m)$('eM').checked=!casa;tela();ruas().catch(()=>{});nomes().catch(()=>{})}
 const falhou=()=>{$('aMsg').textContent='Não consegui baixar os endereços. Confira a internet e tente de novo.'};
 const mostra=L=>{$('aRes').replaceChildren(...L.map(b=>{const i=el('li');i.append(b);return i}));if(L.length)$('aRes').firstChild.scrollIntoView({block:'nearest'})};
@@ -82,8 +108,8 @@ const sug=(id,L,f)=>$(id).replaceChildren(...L.map(([t,v])=>bt(t,'',()=>{f(v);$(
 $('eB').oninput=async()=>{const t=$('eB').value;if(t.trim().length<2)return sug('sB',[]);try{const B=await ruas();if(t!=$('eB').value)return;sug('sB',melhorB(B,t,true).slice(0,5).map(([,b])=>[b.n+(b.c?', '+b.c:''),b.n]),v=>{$('eB').value=v;$('eR').focus()})}catch(e){falhou()}};
 $('eR').oninput=async()=>{const t=$('eR').value;if(!t.trim()||!$('eB').value.trim())return sug('sR',[]);try{const B=await ruas();if(t!=$('eR').value)return;const m=melhorB(B,$('eB').value),q=busc(t);if(!m.length)return;const top=m.filter(v=>v[0]>=m[0][0]*.99).slice(0,2).flatMap(v=>v[1].R).map(r=>[bate(q,r.k,true),r]).filter(v=>v[0]>.25).sort((a,b)=>b[0]-a[0]);sug('sR',[...new Set(top.map(v=>v[1].n))].slice(0,5).map(n=>[n,n]),v=>{$('eR').value=v;$('eQ').focus()})}catch(e){}};
 for(const b of $('aTipo').children)b.onclick=()=>{if(b.dataset.t=='casa')return voa(CASA_());tipo=b.dataset.t;mostra([]);$('aMsg').textContent='';tela();if(tipo=='lug'&&matchMedia('(pointer:fine)').matches)$('eP').focus()};
-$('aAqui').onclick=()=>{deCasa=false;tela()};$('aCasa').onclick=()=>{deCasa=true;if(tipo=='end'&&!$('eR').value)tipo='lug';tela()};$('eM').onchange=()=>$('eM').dataset.m=1;
+const jeito=v=>()=>{porRua=v;try{localStorage.setItem('role-goiania-auto',v?'ruas':'direto')}catch(e){}tela()};$('aRua').onclick=jeito(true);$('aReto').onclick=jeito(false);$('aAqui').onclick=()=>{deCasa=false;tela()};$('aCasa').onclick=()=>{deCasa=true;if(tipo=='end'&&!$('eR').value)tipo='lug';tela()};$('eM').onchange=()=>$('eM').dataset.m=1;
 $('aEsq').onclick=()=>{casa=null;try{localStorage.removeItem(CASA)}catch(e){}for(const i of['eB','eR','eQ','eL','eN','eC'])$(i).value='';mostra([]);tela();$('aMsg').textContent='Pronto, esqueci sua casa.'};
-$('aSegue').onclick=()=>{const A=pausado;G.fecha();if(!A)return;const r=A.pts.slice(A.i).filter(p=>!p.dito&&hypot(p.x-A.d.x,p.z-A.d.z)<hypot(est.x-A.d.x,est.z-A.d.z));comeca({d:A.d,pts:r,i:0,D:hypot(A.d.x-est.x,A.d.z-est.z)});diz('Deixa comigo!',2500)};
+$('aSegue').onclick=()=>{const A=pausado;G.fecha();if(!A)return;V.pe&&VOO.sobe();comeca(traca(A.d,A.N,A.ditos));diz('Deixa comigo!',2500)};
 $('aFecha').onclick=G.fecha;$('vAu').onclick=G.abre;VOO.toca2($('vAuto'),()=>{$('vAuto').blur();if(V.auto)para('Voo automático parado. Agora é com você!');else G.abre()});
-return{abriu,guia,chegou,para,voa,botao,teste:{achaEndereco,achaLugar,caminho,nomes,ruas,get casa(){return casa},get pausado(){return pausado}}}}
+return{abriu,guia,chegou,para,voa,botao,teste:{pelasRuas,jeito:v=>jeito(v)(),achaEndereco,achaLugar,caminho,nomes,ruas,get casa(){return casa},get pausado(){return pausado}}}}
