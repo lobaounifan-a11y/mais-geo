@@ -18,7 +18,7 @@ const sujeira=(m,chao)=>{m.onBeforeCompile=s=>{REL.liga(s);s.vertexShader='varyi
 const MP=sujeira(new T.MeshLambertMaterial({vertexColors:true})),MF=new T.MeshLambertMaterial({vertexColors:true,flatShading:true});
 const mat=(x,y,z,o={})=>new T.Matrix4().compose(V(x,y,z),new T.Quaternion().setFromEuler(new T.Euler(o.rx||0,o.ry||0,o.rz||0)),V(...(o.s||[1,1,1])));
 // atalhos: caixa, cilindro, bola, cone, anel. y é sempre a base da caixa e do cilindro.
-const pecas=(L,base=new T.Matrix4())=>{const add=(g,x,y,z,cor,o)=>L.add(g,base.clone().multiply(mat(x,y,z,o)),cor);return{
+const pecas=(L,base=new T.Matrix4())=>{const add=(g,x,y,z,cor,o)=>L.add(g,base.clone().multiply(mat(x,y,z,o)),cor);return{L,
  cx:(x,y,z,w,h,d,cor,o)=>add(new T.BoxGeometry(w,h,d),x,y+h/2,z,cor,o),
  cl:(x,y,z,r,h,cor,o={})=>add(new T.CylinderGeometry(o.r2??r,r,h,o.n||16,1,false,o.a0||0,o.a1||Math.PI*2),x,y+h/2,z,cor,o),
  bo:(x,y,z,r,cor,o={})=>add(new T.SphereGeometry(r,o.n||14,o.m||10),x,y,z,cor,o),
