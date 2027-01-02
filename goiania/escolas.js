@@ -188,4 +188,5 @@ nova('auxiliadora','Instituto Maria Auxiliadora',438.2,1090.8,.4,-.916,[[-32,-4,
 const loc=(l,x,z)=>{const c=cos(l.a),s=sin(l.a),X=x-l.x,Z=z-l.z;return[X*c-Z*s,X*s+Z*c]};
 globalThis.frenteEscola=(x,z)=>ESCOLAS.some(l=>{if(Math.abs(x-l.x)>90||Math.abs(z-l.z)>90)return false;const[u,v]=loc(l,x,z);return l.bs.some(b=>u>b[0]-3&&u<b[2]+3&&v>b[1]-16&&v<b[3])});
 globalThis.trocaEscola=(n,x,z)=>ESCOLAS.some(l=>l.tira?.test(n)&&Math.hypot(x-l.x,z-l.z)<90);
+globalThis.KES={bx,lt,jz,jx,laje,grd,vidro,muro,palm,arv,moita,mastros,chao,disco};
 MONUMENTOS.escola_real=(p,o)=>{const L=p.L;if(L?.p){o.f(p,L);L.fixo=L.p.length;o.j(p,L)}return o.ob}}

@@ -71,8 +71,8 @@ const ocupado=(o,f=.6)=>{const v=new Set();for(const[a,b]of[[0,0],[1,1],[1,-1],[
 const cabe=(o,f)=>{for(const[u,v]of[[-1,-1],[1,-1],[1,1],[-1,1],[0,1],[0,-1],[1,0],[-1,0],[0,0]])if(!livreRua(o.x+u*o.w*o.c+v*o.d*o.s,o.z-u*o.w*o.s+v*o.d*o.c,f))return false;return true};
 // os lugares reservam o terreno deles desde o começo
 // (os shoppings usam o contorno real do prédio, que já vem nas construções)
-const CONSTR=[...LUGARES,...ESCOLAS];for(const l of CONSTR){if(l.m=='shopping'){l.real=1;continue}const c=cos(l.a),s=sin(l.a),q=(x,z,w,d)=>caixa(l.x+(x*c+z*s)*l.s,l.z+(-x*s+z*c)*l.s,w*l.s,d*l.s,l.a),b=l.b,no=()=>{},pn={cx:no,cl:no,bo:no,ic:no,co:no,an:no,ca:no};
- for(const b of l.bs||[l.b]){const k=l.esc?0:4,o=q((b[0]+b[2])/2,(b[1]+b[3])/2,b[2]-b[0]+k,b[3]-b[1]+k);o.res=1;poe(o)}for(const[x,z,w,d]of MONUMENTOS[l.m](pn,l.o||{})){const u=q(x,z,w,d);u.l=l;poe(u)}
+globalThis.MAPA={LAGOS,noPol,noLago,livreRua};const CONSTR=[...LUGARES,...ESCOLAS];for(const l of CONSTR){if(l.m=='shopping'){l.real=1;continue}const c=cos(l.a),s=sin(l.a),q=(x,z,w,d)=>caixa(l.x+(x*c+z*s)*l.s,l.z+(-x*s+z*c)*l.s,w*l.s,d*l.s,l.a),b=l.b,no=()=>{},pn={cx:no,cl:no,bo:no,ic:no,co:no,an:no,ca:no};
+ for(const b of l.bs||[l.b]){const k=l.bs?0:4,o=q((b[0]+b[2])/2,(b[1]+b[3])/2,b[2]-b[0]+k,b[3]-b[1]+k);o.res=1;poe(o)}for(const[x,z,w,d]of MONUMENTOS[l.m](pn,l.o||{})){const u=q(x,z,w,d);u.l=l;poe(u)}for(const[x,z,w,d]of l.om||VAZIO){const u=caixa(x,z,w,d,0);u.l=l;poe(u)}for(const[x,z,w,d,g]of l.rm||VAZIO){const u=caixa(x,z,w,d,g||0);u.res=1;poe(u)}
  // terreno livre entre a rua e a frente do lugar
  const f=[l.x+b[1]*l.s*s,l.z+b[1]*l.s*c],L=hypot(l.p[0]-f[0],l.p[1]-f[1]);if(L>14&&!l.est){const v=caixa((l.p[0]+f[0])/2,(l.p[1]+f[1])/2,min(46,max(20,(b[2]-b[0])*l.s*.8)),L,Math.atan2(l.p[0]-f[0],l.p[1]-f[1]));v.res=1;poe(v)}}
 const CORES=['#efe9dc','#e6dcc6','#f3f0e8','#ddd3c0','#d9c4a2','#c9b999','#e2cfae','#cfc8bd','#d4ad86','#bcc4bf','#e6d6a6','#c08a68','#c3c9cd','#f0ece2','#e9e2d2'],TOLDO=['#d8452b','#1d6fb5','#1f8a55','#e8a21a','#7a3f9b'];
