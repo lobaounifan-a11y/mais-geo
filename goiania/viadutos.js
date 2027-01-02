@@ -7,6 +7,9 @@ const{E,NO}=RD,{hypot,max,min,abs,ceil,floor,atan2,round}=Math,cl=(x,a,b)=>min(b
 // ---------- alturas em cada rua do jogo
 const corta=(L,a,b)=>{const at=s=>{for(let i=2;i<L.length;i+=2)if(s<=L[i]+.01){const t=(s-L[i-2])/(L[i]-L[i-2]||1);return L[i-1]+(L[i+1]-L[i-1])*cl(t,0,1)}return L[L.length-1]},o=[[0,at(a)]];for(let i=0;i<L.length;i+=2)if(L[i]>a+.1&&L[i]<b-.1)o.push([L[i]-a,L[i+1]]);o.push([b-a,at(b)]);return o};
 const ES=[];for(const e of E){const h=D.alt[e.R],v=D.deck[e.R];if(h){const H=corta(h,e.r0,e.r0+e.T);if(H.some(q=>abs(q[1])>.05))e.H=H}if(v){const V=[];for(let i=0;i<v.length;i+=2){const a=max(0,v[i]-e.r0),b=min(e.T,v[i+1]-e.r0);if(b-a>.5)V.push([a,b])}if(V.length)e.V=V}if(e.H||e.V)ES.push(e)}
+// Complexo Luiz José Costa (três andares): a rotatória do meio é plana, a 5,9 m. No dado, ela afundava até o chão do lado oeste. As rampas de acesso descem dela em 70 m
+{const Y=5.9,L=70,an=E.filter(e=>e.n=='Complexo Viário Luiz José Costa'&&hypot(NO[e.a].x-1290,NO[e.a].z-2338)<60),nos=new Map();for(const e of an)for(const[n,s]of[[e.a,0],[e.b,e.T]])nos.set(n,min(nos.get(n)??9,altR(e,s)));
+ for(const e of an)e.H=[[0,Y],[e.T,Y]];for(const[n,h]of nos)if(h<Y-.1)for(const[i]of NO[n].v){const e=E[i];if(an.includes(e)||e.T<L)continue;e.H=[0,.15,.5,.85,1].map(t=>[t*L,Y*(1-t*t*(3-2*t))]);if(e.a!=n)e.H=e.H.map(([s,y])=>[e.T-s,y]).reverse();if(e.H[0][0]>0)e.H.unshift([0,0]);if(!ES.includes(e))ES.push(e)}}
 // ---------- quem está em cada quadrado de 32 m
 const Q=32,kq=(x,z)=>(floor(x/Q)+800)*2000+floor(z/Q)+800,GV=new Map(),junta=(M,x,z,r,o)=>{for(let i=floor((x-r)/Q);i<=floor((x+r)/Q);i++)for(let j=floor((z-r)/Q);j<=floor((z+r)/Q);j++){const k=(i+800)*2000+j+800,l=M.get(k);l?l.includes(o)||l.push(o):M.set(k,[o])}};
 const dirNo=(e,fim)=>{const n=e.p.length,a=fim?e.p[n-2]:e.p[0],b=fim?e.p[n-1]:e.p[1],l=hypot(b[0]-a[0],b[1]-a[1])||1;return[(b[0]-a[0])/l,(b[1]-a[1])/l]};
@@ -24,6 +27,9 @@ const pisa=(x,z,y)=>{const l=pistas(x,z,-.75);let m=null,bate=null,buraco=null;f
 const alto=(x,z)=>{let h=0;for(const q of pistas(x,z,.6))h=max(h,q[0]>.3?q[0]+1:q[0]<-.8?.9:0);return h};
 const buraco=(x,z)=>{const l=pistas(x,z,.3);return l.some(q=>q[0]<-.8)&&!l.some(q=>abs(q[0])<.8)};
 const teto=(x,z,y)=>{let h=1e9;for(const q of pistas(x,z,1))if(q[0]>y+3)h=min(h,q[0]-1);return h};
+// onde a alça encosta na pista, as duas ocupam o mesmo lugar com alturas diferentes. Quanto subir para ficar sobre o asfalto de cima, e a inclinação, com rampa suave antes e depois
+const acima=(x,z,y)=>{let h=0;for(const q of pistas(x,z,.3))if(!q[1].canal&&q[0]-y>h&&q[0]-y<2.3)h=q[0]-y;return h};
+const sobre=(x,z,y,a)=>{const X=-Math.sin(a),Z=-Math.cos(a);let f0=0,f1=0,m=0;if(!GV.has(kq(x,z))&&!GV.has(kq(x+X*12,z+Z*12))&&!GV.has(kq(x-X*12,z-Z*12)))return[0,0];for(let f=-12;f<=12;f+=1.5){const h=acima(x+X*f,z+Z*f,y);if(h<.03)continue;m=max(m,h-abs(f)*.17);f0=max(f0,h-abs(f+1.5)*.17);f1=max(f1,h-abs(f-1.5)*.17)}return[m,atan2(f1-f0,3)]};
 // ---------- desenho
 const COR={asf:C('#5b5a60'),con:C('#b9b4a9'),con2:C('#a8a399'),con3:C('#8f8a80'),cal:C('#c4beb1'),bra:C('#f4efe4'),ama:C('#e8b43a'),agu:C('#56857f'),ver:C('#5f7b43')},CEL_=480,GR_=new Map();
 const guarda=g=>{const k=floor(g.x/CEL_)+','+floor(g.z/CEL_),l=GR_.get(k);l?l.g.push(g):GR_.set(k,{x:(floor(g.x/CEL_)+.5)*CEL_,z:(floor(g.z/CEL_)+.5)*CEL_,g:[g],m:null})};
@@ -64,5 +70,5 @@ const livreRua_=(x,z,f,y)=>{for(const g of RD.GS.get(kc(x,z))||VAZIO)if(dSeg(g,x
 // com relevo, os buracos das passagens por baixo já vêm recortados no terreno (relevo.json); sem relevo, uma máscara tapa o que está abaixo do chão
 if(REL.liso){const L=[];for(const R of D.masc){const r=R.map(v=>{const o=[];for(let i=0;i<v.length;i+=2)o.push(new T.Vector2(v[i]/10,v[i+1]/10));return o}),t=T.ShapeUtils.triangulateShape(r[0],r.slice(1)),f=r.flat();for(const q of t)for(const i of q)L.push(f[i].x,-.03,f[i].y)}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(L,3));const m=new T.Mesh(g,new T.MeshBasicMaterial({colorWrite:false,side:2}));m.renderOrder=-14;m.frustumCulled=false;S.add(m)}
 function perto_(x,z,r,tudo){let n=0;for(const c of GR_.values()){const d=max(abs(c.x-x),abs(c.z-z))-CEL_/2;if(!c.m&&d<r&&(tudo||n++<1)){c.m=monta(c);S.add(c.m)}else if(c.m&&d>r+250){S.remove(c.m);c.m.geometry.dispose();c.m=null}}}
-return{pistas,pisa,alto,buraco,teto,perto:perto_,GV,GR_,ES}}
+return{sobre,pistas,pisa,alto,buraco,teto,perto:perto_,GV,GR_,ES}}
 if(typeof module!='undefined')module.exports={altR,largR};
