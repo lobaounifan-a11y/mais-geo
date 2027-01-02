@@ -12,7 +12,7 @@ button,a.z{font:700 17px system-ui;min-height:48px;padding:10px 16px;border-radi
 <a class="z" href="https://console.firebase.google.com/project/role-em-goiania/authentication/users">Lista de contas Google</a>
 <a class="z" href="https://console.firebase.google.com/project/role-em-goiania/database/role-em-goiania-default-rtdb/data">Apelidos, pontos e turmas</a>
 <a class="z" href="https://analytics.google.com/">Google Analytics: visitas antigas, cidades e aparelhos</a>
-</main><script src="numeros.js?v=39"></script><script>
+</main><script src="numeros.js"></script><script>
 const $=i=>document.getElementById(i),INI='2027-01-02',f=v=>v.toLocaleString('pt-BR'),hoje=()=>NUM.dia().slice(4);
 let D=[],P=[];const poe=(i,v)=>{if(v!=null)$(i).textContent=f(v)};
 function tabela(){const m=Math.max(1,...D.map(d=>d.v||0));$('dias').replaceChildren(...D.map(d=>{const r=document.createElement('tr'),a=document.createElement('th'),b=document.createElement('td'),c=document.createElement('td'),i=document.createElement('i');a.scope='row';a.textContent=d.d.split('-').reverse().slice(0,2).join('/');b.className='b';i.style.width=100*(d.v||0)/m+'%';b.append(i);c.textContent=d.v==null?'sem resposta':f(d.v);r.append(a,b,c);return r}))}

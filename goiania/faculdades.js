@@ -162,4 +162,5 @@ nova('uniaraguaia','UniAraguaia',-487.6,636.6,.36,.93,[[-25,-3,21,20]],O([-23,18
  bx(p,-9,9,7.2,11.6,-.5,.5,V);lt(L,'UniAraguaia',0,8.1,-.56,15.5,2.4,'#ffffff');bx(p,-9,9,6.9,7.2,-.55,.5,LJ);
  bx(p,-15,15,11,74,2,18,'#f4f3ee');for(let f=0;f<18;f++){const y=12+f*3.4;bx(p,-13.5,13.5,y,y+1.8,1.9,18.1,E);bx(p,-15.1,15.1,y,y+1.8,5,15,E)}for(const x of[-4.5,4.5])bx(p,x-.5,x+.5,11,74,1.7,18.3,'#f4f3ee');bx(p,-15.2,15.2,73,75,1.8,18.2,'#f4f3ee');bx(p,-5,5,75,79,8,16,'#dcdad2')},
  (p,L)=>{chao(L,-23,18,-2.6,.2,'#c8c3b7');for(const x of[-18,-10,10,16])palm(p,x,-1.8,5.5)},1,/UniAraguaia/i);
+globalThis.KFA={O,faz,nova,troca,pr,arco,solar,vagas};
 }
