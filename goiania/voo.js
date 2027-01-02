@@ -71,7 +71,7 @@ function nomes(){const W=innerWidth,H=innerHeight,L=[],mob=W<700,add=(id,n,c,x,y
  const pa=V_.auto?.pts||[],tem=new Set(pa.map(p=>p.id));for(const p of pa)if(p.l||hypot(p.x-est.x,p.z-est.z)<1100)add(p.id,p.n,p.c,p.x,(p.l?.g?altL(p.l):14)+7,p.z,1);if(V_.dest?.gen)add(V_.dest.id,V_.dest.n,V_.dest.c,V_.dest.x,14,V_.dest.z,0);
  // no voo, só ponto importante. Comércio e serviço aparecem quando a pessoa escolhe um tipo, ou a pé
  for(const[n,x,z,v,c]of PONTOS){const d=abs(x-est.x)+abs(z-est.z);if(d<(v>1?2200:900)&&!tem.has('p'+x+'_'+z)&&V_.dest?.id!='p'+x+'_'+z)add('p'+x+'_'+z,n,c,x,22,z,0,v>1?120:380)}
- for(const l of LUGARES)if(!tem.has(l.id))add(l.id,l.n,l.c,l.x,(l.g?altL(l):18)+7,l.z,0);servicos();for(const r of SL)if(!tem.has('s'+Math.round(r.x)+'_'+Math.round(r.z)))add('s'+r.x+r.z,r.nome,r.cat,r.x,(r.cat=='P'?6:r.n*3.3)+5,r.z,0);
+ for(const l of LUGARES)if(!tem.has(l.id))add(l.id,l.n,l.c,l.x,(l.g?altL(l):18)+7,l.z,0);for(const l of ESCOLAS)if(!tem.has(l.id)&&hypot(l.x-est.x,l.z-est.z)<900)add(l.id,l.n,l.c,l.x,(l.g?altL(l):14)+6,l.z,0);servicos();for(const r of SL)if(!tem.has('s'+Math.round(r.x)+'_'+Math.round(r.z)))add('s'+r.x+r.z,r.nome,r.cat,r.x,(r.cat=='P'?6:r.n*3.3)+5,r.z,0);
 
  if(V_.pe==2)for(const r of ruasPerto())add(r.id,r.n,'Rua',r.x,3.4,r.z,0);
  L.sort((a,b)=>(a.d+a.w+(a.id[0]=='s'&&CO[a.c]&&a.c.length<2?250:0)-(a.id==V_.dest?.id?9999:0))-(b.d+b.w+(b.c.length<2?250:0)-(b.id==V_.dest?.id?9999:0)));const cx=[],us=new Map(PIN.filter(p=>p.id).map(p=>[p.id,p])),vai=[];
