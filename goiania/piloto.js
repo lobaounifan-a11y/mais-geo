@@ -6,7 +6,7 @@ const{$,el,est,LUGARES,PRE,nota,VOO}=G,{sin,cos,abs,min,max,hypot,sqrt}=Math,V=V
 const bt=(t,s,f)=>{const b=el('button','',t);b.type='button';if(s)b.append(el('span','',s));b.onclick=f;return b};
 let casa=null,deCasa=false,tipo='end',NO_=null,RUA=null,pausado=null,indo=false;try{casa=JSON.parse(localStorage.getItem(CASA))}catch(e){}
 const DET=new Map(),pega=(m,u)=>{if(!m.has(u))m.set(u,fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{m.delete(u);throw e}));return m.get(u)};
-const nomes=async()=>NO_??=(await pega(DET,'predios/nomes.json?v=2')).map(([t,x,z,p])=>{const i=t.indexOf('|');return{id:'s'+x+'_'+z,n:t.slice(i+1),c:t.slice(0,i)||'*',x,z,p,k:pal(t.slice(i+1))}});
+const nomes=async()=>NO_??=(await pega(DET,'predios/nomes.json?v=3')).map(([t,x,z,p])=>{const i=t.indexOf('|');return{id:'s'+x+'_'+z,n:t.slice(i+1),c:t.slice(0,i)||'*',x,z,p,k:pal(t.slice(i+1))}});
 
 // ---------- busca: sem acento, com abreviações, e "SP16", "SP-16" e "SP 16" valem igual
 const AB={av:'avenida',ave:'avenida',r:'rua',al:'alameda',tv:'travessa',trav:'travessa',pc:'praca',pca:'praca',rod:'rodovia',st:'setor',set:'setor',jd:'jardim',jdim:'jardim',res:'residencial',resid:'residencial',cond:'condominio',cj:'conjunto',conj:'conjunto',pq:'parque',prq:'parque',vl:'vila',ch:'chacaras',sta:'santa',sto:'santo',dr:'doutor',prof:'professor',pres:'presidente',gov:'governador',dep:'deputado',eng:'engenheiro'},VAZIO=new Set(['rua','avenida','alameda','travessa','praca','rodovia','via','viela','setor','bairro','jardim','residencial','vila','parque','conjunto','de','da','do','das','dos','e']);
