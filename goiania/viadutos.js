@@ -28,8 +28,10 @@ const alto=(x,z)=>{let h=0;for(const q of pistas(x,z,.6))h=max(h,q[0]>.3?q[0]+1:
 const buraco=(x,z)=>{const l=pistas(x,z,.3);return l.some(q=>q[0]<-.8)&&!l.some(q=>abs(q[0])<.8)};
 const teto=(x,z,y)=>{let h=1e9;for(const q of pistas(x,z,1))if(q[0]>y+3)h=min(h,q[0]-1);return h};
 // onde a alça encosta na pista, as duas ocupam o mesmo lugar com alturas diferentes. Quanto subir para ficar sobre o asfalto de cima, e a inclinação, com rampa suave antes e depois
-const acima=(x,z,y)=>{let h=0;for(const q of pistas(x,z,.3))if(!q[1].canal&&q[0]-y>h&&q[0]-y<2.3)h=q[0]-y;return h};
-const sobre=(x,z,y,a)=>{const X=-Math.sin(a),Z=-Math.cos(a);let f0=0,f1=0,m=0;if(!GV.has(kq(x,z))&&!GV.has(kq(x+X*12,z+Z*12))&&!GV.has(kq(x-X*12,z-Z*12)))return[0,0];for(let f=-12;f<=12;f+=1.5){const h=acima(x+X*f,z+Z*f,y);if(h<.03)continue;m=max(m,h-abs(f)*.17);f0=max(f0,h-abs(f+1.5)*.17);f1=max(f1,h-abs(f-1.5)*.17)}return[m,atan2(f1-f0,3)]};
+// Só vale pista no mesmo rumo do carro (a alça); rampa que cruza a esquina só conta quando está debaixo do carro
+const acima=(x,z,y,X,Z,f)=>{let h=0;for(const q of pistas(x,z,.3)){const g=q[1],d=q[0]-y;if(!g.canal&&d>0&&d<2.3)h=max(h,d*max(cl((abs(g.dx*X+g.dz*Z)-.6)/.25,0,1),cl((7-abs(f))/5,0,1)))}return h};
+// via(f): ponto do caminho f metros à frente, quando se sabe por onde o carro vai
+const sobre=(x,z,y,a,via)=>{const X=-Math.sin(a),Z=-Math.cos(a);let f0=0,f1=0,m=0;if(!GV.has(kq(x,z))&&!GV.has(kq(x+X*12,z+Z*12))&&!GV.has(kq(x-X*12,z-Z*12)))return[0,0];for(let f=-12;f<=12;f+=1.5){const c=via?.(f),h=c?acima(c.x,c.z,c.y,c.dx,c.dz,f):acima(x+X*f,z+Z*f,y,X,Z,f);if(h<.03)continue;m=max(m,h-abs(f)*.17);f0=max(f0,h-abs(f+1.5)*.17);f1=max(f1,h-abs(f-1.5)*.17)}return[m,atan2(f1-f0,3)]};
 // ---------- desenho
 const COR={asf:C('#5b5a60'),con:C('#b9b4a9'),con2:C('#a8a399'),con3:C('#8f8a80'),cal:C('#c4beb1'),bra:C('#f4efe4'),ama:C('#e8b43a'),agu:C('#56857f'),ver:C('#5f7b43')},CEL_=480,GR_=new Map();
 const guarda=g=>{const k=floor(g.x/CEL_)+','+floor(g.z/CEL_),l=GR_.get(k);l?l.g.push(g):GR_.set(k,{x:(floor(g.x/CEL_)+.5)*CEL_,z:(floor(g.z/CEL_)+.5)*CEL_,g:[g],m:null})};
