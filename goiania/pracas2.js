@@ -64,7 +64,7 @@ om:[[...q(300,545),3.6,1.6]],rm:[[...q(300,545),30,60],[...q(620,220),60,80]]}}
  const xi=i=>x0+(x1-x0)*i/N,F=(a,y,z)=>[a,y,z];for(let i=0;i<N;i++){const a=xi(i),b=xi(i+1);fc(L,F(a,.06,zB),F(b,.06,zB),F(b,.06,zA),F(a,.06,zA),[0,1,0],'#8f918d');for(const[v,w]of[[-1034,5],[-1015,5]]){p.cx((a+b)/2,-.3,v,(b-a)+.02,.65,w,'#d5d2c8');for(const s of[-w/2+.2,w/2-.2])p.cx((a+b)/2,.36,v+s,(b-a),.04,.35,'#f2c21c')}
   // quatro águas da cobertura, com a calha escura entre elas
   for(let k=0;k<3;k++){const u=zA+k*13.4,w=u+13.4,m=(u+w)/2,H=8.2;fc(L,F(a,H,w-1.3),F(b,H,w-1.3),F(b,H+1.3,m),F(a,H+1.3,m),[0,1,.2],W);fc(L,F(a,H+1.3,m),F(b,H+1.3,m),F(b,H,u+(k?1.3:0)),F(a,H,u+(k?1.3:0)),[0,1,-.2],W);fc(L,F(a,H-.2,u),F(b,H-.2,u),F(b,H-.2,w),F(a,H-.2,w),[0,-1,0],'#c9ccca');if(k)fc(L,F(a,H-.05,u+1.3),F(b,H-.05,u+1.3),F(b,H-.05,u-1.3),F(a,H-.05,u-1.3),[0,1,0],'#555a5c')}
-  for(const[z,s]of[[zA,-1],[zB,1]]){p.cx((a+b)/2,7.1,z,(b-a)+.02,2.5,.35,W);if(i>2&&i<N-2&&i%4){p.cx((a+b)/2,-.3,z+s*-.6,(b-a)+.02,1.5,.25,'#a8aaa6');for(let j=0;j<5;j++)p.cx(a+(j+.5)*(b-a)/5,1.2,z+s*-.6,.16,5.9,.2,'#c3c7c8')}}
+  for(const[z,s]of[[zA,-1],[zB,1]]){p.cx((a+b)/2,7.1,z,(b-a)+.02,2.5,.35,W);if(i>2&&i<N-2&&i%4){p.cx((a+b)/2,-.3,z+s*-1.2,(b-a)+.02,1.5,.25,'#a8aaa6');for(let j=0;j<5;j++)p.cx(a+(j+.5)*(b-a)/5,1.2,z+s*-1.2,.16,5.9,.2,'#c3c7c8')}}
   if(i%2==0)for(const v of[-1038.5,-1024.5,-1010.5]){p.cx(a,-.3,v,.7,8.4,.7,CC);for(const s of[-1,1])p.ca([a,5.6,v],[a,7.9,v+s*4],.22,CC)}}
  // frente em diagonal a oeste, com a entrada de concreto, e a frente leste, virada para a praça
  {const a=[2053,zA],b=[x0+8,zB],C=(t,y,o=0)=>[a[0]+(b[0]-a[0])*t+o,y,a[1]+(b[1]-a[1])*t];fc(L,F(x0,8.2,zA),F(2053,8.2,zA),F(b[0],8.2,zB),F(x0,8.2,zB),[0,1,0],W);pan(L,C(0,7.1),C(1,7.1),C(1,9.6),C(0,9.6),W);}

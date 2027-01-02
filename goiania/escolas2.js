@@ -66,8 +66,8 @@ nova('polivalente-tributario','CEPI Polivalente Tributário',-2462.9,1573.8,-.60
 nova('integrado-jao','Colégio Integrado Jaó',3498.1,-3661.3,.943,.333,[[-31,-2,31,47],[11,36,61,61]],O([-30,-16,0,46],[-16,14,0,12],[14,30,0,34],[12,60,37,60],[-39,-12,48,64]),(p,L)=>{const A='#1f6fb5';
  for(const[a,b,c,d]of[[-30,-16,0,46],[-16,14,0,12],[14,30,0,34]]){pr(p,a,b,c,d,2,{c:'#f0ead9',m:3.1,q:BR,st:1});telha(L,p,a-.8,c-.8,b+.8,d+.8,6.9,TL,1.9,'#cd7348')}
  gin(p,L,12,60,37,60,8.5,'#eceae4','#f6f5f1','#e6e3dc',2);gin(p,L,-39,-12,48,64,7,'#eceae4','#f6f5f1','#e6e3dc',1.6);
- bx(p,-9,7,3.2,5.1,-5,.2,BR);bx(p,-9.1,7.1,3.5,4.9,-5.25,-4.95,A);lt(L,'Integrado',-2.4,3.7,-5.32,9,1.05,BR);disco(L,4.2,4.2,-5.3,.55,BR,18);disco(L,4.2,4.2,-5.33,.3,A,14);for(const x of[-8.5,6.5])p.cx(x,0,-4.6,.5,3.3,.5,A);bx(p,-5,3,0,2.8,-.15,.1,'#27343d')},
- (p,L)=>{chao(L,-9,7,-7,-.2,CA);cerca(p,-30,30,-5.4,[-9,7],2.5,'#2a86cf',.5);chao(L,-16,14,12,46,'#c5ab8c');for(const x of[-25,-17,15,23])palm(p,x,-3,7);arv(p,-3,28,8);arv(p,6,22,7)},0,/Integrado Ja/i);
+ bx(p,-9,7,3.2,5.1,-3,.2,BR);bx(p,-9.1,7.1,3.5,4.9,-3.25,-2.95,A);lt(L,'Integrado',-2.4,3.7,-3.32,9,1.05,BR);disco(L,4.2,4.2,-3.3,.55,BR,18);disco(L,4.2,4.2,-3.33,.3,A,14);for(const x of[-8.5,6.5])p.cx(x,0,-2.6,.5,3.3,.5,A);bx(p,-5,3,0,2.8,-.15,.1,'#27343d')},
+ (p,L)=>{chao(L,-9,7,-3.3,-.2,CA);cerca(p,-30,30,-3.1,[-9,7],2.5,'#2a86cf',.5);chao(L,-16,14,12,46,'#c5ab8c');for(const x of[-25,-17,15,23])palm(p,x,-1.6,7);arv(p,-3,28,8);arv(p,6,22,7)},0,/Integrado Ja/i);
 
 // 8. Colégio Integrado, Setor Marista: bloco branco comprido de cinco andares com a faixa azul, galpão cinza ao lado
 nova('integrado-marista','Colégio Integrado Marista',-29.7,2415.1,-.743,-.669,[[-18,-2,18,52]],O([-17.5,-4,0,50],[-4,17.5,3,50]),(p,L)=>{const A='#1f6fb5';
@@ -107,7 +107,7 @@ nova('sesc-cidadania','Sesc Cidadania',-2598.9,2321.8,-.33,-.944,[[-30,-2,30,34]
  gin(p,L,-9,20,0,30,9,'#eef0ef','#fafaf8','#e8e9e7',2.2);bx(p,-9.1,20.1,0,1.2,-.1,30.1,A);bx(p,-9.1,20.1,1.2,1.7,-.12,30.1,Y);lt(L,'Sesc',5,4,-.12,12,3.1,A);
  pr(p,-28,-10,0,30,2,{c:'#f4f3ee',m:3,h:3.6,t:CZ});for(let i=0;i<7;i++)p.cx(-27.4+i*2.8,0,-1.4,.6,7.3,.6,[A,Y,R][i%3]);bx(p,-28.5,-9.8,7.2,8.3,-2,0,A);lt(L,'SESC CIDADANIA',-19,7.4,-2.06,15,.75,BR);bx(p,-28.3,-9.8,3.3,3.8,-1.7,0,Y);
  pr(p,-28,28,50,68,1,{c:'#f4f3ee',m:3.4,h:4.4,st:1});telha(L,p,-28.6,49.4,28.6,68.6,4.5,'#8b8d8c',1.8,'#7c7e7d')},
- (p,L)=>{chao(L,-28,20,-3.4,-.2,CA);chao(L,-28,28,32,49,GR);cerca(p,-29,29,-3.8,[-14,-6],2.3,'#e5b71c',.5);for(const[x,z]of[[-22,40],[-10,38],[4,42],[16,38],[25,42],[26,10]])arv(p,x,z,8);palm(p,-4,-2,6);palm(p,24,-1,6)},0,/Sesc Cidad/i);
+ (p,L)=>{chao(L,-28,20,-3.4,-.2,CA);chao(L,-28,28,32,49,GR);cerca(p,-29,25,-2.6,[-14,-6],2.3,'#e5b71c',.5);for(const[x,z]of[[-22,40],[-10,38],[4,42],[16,38],[25,42],[26,10]])arv(p,x,z,8);palm(p,-4,-2,6);palm(p,24,-1,6)},0,/Sesc Cidad/i);
 
 // 14. Sesc Universitário: bloco branco de quatro andares de frente para a avenida, ginásio atrás
 nova('sesc-universitario','Sesc Universitário',1779.4,-598.2,.284,.959,[[-25,-2,25,16],[-17,31,26,73]],O([-23.5,23.5,0,14],[-16,25,32,72]),(p,L)=>{const A='#1d5fae';

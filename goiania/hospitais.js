@@ -171,7 +171,7 @@ sau('hemu','Hospital Estadual da Mulher (HEMU)',-2415,-475,.76,.65,[[-33,-9,32,7
 
 // Araújo Jorge: dois blocos claros de cinco e quatro andares na Rua 239 (frente aproximada)
 troca('hospital-araujo-jorge',973,-467,-.957,.29,[[-106,-3,21,37]],O([-20,20,0,36],[-105,-27,5,21]),(p,L)=>{const B='#eceae3',A='#2a6fa8';pr(p,-20,20,0,29,5,{c:B,m:3.2,lw:2.5,lh:1.5,t:'#8f8c84',fx:'#d5d2c8'});pr(p,-20,20,29,36,5,{c:BR,h:3.3,m:3.4,lw:1.2,lh:1.3,t:BR,sem:'f'});pr(p,-105,-27,5,21,4,{c:B,m:3.4,lw:2.4,lh:1.4,t:'#d5d1c6',fx:'#d5d2c8'});
- bx(p,-4.5,4.5,0,18.4,-.6,1,A);bx(p,-7,7,3.3,3.9,-2.8,0,BR);porta(p,0,6,3,-.7);cruz(p,0,15.4,-.75,3,BR);lt(L,'HOSPITAL',0,11.4,-.7,7.6,1,BR);lt(L,'ARAÚJO JORGE',0,9.8,-.7,8,1,BR)},
+ bx(p,-4.5,4.5,0,18.4,-.3,1,A);bx(p,-7,7,3.3,3.9,-2.8,0,BR);porta(p,0,6,3,-.7);cruz(p,0,15.4,-.75,3,BR);lt(L,'HOSPITAL',0,11.4,-.7,7.6,1,BR);lt(L,'ARAÚJO JORGE',0,9.8,-.7,8,1,BR)},
  (p,L)=>{chao(L,-26,20,-2.8,.1,'#c8c3b7');for(const x of[-16,-11,11,16])arv(p,x,-1.6,5)});
 LUGARES.find(l=>l.id=='hospital-araujo-jorge').ap=1;
 

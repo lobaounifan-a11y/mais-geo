@@ -153,7 +153,7 @@ nova('universo','UNIVERSO',-164,992,.99,-.13,[[-30,-3,30,92]],O([-9,9,0,25],[-27
 // 16. Cambury (Setor Sol Nascente): bloco branco de quatro andares, portal branco, totem alto e muro azul e amarelo
 nova('cambury','Faculdade Cambury',-3958.4,541.9,.14,.99,[[-21,-3,21,48]],O([-19.5,19.5,0,46]),(p,L)=>{const A='#1c4f9c',Y='#f2c230';
  pr(p,-19.5,19.5,0,46,4,{c:'#f4f3ef',m:3.2,lw:2.6,lh:1.5,t:'#d8d6ce',fx:'#dfe3e6'});bx(p,-12,16,12,16.4,-.5,.3,'#f6f6f3');lt(L,'FACULDADE CAMBURY',2,13,-.56,26,2.1,A);
- bx(p,-5,-4,0,7.4,-4,.2,'#ffffff');bx(p,6,7,0,7.4,-4,.2,'#ffffff');bx(p,-5,7,6.2,7.4,-4,.2,'#ffffff');lt(L,'CAMBURY',1,6.4,-4.06,8,.9,A);bx(p,-4,6,0,3.4,-.25,.1,'#22303a');bx(p,-19.6,-5,0,3.2,-.3,.1,A);bx(p,7,19.6,0,3.2,-.3,.1,Y)},
+ bx(p,-5,-4,0,7.4,-3.3,.2,'#ffffff');bx(p,6,7,0,7.4,-3.3,.2,'#ffffff');bx(p,-5,7,6.2,7.4,-3.3,.2,'#ffffff');lt(L,'CAMBURY',1,6.4,-3.36,8,.9,A);bx(p,-4,6,0,3.4,-.25,.1,'#22303a');bx(p,-19.6,-5,0,3.2,-.3,.1,A);bx(p,7,19.6,0,3.2,-.3,.1,Y)},
  (p,L)=>{const A='#1c4f9c';chao(L,-19,19,-4,-.2,'#cfc9bb');p.cx(-13,-.3,-2.4,3,14.5,.9,'#ffffff');p.cx(-13,11,-2.4,3.1,2.8,1,A);lt(L,'CAMBURY',-13,12,-2.96,2.7,.7,'#ffffff');for(let i=0;i<7;i++)lt(L,'CAMBURY'[i],-13,9.4-i*1.25,-2.9,1,1,A);for(const x of[11,16])palm(p,x,-2.4,6)},0,/Cambury/i);
 
 // 15. UniAraguaia Centro: base com faixa verde e laranja e a torre listrada de branco e preto
