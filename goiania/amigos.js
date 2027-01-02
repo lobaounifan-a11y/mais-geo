@@ -87,7 +87,7 @@ $('cvSim').onclick=async()=>{const k=cvDe,c=CV[k];if(!c)return;$('convite').hidd
 $('cvNao').onclick=()=>{if(cvDe)ref(`convites/${eu.uid}/${cvDe}`).remove();$('convite').hidden=true};
 // espera a posição do amigo chegar e leva o carro para perto dele
 async function vaiQuando(k){for(let i=0;i<20&&sala;i++){if(M.get(k)?.p&&G.pode())return irAte(k);await new Promise(r=>setTimeout(r,250))}}
-function irAte(k){const m=M.get(k);if(!m?.p)return toast(['L',(m?.nome||'Seu amigo')+' ainda não começou a jogar.'],3000);G.irAte(m.p,m.nome)}
+function irAte(k){const m=M.get(k);if(!m?.p)return toast(['L',(m?.nome||'Seu amigo')+' ainda não começou a jogar.'],3000);if(G.VOO?.V.seg!=k)G.VOO?.larga();Promise.resolve(G.irAte(m.p,m.nome)).then(()=>pergunta(k))}
 
 // ---------- colegas na tela
 function membro(v,novo){const k=v.key,d=v.val();if(k==eu?.uid)return;let m=M.get(k);if(!m){const us=new Set([...M.values()].map(m=>m.cor));m={k,mudo:!!mudos[k],cor:CORES.find(c=>!us.has(c))||CORES[0],p:null,g:null,tipo:'',x:0,z:0,y:0,a:0,vis:false};M.set(k,m);toast(['L',d.nome+' está na turma!'],3000);nota(784);nota(988,.1,.2)}
@@ -105,20 +105,47 @@ const Q_=['L','R'],codM=(q,pe)=>{const i=Q_.indexOf(q);return i>=0?1+i+(pe?2:0):
 const RES={};const pega=t=>{let g=(RES[t]??=[]).pop();if(!g){if(t.startsWith('voa'))g=G.VOO.voador(t.slice(3));else{g=CARROS.find(c=>c.id==t).faz();S.add(g);for(const v of g.userData.vagoes||[])S.add(v)}}g.visible=true;for(const v of g.userData.vagoes||[]){v.visible=true;v.userData.x=undefined}return g};
 function esconde(m){if(m.g){m.g.visible=false;for(const v of m.g.userData.vagoes||[])v.visible=false;RES[m.tipo].push(m.g);m.g=null;m.tipo=''}if(m.pl)m.pl.visible=false}
 function solta(m){esconde(m);clearTimeout(m.tf);clearTimeout(m.saiu);if(m.pl){S.remove(m.pl);m.pl.material.map.dispose();m.pl.material.dispose()}}
+// ---------- voar junto: no voo, o campo p da posição diz quem a pessoa está seguindo e de que lado (número do amigo x 10 + lugar)
+const nu=u=>{let h=7;for(const c of u)h=(h*31+c.charCodeAt(0))%997;return h+1},codP=m=>m.p?.m?Math.round(m.p.p)||0:0;
+// quem o amigo segue: 'eu', outro amigo ou null
+const guiaDe=m=>{const c=codP(m);if(!c)return null;const n=Math.floor(c/10);return eu&&n==nu(eu.uid)?'eu':[...M.values()].find(o=>o!=m&&nu(o.k)==n)||null};
+const vemComigo=m=>{for(let i=0,o=m;i<8&&o;i++){o=guiaDe(o);if(o=='eu')return true}return false};
+const lugarDe=k=>{const us=new Set([...M.values()].filter(m=>m.k!=k&&guiaDe(m)?.k==k).map(m=>codP(m)%10));let i=0;while(us.has(i)&&i<7)i++;return i};
+function seguir(k){const m=M.get(k),V=G.VOO?.V;$('junto').hidden=true;if(!m||!V)return;if(!m.p?.m)return toast(['L',m.nome+' não está voando agora.'],3000);if(vemComigo(m))return toast(['L',m.nome+' já está voando com você. Pode ir que '+m.nome+' vai junto!'],3500);if(COR_())return;
+ const perto=G.voa&&hypot(m.p.x-est.x,m.p.z-est.z)<700;const vai=()=>{if(!G.voa||!M.get(k)?.p?.m)return;G.VOO.segue(k,lugarDe(k));toast(['L','Seguindo '+m.nome+', lado a lado! Para voar sozinho, toque em Voar livre.'],3800);juntos()};if(perto)vai();else Promise.resolve(G.irAte(m.p,m.nome,true)).then(vai)}
+function voaLivre(){$('junto').hidden=true;if(G.VOO?.V.seg){G.VOO.larga();toast(['L','Voo livre! Agora você vai para onde quiser.'],2500)}juntos()}
+const COR_=()=>G.COR()?.on;let pergK=null,tPer=0;
+// pergunta uma vez, quando a pessoa chega voando perto de um amigo que já voa
+function pergunta(k){const m=M.get(k);if(!m?.p?.m||!G.voa||G.VOO.V.seg||vemComigo(m))return;pergK=k;$('juTxt').textContent=m.nome+' está voando! Como você quer ir?';$('juSim').textContent='Seguir '+m.nome;$('junto').hidden=false;clearTimeout(tPer);tPer=setTimeout(()=>{$('junto').hidden=true},15000)}
+$('juSim').onclick=()=>seguir(pergK);$('juNao').onclick=voaLivre;
+let sigJ='';function juntos(){const V=G.VOO?.V,F=G.voa&&!COR_()?[...M.values()].filter(m=>m.p?.m):[];
+ if(!G.voa)$('junto').hidden=true;
+ if(V?.seg){const m=M.get(V.seg);if(!G.voa)G.VOO.larga();else if(!m||!m.p?.m){G.VOO.larga();toast(['L',(m?m.nome+' pousou e foi de carro.':'Seu amigo saiu da turma.')+' Agora você voa livre.'],3500)}
+  else if(vemComigo(m)&&eu.uid<m.k){G.VOO.larga()} // os dois tocaram em Seguir ao mesmo tempo: um guia, o outro segue
+  else{const s=V.slot,ch=[...M.values()].some(o=>o.k<eu.uid&&guiaDe(o)?.k==V.seg&&codP(o)%10==s);if(ch){V.slot=lugarDe(V.seg);V.erro=null}}}
+ for(const m of M.values()){const c=guiaDe(m)=='eu';if(c&&!m.veio&&G.voa){toast(['L',m.nome+' está voando com você, lado a lado!'],3500);if(pergK==m.k)$('junto').hidden=true}m.veio=c}
+ const sig=JSON.stringify([F.map(m=>[m.k,m.nome,vemComigo(m)]),V?.seg||'']);if(sig==sigJ)return;sigJ=sig;$('vJunto').hidden=!F.length;if(!F.length)return;
+ const b=(t,f,on)=>{const x=el('button','',t);x.type='button';x.setAttribute('aria-pressed',!!on);G.VOO.toca2(x,()=>{x.blur();f()});return x};
+ $('vJunto').replaceChildren(...F.map(m=>{if(!vemComigo(m))return b((V.seg==m.k?'Seguindo ':'Seguir ')+m.nome,()=>seguir(m.k),V.seg==m.k);return el('p','',m.nome+' vai com você')}),...F.some(m=>!vemComigo(m))?[b('Voar livre',voaLivre,!V.seg)]:[])}
+setInterval(juntos,400);
 function quadro(dt,t){if(!M.size)return;const ag=performance.now()/1000;for(const m of M.values()){if(!m.p){if(m.g)esconde(m);continue}const p=naHora(m.B,ag-ATRASO);m.o={k:m.k,carro:m.carro,x:p.x,z:p.z,y:p.y,a:p.a,v:p.v,m:p.m};
   // dois carros no mesmo lugar: o do amigo aparece ao lado, e os dois ficam visíveis
   let al=0;if(!p.m&&!G.voa){const ex=est.x-p.x,ez=est.z-p.z,lo=abs(ex*-sin(p.a)+ez*-cos(p.a)),la=ex*cos(p.a)-ez*sin(p.a),K=abs(la);if(lo<5.5&&K<2&&abs(p.y-est.y)<3)al=(K>.5?-Math.sign(la):eu.uid<m.k?1:-1)*(2.3-K)}m.al=lp(m.al||0,al,min(1,dt*7));
   const X=p.x+cos(p.a)*m.al,Z=p.z-sin(p.a)*m.al,d=hypot(X-est.x,Z-est.z),f=min(1,dt*14);if(!m.g||hypot(X-m.x,Z-m.z)>60){m.x=X;m.z=Z;m.y=p.y;m.a=p.a}else{m.x=lp(m.x,X,f);m.z=lp(m.z,Z,f);m.y=lp(m.y,p.y,f);const da=p.a-m.a;m.a+=Math.atan2(sin(da),cos(da))*f}
-  if(d>1600){if(m.g)esconde(m);continue}
+  // quem segue alguém aparece sempre ao lado dessa pessoa, sem o atraso da internet
+  const gu=p.m&&guiaDe(m),pg=p.m&&peM(p.m);let b=null;if(gu=='eu'){const V=G.VOO?.V;if(G.voa&&V.pe!=1&&!!V.pe==pg)b={x:est.x,z:est.z,y:V.y,a:est.a,v:est.v,d:est.dir}}else if(gu&&gu.g&&peM(gu.p.m)==pg)b={x:gu.x,z:gu.z,y:gu.y,a:gu.a,v:gu.o?.v||0,d:gu.o?.d||0};
+  if(b){const l=G.VOO.lado(codP(m)%10,pg),x=b.x+cos(b.a)*l,z=b.z-sin(b.a)*l;if(pg&&G.VOO.teto(x,z,.9))b=null;else{const y=pg?0:max(b.y+REL.H(b.x,b.z)-REL.H(x,z),G.VOO.teto(x,z)+1.5),e=m.er??=[m.x-x,m.z-z,m.y-y];if(hypot(e[0],e[1])>400)e[0]=e[1]=0;const q=Math.exp(-dt*3);for(let i=0;i<3;i++)e[i]*=q;m.x=x+e[0];m.z=z+e[1];m.y=y+e[2];m.a=b.a;p.v=b.v;p.d=b.d}}if(!b)m.er=null;if(p.m)Object.assign(m.o,{x:m.x,z:m.z,y:m.y,a:m.a,v:p.v,d:p.d,comigo:gu=='eu'});
+  if(d>1600&&!b){if(m.g)esconde(m);continue}
   const tipo=p.m?'voa'+quemM(p.m):m.carro;if(tipo!=m.tipo){esconde(m);m.g=pega(tipo);m.tipo=tipo}const g=m.g,u=g.userData;
   g.position.set(m.x,m.y,m.z);if(p.m){const pe=peM(p.m);u.modo(pe);g.rotation.set(0,m.a,0);if(pe)u.chao(t,p.v);else{g.rotateX(p.v<20?.45*(1-p.v/20):-(p.v-42)*.004);g.rotateZ(p.d*.62);u.anda(t,p.v)}}
   else{g.rotation.set(p.p,m.a,0,'YXZ');for(const c of[g,...u.vagoes||[]])c.userData.rodas.forEach(r=>{r.rotation.order='YXZ';r.rotation.x-=p.v*dt/c.userData.r;if(r.userData.vira)r.rotation.y=p.d*.45});if(u.vagoes)G.vagoes(m,g,u.vagoes);u.anima?.(t,p.v)}
   const e=max(.5,min(d,700)/34);m.pl.visible=true;m.pl.position.set(m.x,m.y+(p.m?3.4:m.carro=='bombeiro'||m.carro=='furacao'?4.6:3)+e*.8,m.z);m.pl.scale.set(4.4*e,1.1*e,1)}}
+function depois(dt){const V=G.VOO?.V;if(!V?.seg)return;const m=M.get(V.seg);if(m?.p?.m&&m.g)G.VOO.aoLado(dt,{x:m.x,z:m.z,y:m.y,a:m.a,v:m.o.v,d:m.o.d,pe:peM(m.p.m)});else if(m?.p?.m&&hypot(m.p.x-est.x,m.p.z-est.z)>1500)G.VOO.larga()}
 // bolinhas no mapa pequeno (borda=true prende na beirada quem está longe) e no mapa grande
 function mapa(c,e,borda,giro=0){for(const m of M.values()){if(!m.p)continue;let x=m.p.x-est.x,z=m.p.z-est.z;if(borda){const d=hypot(x,z)*e;if(d>122){x*=122/d;z*=122/d}}c.save();c.translate(est.x+x,est.z+z);c.rotate(-giro);c.scale(1/e,1/e);c.beginPath();c.arc(0,0,15,0,7);c.fillStyle=m.cor;c.fill();c.lineWidth=4;c.strokeStyle='#fff';c.stroke();c.fillStyle='#fff';c.font='18px "Lilita One",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(m.nome[0].toUpperCase(),0,1);if(!borda){c.font='17px "Lilita One",sans-serif';c.lineWidth=5;c.strokeText(m.nome,0,-28);c.fillStyle=m.cor;c.fillText(m.nome,0,-28)}c.restore()}}
 
 // ---------- manda a própria posição 4 vezes por segundo, só quando muda
-let ant='';setInterval(()=>{if(!sala||!ligado||!perfil||entrando||!G.rodando)return;const n=(v,c=100)=>Math.round(v*c)/c||0,o=G.VOO?.V,vo=G.voa,m=vo?codM(o.quem,o.pe==2):0,P={x:n(est.x),z:n(est.z),y:n(vo?o.y:est.y),a:n(Math.atan2(sin(est.a),cos(est.a))),v:n(G.movendo?est.v:0,10),d:n(est.dir),p:n(vo?0:est.py),m},s=JSON.stringify(P);if(s!=ant){ant=s;ref(`salas/${sala}/pos/${eu.uid}`).set(P).catch(()=>{ant=''})}},250);
+let ant='';setInterval(()=>{if(!sala||!ligado||!perfil||entrando||!G.rodando)return;const n=(v,c=100)=>Math.round(v*c)/c||0,o=G.VOO?.V,vo=G.voa,m=vo?codM(o.quem,o.pe==2):0,P={x:n(est.x),z:n(est.z),y:n(vo?o.y:est.y),a:n(Math.atan2(sin(est.a),cos(est.a))),v:n(G.movendo?est.v:0,10),d:n(est.dir),p:vo?o.seg&&o.junto&&M.has(o.seg)?nu(o.seg)*10+o.slot:0:n(est.py),m},s=JSON.stringify(P);if(s!=ant){ant=s;ref(`salas/${sala}/pos/${eu.uid}`).set(P).catch(()=>{ant=''})}},250);
 setInterval(()=>{if(sala&&!$('turma').hidden)dist()},700);
 const manda_g=g=>{if(sala&&ligado)ref(`salas/${sala}/gestos/${eu.uid}`).set({g,t:AGORA()}).catch(()=>{})};
 const km=p=>{const d=hypot(p.x-est.x,p.z-est.z);return d<950?Math.round(d/10)*10+' m':(d/1000).toFixed(1).replace('.',',')+' km'};
@@ -174,4 +201,4 @@ function desenha(){const n=Object.keys(PED).length;for(const i of['bAm','iAm']){
  if(aviso){const a=el('p','av',aviso);a.setAttribute('role','status');L.unshift(a)}C.replaceChildren(...L);if(fid)$(fid)?.focus({preventScroll:true})}
 $('iAm').hidden=$('bAm').hidden=false;document.body.classList.add('social');$('iAm').onclick=$('bAm').onclick=()=>G.abre();$('amFecha').onclick=()=>G.fecha();
 let salvo=false;try{salvo=!!localStorage.getItem(CONTA)}catch(e){}if(salvo)baixa();if(pedeCod)setTimeout(()=>G.abre(),0);
-return{convida,get pronto(){return!!(eu&&perfil&&ligado)},async abreTurma(){return!!perfil&&ligado&&(!!sala||await entraSala(eu.uid))},pedidoTela,M,hora,agora:AGORA,get sala(){return sala},poe:(c,v)=>ref(`salas/${sala}/${c}/${eu.uid}`).set(v),poeSala:(c,v)=>ref(`salas/${sala}/${c}`).set(v),quadro,mapa,placar,abriu(){aviso=certeza='';editando=false;$('pedido').hidden=true;tela();if(!au)baixa()},buzina(){manda_g(0)},trocou(){if(sala&&perfil)ref(`salas/${sala}/membros/${eu.uid}`).set(ficha()).catch(()=>{})},visitou(id){ult=id;placar()},colegas(){const o=[];for(const m of M.values())if(m.o&&!m.o.m&&m.g)o.push(m.o);return o},noAr(){const o=[];for(const m of M.values())if(m.o?.m&&m.g)o.push({...m.o,pe:peM(m.o.m)});return o},get eu(){return eu?.uid},get conta(){return eu},prepara:baixa,async entrar(){await baixa();if(!au)return'Sem internet para entrar. Tente de novo.';await entra();return aviso},async sairConta(){if(au){await sai();await au.signOut()}},get perto(){return M.size>0},get teste(){return{sai,au,fb,db,M,sala,eu,perfil,AM,PED,ON,CV,entraSala,LOG,aperta,abreAudio,poeMsg,mandaTexto,CH}}}}
+return{convida,get pronto(){return!!(eu&&perfil&&ligado)},async abreTurma(){return!!perfil&&ligado&&(!!sala||await entraSala(eu.uid))},pedidoTela,M,hora,agora:AGORA,get sala(){return sala},poe:(c,v)=>ref(`salas/${sala}/${c}/${eu.uid}`).set(v),poeSala:(c,v)=>ref(`salas/${sala}/${c}`).set(v),quadro,mapa,placar,abriu(){aviso=certeza='';editando=false;$('pedido').hidden=true;tela();if(!au)baixa()},buzina(){manda_g(0)},depois,pergunta(){const m=[...M.values()].find(m=>m.p?.m);if(m)pergunta(m.k)},trocou(){if(sala&&perfil)ref(`salas/${sala}/membros/${eu.uid}`).set(ficha()).catch(()=>{})},visitou(id){ult=id;placar()},colegas(){const o=[];for(const m of M.values())if(m.o&&!m.o.m&&m.g)o.push(m.o);return o},noAr(){const o=[];for(const m of M.values())if(m.o?.m&&m.g)o.push({...m.o,pe:peM(m.o.m)});return o},get eu(){return eu?.uid},get conta(){return eu},prepara:baixa,async entrar(){await baixa();if(!au)return'Sem internet para entrar. Tente de novo.';await entra();return aviso},async sairConta(){if(au){await sai();await au.signOut()}},get perto(){return M.size>0},get teste(){return{sai,au,fb,db,M,sala,eu,perfil,AM,PED,ON,CV,entraSala,LOG,aperta,abreAudio,poeMsg,mandaTexto,CH}}}}
