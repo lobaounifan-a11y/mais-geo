@@ -21,7 +21,7 @@ function baixa(){return carga??=(async()=>{erroCarga=false;await js(CDN+'firebas
   if(NUVEM.emulador){au.useEmulator('http://127.0.0.1:9099',{disableWarnings:true});db.useEmulator('127.0.0.1',9000)}
   db.goOffline();await new Promise(r=>au.onAuthStateChanged(u=>{muda(u);r()}))})().catch(()=>{carga=null;erroCarga=true}).finally(tela)}
 let OUV=[];const ouve=(c,ev,f,g)=>{const r=ref(c);r.on(ev,f,e=>g?.(e));const x=()=>r.off(ev,f);OUV.push(x);return x};
-function muda(u){if(u?.uid==eu?.uid&&perfil!==undefined)return;for(const f of OUV)f();OUV=[];for(const k in FA)delete FA[k];tiraTurma();AM={};PED={};ON={};PF={};CV={};sala=null;eu=u;perfil=undefined;dispatchEvent(new Event('role-conta'));if(!u){db.goOffline();return tela()}
+function muda(u){if(u?.uid==eu?.uid&&perfil!==undefined)return;for(const f of OUV)f();OUV=[];for(const k in FA)delete FA[k];tiraTurma();AM={};PED={};ON={};PF={};CV={};sala=null;eu=u;perfil=undefined;dispatchEvent(new Event('role-conta'));if(!u){db.goOffline();return tela()}dispatchEvent(new CustomEvent('role-google',{detail:u.uid}));
  guarda(true);db.goOnline();ouve('.info/serverTimeOffset','value',s=>dif=s.val()||0);
  ouve('perfis/'+u.uid,'value',s=>{const p=s.val(),novo=!perfil&&p;perfil=p;if(novo){presenca();placar();if(pedeCod)$('amigos').hidden&&G.abre()}tela()},()=>{perfil=undefined;aviso='Não consegui abrir sua conta. Tente de novo mais tarde.';tela()});
  ouve('amigos/'+u.uid,'value',s=>{const n=s.val()||{};for(const k in n)if(!FA[k])FA[k]=[ouve('perfis/'+k,'value',v=>{PF[k]=v.val();tela()}),ouve('online/'+k,'value',v=>{const era=ON[k];ON[k]=v.val();if(!era&&ON[k]&&PF[k]&&AM[k]&&!sala)toast(['L',PF[k].nome+' entrou no jogo!'],3000);tela()})];

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Números do Rolê</title>
+<style>body{margin:0;background:#fff8e8;color:#1c2f63;font:18px/1.45 system-ui,sans-serif}main{max-width:640px;margin:auto;padding:20px 16px 60px;display:grid;gap:16px}h1,h2,p,dl,dd{margin:0}h1{font-size:28px}h2{font-size:21px}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:12px}dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end;background:#fff;border:2px solid #1c2f63;border-radius:14px;padding:12px 14px}dd{font-size:36px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}dt{font-size:16px}
+table{border-collapse:collapse;width:100%}th{text-align:left;font-weight:400;white-space:nowrap;padding:5px 12px 5px 0}td:last-child{text-align:right;font-weight:700;padding-left:10px;font-variant-numeric:tabular-nums}td.b{width:100%}td.b i{display:block;height:16px;border-radius:0 4px 4px 0;background:#1d6fe0}
+button,a.z{font:700 17px system-ui;min-height:48px;padding:10px 16px;border-radius:12px;border:2px solid #1c2f63;background:#fff;color:#1c2f63;cursor:pointer;text-decoration:none;box-sizing:border-box;text-align:center}button:disabled{opacity:.5}.n{font-size:16px}</style></head><body><main>
+<h1>Números do Rolê em Goiânia</h1><p id="est" role="status">Buscando os números…</p>
+<dl><div><dt>abas abertas agora</dt><dd id="agora">…</dd></div><div><dt>visitas hoje</dt><dd id="hoje">…</dd></div><div><dt>visitas no total</dt><dd id="tot">…</dd></div><div><dt>contas Google que entraram</dt><dd id="goo">…</dd></div></dl>
+<p class="n">A contagem desta página começou em 2 de janeiro de 2027. A mesma conta Google em dois aparelhos conta duas vezes.</p>
+<h2>Visitas por dia</h2><table><tbody id="dias"></tbody></table><button id="csv" type="button" disabled>Baixar em planilha (CSV)</button>
+<h2>Banco de dados completo</h2><p class="n">Abra com a conta Google dona do projeto.</p>
+<a class="z" href="https://console.firebase.google.com/project/role-em-goiania/authentication/users">Lista de contas Google</a>
+<a class="z" href="https://console.firebase.google.com/project/role-em-goiania/database/role-em-goiania-default-rtdb/data">Apelidos, pontos e turmas</a>
+<a class="z" href="https://analytics.google.com/">Google Analytics: visitas antigas, cidades e aparelhos</a>
+</main><script src="numeros.js?v=39"></script><script>
+const $=i=>document.getElementById(i),INI='2027-01-02',f=v=>v.toLocaleString('pt-BR'),hoje=()=>NUM.dia().slice(4);
+let D=[],P=[];const poe=(i,v)=>{if(v!=null)$(i).textContent=f(v)};
+function tabela(){const m=Math.max(1,...D.map(d=>d.v||0));$('dias').replaceChildren(...D.map(d=>{const r=document.createElement('tr'),a=document.createElement('th'),b=document.createElement('td'),c=document.createElement('td'),i=document.createElement('i');a.scope='row';a.textContent=d.d.split('-').reverse().slice(0,2).join('/');b.className='b';i.style.width=100*(d.v||0)/m+'%';b.append(i);c.textContent=d.v==null?'sem resposta':f(d.v);r.append(a,b,c);return r}))}
+// últimos 14 dias, do mais novo para o mais antigo, a partir do começo da contagem
+async function dias(){const L=[];for(let i=0;i<14;i++){const d=new Date(Date.parse(hoje()+'T12:00:00Z')-i*864e5).toISOString().slice(0,10);if(d>=INI)L.push(d)}D=await Promise.all(L.map(async d=>({d,v:await NUM.le('dia-'+d)})));tabela();$('csv').disabled=false}
+async function roda(){if(document.hidden)return;if(D[0]&&D[0].d!=hoje())await dias();const[t,h,g,p]=await Promise.all(['visitas',NUM.dia(),'google','pulso'].map(NUM.le)),ag=Date.now();poe('tot',t);poe('hoje',h);poe('goo',g);
+ if(h!=null&&D[0]){D[0].v=h;tabela()}
+ if(p!=null){if(P.length&&ag-P[P.length-1].t>25000)P=[];P.push({v:p,t:ag});while(P.length>2&&ag-P[1].t>=NUM.PULSO-1500)P.shift();if(ag-P[0].t>=NUM.PULSO-1500)poe('agora',NUM.abas(P[0],P[P.length-1]))}
+ const ok=[t,h,g,p].every(v=>v!=null);$('est').textContent=ok?'Atualizado às '+new Date().toLocaleTimeString('pt-BR')+'. Atualiza sozinho a cada 10 segundos.':'O serviço do contador não respondeu agora. Tento de novo em 10 segundos.'}
+$('csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeffdia;visitas\n'+D.map(d=>d.d+';'+(d.v??'')).join('\n')],{type:'text/csv'}));a.download='role-visitas.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+dias().then(roda);setInterval(roda,10000);document.addEventListener('visibilitychange',roda);
+</script></body></html>
